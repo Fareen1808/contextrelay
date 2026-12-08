@@ -1,6 +1,8 @@
 import hashlib
 import json
+import math
 import re
+import sys
 from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
@@ -68,7 +70,7 @@ def keyword_scores(texts, query):
     for term, value in model.idf.items():
         if value <= 0:
             frequency = sum(term in document for document in model.doc_freqs)
-            model.idf[term] = __import__("math").log1p((len(corpus) - frequency + 0.5) / (frequency + 0.5))
+            model.idf[term] = math.log1p((len(corpus) - frequency + 0.5) / (frequency + 0.5))
     return model.get_scores(terms(query)).tolist()
 
 
@@ -87,12 +89,15 @@ def cross_encoder(name):
 
 
 def vector_search(texts, query, model_name, directory: Path, namespace, top_k):
+    # Initialize PyTorch first to avoid a native OpenMP collision on macOS.
+    model = embedding_model(model_name)
     import faiss
 
+    if sys.platform == "darwin":
+        faiss.omp_set_num_threads(1)
     directory.mkdir(parents=True, exist_ok=True)
     identity = hashlib.sha256(json.dumps([model_name, texts]).encode()).hexdigest()
     filename = directory / f"{namespace}-{identity}.faiss"
-    model = embedding_model(model_name)
     if filename.exists():
         index = faiss.read_index(str(filename))
     else:

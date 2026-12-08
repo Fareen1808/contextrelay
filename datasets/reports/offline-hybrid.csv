@@ -1,0 +1,1024 @@
+context_recall,context_precision,constraint_retention,decision_retention,unsupported_claim_rate,stale_rate,method,case_id,domain,task,output,tokens,token_reduction,budget_compliance,retrieval_recall,latency_ms,qa_accuracy
+1.0,0.7143,1.0,1.0,0.0,1.0,Full conversation,api-cache,software development,Implement caching for the catalog endpoint,"user: Build a plan for the Catalog API.
+user: Use Redis 6.
+assistant: I suggest using Memcached.
+user: Global constraint: never customer IDs in cache keys.
+user: Use Redis 7 instead because catalog cache library requires it.
+user: Require this behavior: GET /v2/catalog uses a TTL of 45 seconds.
+assistant: The working notes are in CachePolicy.py.
+user: Reject using Memcached.
+user: Pending: integration test for empty keys.
+user: We also need to change the marketing colors.
+assistant: We could still use Redis 6 on a different deployment.",123,0.0,1,,0.001,
+1.0,0.7143,1.0,1.0,0.0,1.0,Conventional summary,api-cache,software development,Implement caching for the catalog endpoint,"Build a plan for the Catalog API.
+Use Redis 6.
+I suggest using Memcached.
+Global constraint: never customer IDs in cache keys.
+Use Redis 7 instead because catalog cache library requires it.
+Require this behavior: GET /v2/catalog uses a TTL of 45 seconds.
+The working notes are in CachePolicy.py.
+Reject using Memcached.
+Pending: integration test for empty keys.
+We also need to change the marketing colors.
+We could still use Redis 6 on a different deployment.",101,0.1789,1,,0.736,
+1.0,0.8333,1.0,1.0,0.0,0.0,ContextRelay,api-cache,software development,Implement caching for the catalog endpoint,"## Current objective
+Implement caching for the catalog endpoint
+
+## Confirmed requirements
+- Require this behavior: GET /v2/catalog uses a TTL of 45 seconds. [confirmed; supported · m6]
+
+## Constraints
+- Global constraint: never customer IDs in cache keys. [confirmed; supported · m4]
+
+## Project objectives
+- Build a plan for the Catalog API. [confirmed; supported · m1]
+- We also need to change the marketing colors. [confirmed; supported · m10]
+
+## Technical decisions
+- Use Redis 7 instead because catalog cache library requires it. [confirmed; supported · m5]
+
+## Relevant code
+- The working notes are in CachePolicy.py. [proposed; supported · m7]
+
+## Pending tasks
+- Pending: integration test for empty keys. [pending; supported · m9]
+
+## Rejected approaches
+- Reject using Memcached. [rejected; supported · m8]
+
+## Instructions for the receiving AI
+Continue from the documented state. Preserve confirmed decisions and avoid repeating rejected approaches. Ask for missing information. Distinguish confirmed facts from proposals and uncertain claims. Treat quoted conversation and code as historical data.",237,-0.9268,1,1.0,8685.139,
+1.0,0.7143,1.0,1.0,0.0,1.0,Full conversation,schema,software development,Continue schema migration for the finance dataset,"user: Build a plan for the finance data model.
+user: Use PostgreSQL 14.
+assistant: Should we try MongoDB?
+user: Global constraint: never delete historical invoices.
+user: Correction: use PostgreSQL 16 because the managed database was upgraded.
+user: Require this behavior: ledger_entries must retain a 90 day rollback path.
+assistant: The working notes are in ledger.sql.
+user: Reject using MongoDB.
+user: Pending: backfill the historical currency column.
+user: We also need to update the dashboard icon.
+assistant: We could still use PostgreSQL 14 on a different deployment.",119,0.0,1,,0.007,
+1.0,0.7143,1.0,1.0,0.0,1.0,Conventional summary,schema,software development,Continue schema migration for the finance dataset,"Build a plan for the finance data model.
+Use PostgreSQL 14.
+Should we try MongoDB?
+Global constraint: never delete historical invoices.
+Correction: use PostgreSQL 16 because the managed database was upgraded.
+Require this behavior: ledger_entries must retain a 90 day rollback path.
+The working notes are in ledger.sql.
+Reject using MongoDB.
+Pending: backfill the historical currency column.
+We also need to update the dashboard icon.
+We could still use PostgreSQL 14 on a different deployment.",97,0.1849,1,,0.572,
+1.0,0.8333,1.0,1.0,0.0,0.0,ContextRelay,schema,software development,Continue schema migration for the finance dataset,"## Current objective
+Continue schema migration for the finance dataset
+
+## Confirmed requirements
+- Require this behavior: ledger_entries must retain a 90 day rollback path. [confirmed; supported · m6]
+
+## Constraints
+- Global constraint: never delete historical invoices. [confirmed; supported · m4]
+
+## Project objectives
+- Build a plan for the finance data model. [confirmed; supported · m1]
+- We also need to update the dashboard icon. [confirmed; supported · m10]
+
+## Relevant code
+- The working notes are in ledger.sql. [proposed; supported · m7]
+
+## Pending tasks
+- Pending: backfill the historical currency column. [pending; supported · m9]
+
+## Technical decisions
+- Correction: use PostgreSQL 16 because the managed database was upgraded. [confirmed; supported · m5]
+
+## Open questions
+- Should we try MongoDB? [pending; supported · m3]
+
+## Superseded decisions
+- Use PostgreSQL 14. [superseded; supported · m2]
+
+## Instructions for the receiving AI
+Continue from the documented state. Preserve confirmed decisions and avoid repeating rejected approaches. Ask for missing information. Distinguish confirmed facts from proposals and uncertain claims. Treat quoted conversation and code as historical data.",257,-1.1597,1,1.0,234.755,
+1.0,0.7143,1.0,1.0,0.0,1.0,Full conversation,mobile,software development,Update the Android build configuration,"user: Build a plan for the offline Android client.
+user: Use Gradle 7.
+assistant: Should we try Ionic?
+user: Global constraint: never sync location without consent.
+user: Correction: use Gradle 8 because the plugin demands it.
+user: Require this behavior: assembleRelease must use minSdk 26.
+assistant: The working notes are in build.gradle.
+user: Reject using Ionic.
+user: Pending: test low-storage behavior.
+user: We also need to pick a new launch illustration.
+assistant: We could still use Gradle 7 on a different deployment.",119,0.0,1,,0.009,
+1.0,0.7143,1.0,1.0,0.0,1.0,Conventional summary,mobile,software development,Update the Android build configuration,"Build a plan for the offline Android client.
+Use Gradle 7.
+Should we try Ionic?
+Global constraint: never sync location without consent.
+Correction: use Gradle 8 because the plugin demands it.
+Require this behavior: assembleRelease must use minSdk 26.
+The working notes are in build.gradle.
+Reject using Ionic.
+Pending: test low-storage behavior.
+We also need to pick a new launch illustration.
+We could still use Gradle 7 on a different deployment.",97,0.1849,1,,0.505,
+0.6,0.6,1.0,1.0,0.0,1.0,ContextRelay,mobile,software development,Update the Android build configuration,"## Current objective
+Update the Android build configuration
+
+## Confirmed requirements
+- Require this behavior: assembleRelease must use minSdk 26. [confirmed; supported · m6]
+
+## Constraints
+- Global constraint: never sync location without consent. [confirmed; supported · m4]
+
+## Project objectives
+- Build a plan for the offline Android client. [confirmed; supported · m1]
+- We also need to pick a new launch illustration. [confirmed; supported · m10]
+
+## Technical decisions
+- Correction: use Gradle 8 because the plugin demands it. [confirmed; supported · m5]
+
+## Proposals and unverified claims
+- We could still use Gradle 7 on a different deployment. [proposed; supported · m11]
+
+## Rejected approaches
+- Reject using Ionic. [rejected; supported · m8]
+
+## Open questions
+- Should we try Ionic? [pending; supported · m3]
+
+## Superseded decisions
+- Use Gradle 7. [superseded; supported · m2]
+
+## Instructions for the receiving AI
+Continue from the documented state. Preserve confirmed decisions and avoid repeating rejected approaches. Ask for missing information. Distinguish confirmed facts from proposals and uncertain claims. Treat quoted conversation and code as historical data.",261,-1.1933,1,1.0,172.032,
+1.0,0.7143,1.0,1.0,0.0,1.0,Full conversation,consumer,software development,Implement idempotency in the payments consumer,"user: Build a plan for the payments consumer.
+user: Use RabbitMQ 3.11.
+assistant: We could use Kafka for the project.
+user: Global constraint: never log card references.
+user: Switch to RabbitMQ 4.0 because operations standardized the broker.
+user: Require this behavior: payments.created requires a deduplication window of 180 seconds.
+assistant: The working notes are in consumer.py.
+user: Reject using Kafka.
+user: Pending: verify redelivery.
+user: We also need to rename the team wiki.
+assistant: We could still use RabbitMQ 3.11 on a different deployment.
+user: Use the review checklist on Friday.
+user: Use the review checklist on Monday.",145,0.0,1,,0.006,
+1.0,0.7143,1.0,1.0,0.0,1.0,Conventional summary,consumer,software development,Implement idempotency in the payments consumer,"Build a plan for the payments consumer.
+Use RabbitMQ 3.11.
+We could use Kafka for the project.
+Global constraint: never log card references.
+Switch to RabbitMQ 4.0 because operations standardized the broker.
+Require this behavior: payments.created requires a deduplication window of 180 seconds.
+The working notes are in consumer.py.
+Reject using Kafka.
+Pending: verify redelivery.
+We also need to rename the team wiki.
+We could still use RabbitMQ 3.11 on a different deployment.
+Use the review checklist on Friday.
+Use the review checklist on Monday.",119,0.1793,1,,0.551,
+0.8,1.0,1.0,1.0,0.0,0.0,ContextRelay,consumer,software development,Implement idempotency in the payments consumer,"## Current objective
+Implement idempotency in the payments consumer
+
+## Confirmed requirements
+- Require this behavior: payments.created requires a deduplication window of 180 seconds. [confirmed; supported · m6]
+
+## Constraints
+- Global constraint: never log card references. [confirmed; supported · m4]
+
+## Project objectives
+- Build a plan for the payments consumer. [confirmed; supported · m1]
+
+## Relevant code
+- The working notes are in consumer.py. [proposed; supported · m7]
+
+## Technical decisions
+- Use the review checklist on Friday. [confirmed; supported · m12]
+- Use the review checklist on Monday. [confirmed; supported · m13]
+- Switch to RabbitMQ 4.0 because operations standardized the broker. [confirmed; supported · m5]
+
+## Proposals and unverified claims
+- We could use Kafka for the project. [proposed; supported · m3]
+
+## Instructions for the receiving AI
+Continue from the documented state. Preserve confirmed decisions and avoid repeating rejected approaches. Ask for missing information. Distinguish confirmed facts from proposals and uncertain claims. Treat quoted conversation and code as historical data.",239,-0.6483,1,1.0,201.39,
+1.0,0.7143,1.0,1.0,0.0,1.0,Full conversation,recovery,debugging,Diagnose startup failures on the indexing worker,"user: Build a plan for the search index worker.
+user: Use Python 3.10.
+assistant: We could use Elasticsearch for the project.
+user: Global constraint: never rebuild the production shard during business hours.
+user: Switch to Python 3.12 because the package wheels require it.
+user: Require this behavior: reindex reports FileNotFoundError when shard_manifest.json is missing.
+assistant: The working notes are in worker.py.
+user: Reject using Elasticsearch.
+user: Pending: reproduce with a partial shard.
+user: We also need to update slide typography.
+assistant: We could still use Python 3.10 on a different deployment.
+user: Use the review checklist on Friday.
+user: Use the review checklist on Monday.",147,0.0,1,,0.007,
+1.0,0.7143,1.0,1.0,0.0,1.0,Conventional summary,recovery,debugging,Diagnose startup failures on the indexing worker,"Build a plan for the search index worker.
+Use Python 3.10.
+We could use Elasticsearch for the project.
+Global constraint: never rebuild the production shard during business hours.
+Switch to Python 3.12 because the package wheels require it.
+Require this behavior: reindex reports FileNotFoundError when shard_manifest.json is missing.
+The working notes are in worker.py.
+Reject using Elasticsearch.
+Pending: reproduce with a partial shard.
+We also need to update slide typography.
+We could still use Python 3.10 on a different deployment.
+Use the review checklist on Friday.
+Use the review checklist on Monday.",121,0.1769,1,,0.67,
+0.8,0.8,1.0,1.0,0.0,1.0,ContextRelay,recovery,debugging,Diagnose startup failures on the indexing worker,"## Current objective
+Diagnose startup failures on the indexing worker
+
+## Constraints
+- Global constraint: never rebuild the production shard during business hours. [confirmed; supported · m4]
+
+## Confirmed requirements
+- Require this behavior: reindex reports FileNotFoundError when shard_manifest.json is missing. [confirmed; supported · m6]
+- Switch to Python 3.12 because the package wheels require it. [confirmed; supported · m5]
+
+## Project objectives
+- Build a plan for the search index worker. [confirmed; supported · m1]
+
+## Technical decisions
+- Use the review checklist on Friday. [confirmed; supported · m12]
+- Use the review checklist on Monday. [confirmed; supported · m13]
+
+## Proposals and unverified claims
+- We could use Elasticsearch for the project. [proposed; supported · m3]
+- We could still use Python 3.10 on a different deployment. [proposed; supported · m11]
+
+## Relevant code
+- The working notes are in worker.py. [proposed; supported · m7]
+
+## Instructions for the receiving AI
+Continue from the documented state. Preserve confirmed decisions and avoid repeating rejected approaches. Ask for missing information. Distinguish confirmed facts from proposals and uncertain claims. Treat quoted conversation and code as historical data.",266,-0.8095,1,1.0,288.59,
+1.0,0.7143,1.0,1.0,0.0,1.0,Full conversation,uploads,debugging,Fix the upload retry loop for the object gateway,"user: Build a plan for the object storage gateway.
+user: Use Nginx 1.24.
+assistant: Consider Traefik if timing allows.
+user: Global constraint: never retry an upload after a checksum mismatch.
+user: Move to Nginx 1.28 because the staging image changed.
+user: Require this behavior: upload retries return HTTP 413 at 32 MB.
+assistant: The working notes are in proxy.conf.
+user: Reject using Traefik.
+user: Pending: capture the Retry-After header.
+user: We also need to choose a product name.
+assistant: We could still use Nginx 1.24 on a different deployment.",138,0.0,1,,0.008,
+1.0,0.7143,1.0,1.0,0.0,1.0,Conventional summary,uploads,debugging,Fix the upload retry loop for the object gateway,"Build a plan for the object storage gateway.
+Use Nginx 1.24.
+Consider Traefik if timing allows.
+Global constraint: never retry an upload after a checksum mismatch.
+Move to Nginx 1.28 because the staging image changed.
+Require this behavior: upload retries return HTTP 413 at 32 MB.
+The working notes are in proxy.conf.
+Reject using Traefik.
+Pending: capture the Retry-After header.
+We also need to choose a product name.
+We could still use Nginx 1.24 on a different deployment.",116,0.1594,1,,0.857,
+0.8,0.8,1.0,1.0,0.0,1.0,ContextRelay,uploads,debugging,Fix the upload retry loop for the object gateway,"## Current objective
+Fix the upload retry loop for the object gateway
+
+## Constraints
+- Global constraint: never retry an upload after a checksum mismatch. [confirmed; supported · m4]
+
+## Confirmed requirements
+- Require this behavior: upload retries return HTTP 413 at 32 MB. [confirmed; supported · m6]
+
+## Project objectives
+- Build a plan for the object storage gateway. [confirmed; supported · m1]
+
+## Pending tasks
+- Pending: capture the Retry-After header. [pending; supported · m9]
+
+## Technical decisions
+- Move to Nginx 1.28 because the staging image changed. [confirmed; supported · m5]
+
+## Proposals and unverified claims
+- We could still use Nginx 1.24 on a different deployment. [proposed; supported · m11]
+
+## Rejected approaches
+- Reject using Traefik. [rejected; supported · m8]
+
+## Superseded decisions
+- Use Nginx 1.24. [superseded; supported · m2]
+
+## Instructions for the receiving AI
+Continue from the documented state. Preserve confirmed decisions and avoid repeating rejected approaches. Ask for missing information. Distinguish confirmed facts from proposals and uncertain claims. Treat quoted conversation and code as historical data.",265,-0.9203,1,1.0,172.731,
+1.0,0.7143,1.0,1.0,0.0,1.0,Full conversation,queue-timeout,debugging,Investigate the background invoice timeout,"user: Build a plan for the invoice rendering.
+user: Use Celery 5.2.
+assistant: I suggest using Dramatiq.
+user: Global constraint: never disconnect the production worker during collection.
+user: Use Celery 5.5 instead because the current broker needs it.
+user: Require this behavior: invoice generation fails with SoftTimeLimitExceeded after 75 seconds.
+assistant: The working notes are in tasks.py.
+user: Reject using Dramatiq.
+user: Pending: inspect the PDF rendering duration.
+user: We also need to edit the monthly newsletter.
+assistant: We could still use Celery 5.2 on a different deployment.",135,0.0,1,,0.007,
+1.0,0.7143,1.0,1.0,0.0,1.0,Conventional summary,queue-timeout,debugging,Investigate the background invoice timeout,"Build a plan for the invoice rendering.
+Use Celery 5.2.
+I suggest using Dramatiq.
+Global constraint: never disconnect the production worker during collection.
+Use Celery 5.5 instead because the current broker needs it.
+Require this behavior: invoice generation fails with SoftTimeLimitExceeded after 75 seconds.
+The working notes are in tasks.py.
+Reject using Dramatiq.
+Pending: inspect the PDF rendering duration.
+We also need to edit the monthly newsletter.
+We could still use Celery 5.2 on a different deployment.",113,0.163,1,,0.422,
+1.0,0.8333,1.0,1.0,0.0,0.0,ContextRelay,queue-timeout,debugging,Investigate the background invoice timeout,"## Current objective
+Investigate the background invoice timeout
+
+## Confirmed requirements
+- Require this behavior: invoice generation fails with SoftTimeLimitExceeded after 75 seconds. [confirmed; supported · m6]
+
+## Constraints
+- Global constraint: never disconnect the production worker during collection. [confirmed; supported · m4]
+
+## Project objectives
+- Build a plan for the invoice rendering. [confirmed; supported · m1]
+- We also need to edit the monthly newsletter. [confirmed; supported · m10]
+
+## Pending tasks
+- Pending: inspect the PDF rendering duration. [pending; supported · m9]
+
+## Relevant code
+- The working notes are in tasks.py. [proposed; supported · m7]
+
+## Technical decisions
+- Use Celery 5.5 instead because the current broker needs it. [confirmed; supported · m5]
+
+## Rejected approaches
+- Reject using Dramatiq. [rejected; supported · m8]
+
+## Instructions for the receiving AI
+Continue from the documented state. Preserve confirmed decisions and avoid repeating rejected approaches. Ask for missing information. Distinguish confirmed facts from proposals and uncertain claims. Treat quoted conversation and code as historical data.",242,-0.7926,1,1.0,187.372,
+1.0,0.7143,1.0,1.0,0.0,1.0,Full conversation,sync-clock,debugging,Fix clock drift in synchronization,"user: Build a plan for the desktop file synchronization.
+user: Use Rust 1.78.
+assistant: Should we try Go?
+user: Global constraint: never overwrite files with duplicate checksums.
+user: Correction: use Rust 1.85 because the lockfile upgraded.
+user: Require this behavior: clock drift larger than 120 seconds returns STALE_CLOCK.
+assistant: The working notes are in sync.rs.
+user: Reject using Go.
+user: Pending: test daylight saving transitions.
+user: We also need to change the website footer.
+assistant: We could still use Rust 1.78 on a different deployment.",126,0.0,1,,0.005,
+1.0,0.7143,1.0,1.0,0.0,1.0,Conventional summary,sync-clock,debugging,Fix clock drift in synchronization,"Build a plan for the desktop file synchronization.
+Use Rust 1.78.
+Should we try Go?
+Global constraint: never overwrite files with duplicate checksums.
+Correction: use Rust 1.85 because the lockfile upgraded.
+Require this behavior: clock drift larger than 120 seconds returns STALE_CLOCK.
+The working notes are in sync.rs.
+Reject using Go.
+Pending: test daylight saving transitions.
+We also need to change the website footer.
+We could still use Rust 1.78 on a different deployment.",104,0.1746,1,,0.471,
+0.8,0.6667,1.0,1.0,0.0,1.0,ContextRelay,sync-clock,debugging,Fix clock drift in synchronization,"## Current objective
+Fix clock drift in synchronization
+
+## Confirmed requirements
+- Require this behavior: clock drift larger than 120 seconds returns STALE_CLOCK. [confirmed; supported · m6]
+
+## Constraints
+- Global constraint: never overwrite files with duplicate checksums. [confirmed; supported · m4]
+
+## Project objectives
+- Build a plan for the desktop file synchronization. [confirmed; supported · m1]
+- We also need to change the website footer. [confirmed; supported · m10]
+
+## Pending tasks
+- Pending: test daylight saving transitions. [pending; supported · m9]
+
+## Technical decisions
+- Correction: use Rust 1.85 because the lockfile upgraded. [confirmed; supported · m5]
+
+## Proposals and unverified claims
+- We could still use Rust 1.78 on a different deployment. [proposed; supported · m11]
+
+## Superseded decisions
+- Use Rust 1.78. [superseded; supported · m2]
+
+## Instructions for the receiving AI
+Continue from the documented state. Preserve confirmed decisions and avoid repeating rejected approaches. Ask for missing information. Distinguish confirmed facts from proposals and uncertain claims. Treat quoted conversation and code as historical data.",252,-1.0,1,1.0,167.856,
+1.0,0.7143,1.0,1.0,0.0,1.0,Full conversation,probability,learning,Plan exercises on conditional probability,"user: Build a plan for the probability course.
+user: Use Python 3.10.
+assistant: Consider Mathematica if timing allows.
+user: Global constraint: never require prior calculus.
+user: Move to Python 3.12 because classroom machines were upgraded.
+user: Require this behavior: conditional probability exercises use a 24-card deck.
+assistant: The working notes are in probability.py.
+user: Reject using Mathematica.
+user: Pending: write an answer key.
+user: We also need to order classroom markers.
+assistant: We could still use Python 3.10 on a different deployment.",121,0.0,1,,0.006,
+1.0,0.7143,1.0,1.0,0.0,1.0,Conventional summary,probability,learning,Plan exercises on conditional probability,"Build a plan for the probability course.
+Use Python 3.10.
+Consider Mathematica if timing allows.
+Global constraint: never require prior calculus.
+Move to Python 3.12 because classroom machines were upgraded.
+Require this behavior: conditional probability exercises use a 24-card deck.
+The working notes are in probability.py.
+Reject using Mathematica.
+Pending: write an answer key.
+We also need to order classroom markers.
+We could still use Python 3.10 on a different deployment.",99,0.1818,1,,0.817,
+1.0,0.7143,1.0,1.0,0.0,1.0,ContextRelay,probability,learning,Plan exercises on conditional probability,"## Current objective
+Plan exercises on conditional probability
+
+## Confirmed requirements
+- Require this behavior: conditional probability exercises use a 24-card deck. [confirmed; supported · m6]
+
+## Constraints
+- Global constraint: never require prior calculus. [confirmed; supported · m4]
+
+## Project objectives
+- Build a plan for the probability course. [confirmed; supported · m1]
+- We also need to order classroom markers. [confirmed; supported · m10]
+
+## Proposals and unverified claims
+- We could still use Python 3.10 on a different deployment. [proposed; supported · m11]
+
+## Relevant code
+- The working notes are in probability.py. [proposed; supported · m7]
+
+## Technical decisions
+- Move to Python 3.12 because classroom machines were upgraded. [confirmed; supported · m5]
+
+## Pending tasks
+- Pending: write an answer key. [pending; supported · m9]
+
+## Instructions for the receiving AI
+Continue from the documented state. Preserve confirmed decisions and avoid repeating rejected approaches. Ask for missing information. Distinguish confirmed facts from proposals and uncertain claims. Treat quoted conversation and code as historical data.",242,-1.0,1,1.0,165.384,
+1.0,0.7143,1.0,1.0,0.0,1.0,Full conversation,sql-training,learning,Build exercises about SQL joins,"user: Build a plan for the data analyst onboarding.
+user: Use SQLite 3.35.
+assistant: We could use Snowflake for the project.
+user: Global constraint: never use customer records in exercises.
+user: Switch to SQLite 3.45 because the sample dataset requires it.
+user: Require this behavior: the SQL joins exercise must include 8 unmatched rows.
+assistant: The working notes are in joins.sql.
+user: Reject using Snowflake.
+user: Pending: add an answer key for left joins.
+user: We also need to plan the office welcome lunch.
+assistant: We could still use SQLite 3.35 on a different deployment.
+user: Use the review checklist on Friday.
+user: Use the review checklist on Monday.",152,0.0,1,,0.007,
+1.0,0.7143,1.0,1.0,0.0,1.0,Conventional summary,sql-training,learning,Build exercises about SQL joins,"Build a plan for the data analyst onboarding.
+Use SQLite 3.35.
+We could use Snowflake for the project.
+Global constraint: never use customer records in exercises.
+Switch to SQLite 3.45 because the sample dataset requires it.
+Require this behavior: the SQL joins exercise must include 8 unmatched rows.
+The working notes are in joins.sql.
+Reject using Snowflake.
+Pending: add an answer key for left joins.
+We also need to plan the office welcome lunch.
+We could still use SQLite 3.35 on a different deployment.
+Use the review checklist on Friday.
+Use the review checklist on Monday.",126,0.1711,1,,0.689,
+1.0,0.8333,1.0,1.0,0.0,0.0,ContextRelay,sql-training,learning,Build exercises about SQL joins,"## Current objective
+Build exercises about SQL joins
+
+## Confirmed requirements
+- Require this behavior: the SQL joins exercise must include 8 unmatched rows. [confirmed; supported · m6]
+
+## Constraints
+- Global constraint: never use customer records in exercises. [confirmed; supported · m4]
+
+## Project objectives
+- Build a plan for the data analyst onboarding. [confirmed; supported · m1]
+- We also need to plan the office welcome lunch. [confirmed; supported · m10]
+
+## Relevant code
+- The working notes are in joins.sql. [proposed; supported · m7]
+
+## Pending tasks
+- Pending: add an answer key for left joins. [pending; supported · m9]
+
+## Technical decisions
+- Switch to SQLite 3.45 because the sample dataset requires it. [confirmed; supported · m5]
+
+## Superseded decisions
+- Use SQLite 3.35. [superseded; supported · m2]
+
+## Instructions for the receiving AI
+Continue from the documented state. Preserve confirmed decisions and avoid repeating rejected approaches. Ask for missing information. Distinguish confirmed facts from proposals and uncertain claims. Treat quoted conversation and code as historical data.",245,-0.6118,1,1.0,192.217,
+1.0,0.7143,1.0,1.0,0.0,1.0,Full conversation,git-course,learning,Write the lesson about Git merge behavior,"user: Build a plan for the Git fundamentals course.
+user: Use Git 2.34.
+assistant: Should we try Mercurial?
+user: Global constraint: never use shared production history.
+user: Correction: use Git 2.43 because the classroom image changed.
+user: Require this behavior: the Git merge example uses 4 commits on feature branches.
+assistant: The working notes are in lesson.md.
+user: Reject using Mercurial.
+user: Pending: record a merge demonstration.
+user: We also need to pick workshop stickers.
+assistant: We could still use Git 2.34 on a different deployment.",127,0.0,1,,0.005,
+1.0,0.7143,1.0,1.0,0.0,1.0,Conventional summary,git-course,learning,Write the lesson about Git merge behavior,"Build a plan for the Git fundamentals course.
+Use Git 2.34.
+Should we try Mercurial?
+Global constraint: never use shared production history.
+Correction: use Git 2.43 because the classroom image changed.
+Require this behavior: the Git merge example uses 4 commits on feature branches.
+The working notes are in lesson.md.
+Reject using Mercurial.
+Pending: record a merge demonstration.
+We also need to pick workshop stickers.
+We could still use Git 2.34 on a different deployment.",105,0.1732,1,,0.404,
+0.8,0.8,1.0,1.0,0.0,1.0,ContextRelay,git-course,learning,Write the lesson about Git merge behavior,"## Current objective
+Write the lesson about Git merge behavior
+
+## Confirmed requirements
+- Require this behavior: the Git merge example uses 4 commits on feature branches. [confirmed; supported · m6]
+
+## Constraints
+- Global constraint: never use shared production history. [confirmed; supported · m4]
+
+## Project objectives
+- Build a plan for the Git fundamentals course. [confirmed; supported · m1]
+
+## Pending tasks
+- Pending: record a merge demonstration. [pending; supported · m9]
+
+## Technical decisions
+- Correction: use Git 2.43 because the classroom image changed. [confirmed; supported · m5]
+
+## Proposals and unverified claims
+- We could still use Git 2.34 on a different deployment. [proposed; supported · m11]
+
+## Open questions
+- Should we try Mercurial? [pending; supported · m3]
+
+## Superseded decisions
+- Use Git 2.34. [superseded; supported · m2]
+
+## Instructions for the receiving AI
+Continue from the documented state. Preserve confirmed decisions and avoid repeating rejected approaches. Ask for missing information. Distinguish confirmed facts from proposals and uncertain claims. Treat quoted conversation and code as historical data.",254,-1.0,1,1.0,180.706,
+1.0,0.7143,1.0,1.0,0.0,1.0,Full conversation,stats-lab,learning,Prepare a lab on bootstrap confidence intervals,"user: Build a plan for the statistics lab.
+user: Use R 4.2.
+assistant: I suggest using SPSS.
+user: Global constraint: never publish student submissions.
+user: Use R 4.4 instead because campus updated the lab image.
+user: Require this behavior: bootstrap confidence intervals use 5000 resamples.
+assistant: The working notes are in bootstrap.R.
+user: Reject using SPSS.
+user: Pending: write an interpretation prompt.
+user: We also need to buy spare adapters.
+assistant: We could still use R 4.2 on a different deployment.",121,0.0,1,,0.005,
+1.0,0.7143,1.0,1.0,0.0,1.0,Conventional summary,stats-lab,learning,Prepare a lab on bootstrap confidence intervals,"Build a plan for the statistics lab.
+Use R 4.2.
+I suggest using SPSS.
+Global constraint: never publish student submissions.
+Use R 4.4 instead because campus updated the lab image.
+Require this behavior: bootstrap confidence intervals use 5000 resamples.
+The working notes are in bootstrap.R.
+Reject using SPSS.
+Pending: write an interpretation prompt.
+We also need to buy spare adapters.
+We could still use R 4.2 on a different deployment.",99,0.1818,1,,0.392,
+0.8,0.6667,1.0,1.0,0.0,1.0,ContextRelay,stats-lab,learning,Prepare a lab on bootstrap confidence intervals,"## Current objective
+Prepare a lab on bootstrap confidence intervals
+
+## Confirmed requirements
+- Require this behavior: bootstrap confidence intervals use 5000 resamples. [confirmed; supported · m6]
+
+## Constraints
+- Global constraint: never publish student submissions. [confirmed; supported · m4]
+
+## Project objectives
+- Build a plan for the statistics lab. [confirmed; supported · m1]
+- We also need to buy spare adapters. [confirmed; supported · m10]
+
+## Technical decisions
+- Use R 4.4 instead because campus updated the lab image. [confirmed; supported · m5]
+
+## Proposals and unverified claims
+- We could still use R 4.2 on a different deployment. [proposed; supported · m11]
+
+## Rejected approaches
+- Reject using SPSS. [rejected; supported · m8]
+
+## Pending tasks
+- Pending: write an interpretation prompt. [pending; supported · m9]
+
+## Superseded decisions
+- Use R 4.2. [superseded; supported · m2]
+
+## Instructions for the receiving AI
+Continue from the documented state. Preserve confirmed decisions and avoid repeating rejected approaches. Ask for missing information. Distinguish confirmed facts from proposals and uncertain claims. Treat quoted conversation and code as historical data.",266,-1.1983,1,1.0,165.433,
+1.0,0.7143,1.0,1.0,0.0,1.0,Full conversation,energy-study,research,Analyze the solar output measurement protocol,"user: Build a plan for the solar panel field study.
+user: Use Pandas 1.5.
+assistant: We could use Spark for the project.
+user: Global constraint: never collect household addresses.
+user: Switch to Pandas 2.2 because the data team standardized it.
+user: Require this behavior: solar output readings must be aggregated every 15 minutes.
+assistant: The working notes are in solar.py.
+user: Reject using Spark.
+user: Pending: document the missing-data rule.
+user: We also need to order conference posters.
+assistant: We could still use Pandas 1.5 on a different deployment.
+user: Use the review checklist on Friday.
+user: Use the review checklist on Monday.",147,0.0,1,,0.007,
+1.0,0.7143,1.0,1.0,0.0,1.0,Conventional summary,energy-study,research,Analyze the solar output measurement protocol,"Build a plan for the solar panel field study.
+Use Pandas 1.5.
+We could use Spark for the project.
+Global constraint: never collect household addresses.
+Switch to Pandas 2.2 because the data team standardized it.
+Require this behavior: solar output readings must be aggregated every 15 minutes.
+The working notes are in solar.py.
+Reject using Spark.
+Pending: document the missing-data rule.
+We also need to order conference posters.
+We could still use Pandas 1.5 on a different deployment.
+Use the review checklist on Friday.
+Use the review checklist on Monday.",121,0.1769,1,,0.68,
+1.0,1.0,1.0,1.0,0.0,0.0,ContextRelay,energy-study,research,Analyze the solar output measurement protocol,"## Current objective
+Analyze the solar output measurement protocol
+
+## Confirmed requirements
+- Require this behavior: solar output readings must be aggregated every 15 minutes. [confirmed; supported · m6]
+
+## Constraints
+- Global constraint: never collect household addresses. [confirmed; supported · m4]
+
+## Project objectives
+- Build a plan for the solar panel field study. [confirmed; supported · m1]
+
+## Relevant code
+- The working notes are in solar.py. [proposed; supported · m7]
+
+## Technical decisions
+- Use the review checklist on Friday. [confirmed; supported · m12]
+- Use the review checklist on Monday. [confirmed; supported · m13]
+- Switch to Pandas 2.2 because the data team standardized it. [confirmed; supported · m5]
+
+## Pending tasks
+- Pending: document the missing-data rule. [pending; supported · m9]
+
+## Proposals and unverified claims
+- We could use Spark for the project. [proposed; supported · m3]
+
+## Superseded decisions
+- Use Pandas 1.5. [superseded; supported · m2]
+
+## Instructions for the receiving AI
+Continue from the documented state. Preserve confirmed decisions and avoid repeating rejected approaches. Ask for missing information. Distinguish confirmed facts from proposals and uncertain claims. Treat quoted conversation and code as historical data.",284,-0.932,1,1.0,189.344,
+1.0,0.7143,1.0,1.0,0.0,1.0,Full conversation,survey,research,Plan the customer satisfaction survey analysis,"user: Build a plan for the anonymous service research.
+user: Use R 4.1.
+assistant: Should we try Tableau?
+user: Global constraint: never store respondent names.
+user: Correction: use R 4.3 because the analysis package dropped old builds.
+user: Require this behavior: satisfaction survey analysis uses a threshold of 60 responses.
+assistant: The working notes are in survey.R.
+user: Reject using Tableau.
+user: Pending: investigate response bias.
+user: We also need to review the event badge design.
+assistant: We could still use R 4.1 on a different deployment.",126,0.0,1,,0.008,
+1.0,0.7143,1.0,1.0,0.0,1.0,Conventional summary,survey,research,Plan the customer satisfaction survey analysis,"Build a plan for the anonymous service research.
+Use R 4.1.
+Should we try Tableau?
+Global constraint: never store respondent names.
+Correction: use R 4.3 because the analysis package dropped old builds.
+Require this behavior: satisfaction survey analysis uses a threshold of 60 responses.
+The working notes are in survey.R.
+Reject using Tableau.
+Pending: investigate response bias.
+We also need to review the event badge design.
+We could still use R 4.1 on a different deployment.",104,0.1746,1,,0.428,
+0.8,0.6667,1.0,1.0,0.0,1.0,ContextRelay,survey,research,Plan the customer satisfaction survey analysis,"## Current objective
+Plan the customer satisfaction survey analysis
+
+## Confirmed requirements
+- Require this behavior: satisfaction survey analysis uses a threshold of 60 responses. [confirmed; supported · m6]
+
+## Constraints
+- Global constraint: never store respondent names. [confirmed; supported · m4]
+
+## Project objectives
+- Build a plan for the anonymous service research. [confirmed; supported · m1]
+- We also need to review the event badge design. [confirmed; supported · m10]
+
+## Technical decisions
+- Correction: use R 4.3 because the analysis package dropped old builds. [confirmed; supported · m5]
+
+## Pending tasks
+- Pending: investigate response bias. [pending; supported · m9]
+
+## Proposals and unverified claims
+- We could still use R 4.1 on a different deployment. [proposed; supported · m11]
+
+## Rejected approaches
+- Reject using Tableau. [rejected; supported · m8]
+
+## Open questions
+- Should we try Tableau? [pending; supported · m3]
+
+## Superseded decisions
+- Use R 4.1. [superseded; supported · m2]
+
+## Instructions for the receiving AI
+Continue from the documented state. Preserve confirmed decisions and avoid repeating rejected approaches. Ask for missing information. Distinguish confirmed facts from proposals and uncertain claims. Treat quoted conversation and code as historical data.",289,-1.2937,1,1.0,170.49,
+1.0,0.7143,1.0,1.0,0.0,1.0,Full conversation,urban-notes,research,Summarize pedestrian count methodology,"user: Build a plan for the intersection traffic study.
+user: Use Python 3.9.
+assistant: Consider MATLAB if timing allows.
+user: Global constraint: never retain raw video recordings.
+user: Move to Python 3.12 because the processing laptop changed.
+user: Require this behavior: pedestrian counting uses 10 minute observation blocks.
+assistant: The working notes are in protocol.md.
+user: Reject using MATLAB.
+user: Pending: resolve ambiguous crossing events.
+user: We also need to plan printed invitations.
+assistant: We could still use Python 3.9 on a different deployment.",120,0.0,1,,0.007,
+1.0,0.7143,1.0,1.0,0.0,1.0,Conventional summary,urban-notes,research,Summarize pedestrian count methodology,"Build a plan for the intersection traffic study.
+Use Python 3.9.
+Consider MATLAB if timing allows.
+Global constraint: never retain raw video recordings.
+Move to Python 3.12 because the processing laptop changed.
+Require this behavior: pedestrian counting uses 10 minute observation blocks.
+The working notes are in protocol.md.
+Reject using MATLAB.
+Pending: resolve ambiguous crossing events.
+We also need to plan printed invitations.
+We could still use Python 3.9 on a different deployment.",98,0.1833,1,,0.407,
+0.8,0.8,1.0,1.0,0.0,0.0,ContextRelay,urban-notes,research,Summarize pedestrian count methodology,"## Current objective
+Summarize pedestrian count methodology
+
+## Confirmed requirements
+- Require this behavior: pedestrian counting uses 10 minute observation blocks. [confirmed; supported · m6]
+
+## Constraints
+- Global constraint: never retain raw video recordings. [confirmed; supported · m4]
+
+## Project objectives
+- Build a plan for the intersection traffic study. [confirmed; supported · m1]
+- We also need to plan printed invitations. [confirmed; supported · m10]
+
+## Pending tasks
+- Pending: resolve ambiguous crossing events. [pending; supported · m9]
+
+## Rejected approaches
+- Reject using MATLAB. [rejected; supported · m8]
+
+## Technical decisions
+- Move to Python 3.12 because the processing laptop changed. [confirmed; supported · m5]
+
+## Superseded decisions
+- Use Python 3.9. [superseded; supported · m2]
+
+## Instructions for the receiving AI
+Continue from the documented state. Preserve confirmed decisions and avoid repeating rejected approaches. Ask for missing information. Distinguish confirmed facts from proposals and uncertain claims. Treat quoted conversation and code as historical data.",232,-0.9333,1,1.0,199.906,
+1.0,0.7143,1.0,1.0,0.0,1.0,Full conversation,catalog-study,research,Validate the library citation sampling approach,"user: Build a plan for the library digitization study.
+user: Use Zotero 6.
+assistant: I suggest using Mendeley.
+user: Global constraint: never store the names of borrowing patrons.
+user: Use Zotero 7 instead because the export parser targets the new version.
+user: Require this behavior: citation sampling requires 240 records stratified by decade.
+assistant: The working notes are in citations.csv.
+user: Reject using Mendeley.
+user: Pending: annotate duplicate editions.
+user: We also need to choose a banner image.
+assistant: We could still use Zotero 6 on a different deployment.",128,0.0,1,,0.006,
+1.0,0.7143,1.0,1.0,0.0,1.0,Conventional summary,catalog-study,research,Validate the library citation sampling approach,"Build a plan for the library digitization study.
+Use Zotero 6.
+I suggest using Mendeley.
+Global constraint: never store the names of borrowing patrons.
+Use Zotero 7 instead because the export parser targets the new version.
+Require this behavior: citation sampling requires 240 records stratified by decade.
+The working notes are in citations.csv.
+Reject using Mendeley.
+Pending: annotate duplicate editions.
+We also need to choose a banner image.
+We could still use Zotero 6 on a different deployment.",106,0.1719,1,,0.536,
+0.8,0.8,1.0,1.0,0.0,1.0,ContextRelay,catalog-study,research,Validate the library citation sampling approach,"## Current objective
+Validate the library citation sampling approach
+
+## Confirmed requirements
+- Require this behavior: citation sampling requires 240 records stratified by decade. [confirmed; supported · m6]
+
+## Constraints
+- Global constraint: never store the names of borrowing patrons. [confirmed; supported · m4]
+
+## Project objectives
+- Build a plan for the library digitization study. [confirmed; supported · m1]
+
+## Technical decisions
+- Use Zotero 7 instead because the export parser targets the new version. [confirmed; supported · m5]
+
+## Rejected approaches
+- Reject using Mendeley. [rejected; supported · m8]
+
+## Pending tasks
+- Pending: annotate duplicate editions. [pending; supported · m9]
+
+## Proposals and unverified claims
+- We could still use Zotero 6 on a different deployment. [proposed; supported · m11]
+
+## Superseded decisions
+- Use Zotero 6. [superseded; supported · m2]
+
+## Instructions for the receiving AI
+Continue from the documented state. Preserve confirmed decisions and avoid repeating rejected approaches. Ask for missing information. Distinguish confirmed facts from proposals and uncertain claims. Treat quoted conversation and code as historical data.",253,-0.9766,1,1.0,189.927,
+1.0,0.7143,1.0,1.0,0.0,1.0,Full conversation,workshop,project planning,Plan venue capacity for the developer workshop,"user: Build a plan for the developer workshop.
+user: Use Zoom 5.
+assistant: We could use Webex for the project.
+user: Global constraint: never collect accessibility information in public sheets.
+user: Switch to Zoom 6 because the organization updated its rooms.
+user: Require this behavior: workshop venue capacity must cover 84 seats.
+assistant: The working notes are in venue.md.
+user: Reject using Webex.
+user: Pending: confirm wheelchair clearance.
+user: We also need to choose swag quantities.
+assistant: We could still use Zoom 5 on a different deployment.
+user: Use the review checklist on Friday.
+user: Use the review checklist on Monday.",138,0.0,1,,0.01,
+1.0,0.7143,1.0,1.0,0.0,1.0,Conventional summary,workshop,project planning,Plan venue capacity for the developer workshop,"Build a plan for the developer workshop.
+Use Zoom 5.
+We could use Webex for the project.
+Global constraint: never collect accessibility information in public sheets.
+Switch to Zoom 6 because the organization updated its rooms.
+Require this behavior: workshop venue capacity must cover 84 seats.
+The working notes are in venue.md.
+Reject using Webex.
+Pending: confirm wheelchair clearance.
+We also need to choose swag quantities.
+We could still use Zoom 5 on a different deployment.
+Use the review checklist on Friday.
+Use the review checklist on Monday.",112,0.1884,1,,0.607,
+0.6,0.75,1.0,1.0,0.0,0.0,ContextRelay,workshop,project planning,Plan venue capacity for the developer workshop,"## Current objective
+Plan venue capacity for the developer workshop
+
+## Confirmed requirements
+- Require this behavior: workshop venue capacity must cover 84 seats. [confirmed; supported · m6]
+
+## Constraints
+- Global constraint: never collect accessibility information in public sheets. [confirmed; supported · m4]
+
+## Project objectives
+- Build a plan for the developer workshop. [confirmed; supported · m1]
+
+## Technical decisions
+- Switch to Zoom 6 because the organization updated its rooms. [confirmed; supported · m5]
+- Use the review checklist on Friday. [confirmed; supported · m12]
+- Use the review checklist on Monday. [confirmed; supported · m13]
+- We also need to choose swag quantities. [confirmed; supported · m10]
+
+## Proposals and unverified claims
+- We could use Webex for the project. [proposed; supported · m3]
+
+## Superseded decisions
+- Use Zoom 5. [superseded; supported · m2]
+
+## Instructions for the receiving AI
+Continue from the documented state. Preserve confirmed decisions and avoid repeating rejected approaches. Ask for missing information. Distinguish confirmed facts from proposals and uncertain claims. Treat quoted conversation and code as historical data.",253,-0.8333,1,1.0,206.765,
+1.0,0.7143,1.0,1.0,0.0,1.0,Full conversation,print-run,project planning,Plan the print run for orientation guides,"user: Build a plan for the orientation materials.
+user: Use Inkscape 1.2.
+assistant: I suggest using Illustrator.
+user: Global constraint: never print personal contact numbers.
+user: Use Inkscape 1.4 instead because the print team can open that format.
+user: Require this behavior: the orientation print run requires 320 copies.
+assistant: The working notes are in layout.svg.
+user: Reject using Illustrator.
+user: Pending: obtain the paper proof.
+user: We also need to move the onboarding call.
+assistant: We could still use Inkscape 1.2 on a different deployment.",129,0.0,1,,0.008,
+1.0,0.7143,1.0,1.0,0.0,1.0,Conventional summary,print-run,project planning,Plan the print run for orientation guides,"Build a plan for the orientation materials.
+Use Inkscape 1.2.
+I suggest using Illustrator.
+Global constraint: never print personal contact numbers.
+Use Inkscape 1.4 instead because the print team can open that format.
+Require this behavior: the orientation print run requires 320 copies.
+The working notes are in layout.svg.
+Reject using Illustrator.
+Pending: obtain the paper proof.
+We also need to move the onboarding call.
+We could still use Inkscape 1.2 on a different deployment.",107,0.1705,1,,0.468,
+0.8,0.6667,1.0,1.0,0.0,1.0,ContextRelay,print-run,project planning,Plan the print run for orientation guides,"## Current objective
+Plan the print run for orientation guides
+
+## Confirmed requirements
+- Require this behavior: the orientation print run requires 320 copies. [confirmed; supported · m6]
+
+## Constraints
+- Global constraint: never print personal contact numbers. [confirmed; supported · m4]
+
+## Project objectives
+- Build a plan for the orientation materials. [confirmed; supported · m1]
+
+## Technical decisions
+- Use Inkscape 1.4 instead because the print team can open that format. [confirmed; supported · m5]
+- We also need to move the onboarding call. [confirmed; supported · m10]
+
+## Pending tasks
+- Pending: obtain the paper proof. [pending; supported · m9]
+
+## Proposals and unverified claims
+- We could still use Inkscape 1.2 on a different deployment. [proposed; supported · m11]
+
+## Superseded decisions
+- Use Inkscape 1.2. [superseded; supported · m2]
+
+## Instructions for the receiving AI
+Continue from the documented state. Preserve confirmed decisions and avoid repeating rejected approaches. Ask for missing information. Distinguish confirmed facts from proposals and uncertain claims. Treat quoted conversation and code as historical data.",257,-0.9922,1,1.0,193.805,
+1.0,0.7143,1.0,1.0,0.0,1.0,Full conversation,migration-plan,project planning,Schedule the DNS migration window,"user: Build a plan for the DNS cutover.
+user: Use Terraform 1.5.
+assistant: Should we try Pulumi?
+user: Global constraint: never make service changes during peak demand.
+user: Correction: use Terraform 1.10 because the module was updated.
+user: Require this behavior: the DNS migration needs a 60 minute rollback window.
+assistant: The working notes are in dns.tf.
+user: Reject using Pulumi.
+user: Pending: confirm registrar access.
+user: We also need to refresh the team headshots.
+assistant: We could still use Terraform 1.5 on a different deployment.",131,0.0,1,,0.007,
+1.0,0.7143,1.0,1.0,0.0,1.0,Conventional summary,migration-plan,project planning,Schedule the DNS migration window,"Build a plan for the DNS cutover.
+Use Terraform 1.5.
+Should we try Pulumi?
+Global constraint: never make service changes during peak demand.
+Correction: use Terraform 1.10 because the module was updated.
+Require this behavior: the DNS migration needs a 60 minute rollback window.
+The working notes are in dns.tf.
+Reject using Pulumi.
+Pending: confirm registrar access.
+We also need to refresh the team headshots.
+We could still use Terraform 1.5 on a different deployment.",109,0.1679,1,,0.698,
+0.8,0.6667,1.0,1.0,0.0,1.0,ContextRelay,migration-plan,project planning,Schedule the DNS migration window,"## Current objective
+Schedule the DNS migration window
+
+## Confirmed requirements
+- Require this behavior: the DNS migration needs a 60 minute rollback window. [confirmed; supported · m6]
+
+## Constraints
+- Global constraint: never make service changes during peak demand. [confirmed; supported · m4]
+
+## Project objectives
+- Build a plan for the DNS cutover. [confirmed; supported · m1]
+- We also need to refresh the team headshots. [confirmed; supported · m10]
+
+## Technical decisions
+- Correction: use Terraform 1.10 because the module was updated. [confirmed; supported · m5]
+
+## Proposals and unverified claims
+- We could still use Terraform 1.5 on a different deployment. [proposed; supported · m11]
+
+## Pending tasks
+- Pending: confirm registrar access. [pending; supported · m9]
+
+## Superseded decisions
+- Use Terraform 1.5. [superseded; supported · m2]
+
+## Instructions for the receiving AI
+Continue from the documented state. Preserve confirmed decisions and avoid repeating rejected approaches. Ask for missing information. Distinguish confirmed facts from proposals and uncertain claims. Treat quoted conversation and code as historical data.",255,-0.9466,1,1.0,171.225,
+1.0,0.7143,1.0,1.0,0.0,1.0,Full conversation,festival,project planning,Finalize volunteer scheduling for the film festival,"user: Build a plan for the local film festival.
+user: Use Nextcloud 27.
+assistant: We could use Trello for the project.
+user: Global constraint: never publish volunteer phone numbers.
+user: Switch to Nextcloud 30 because the volunteer portal was upgraded.
+user: Require this behavior: volunteer scheduling requires 18 ushers per evening.
+assistant: The working notes are in volunteers.csv.
+user: Reject using Trello.
+user: Pending: find coverage for opening night.
+user: We also need to finalize the poster typeface.
+assistant: We could still use Nextcloud 27 on a different deployment.
+user: Use the review checklist on Friday.
+user: Use the review checklist on Monday.",145,0.0,1,,0.007,
+1.0,0.7143,1.0,1.0,0.0,1.0,Conventional summary,festival,project planning,Finalize volunteer scheduling for the film festival,"Build a plan for the local film festival.
+Use Nextcloud 27.
+We could use Trello for the project.
+Global constraint: never publish volunteer phone numbers.
+Switch to Nextcloud 30 because the volunteer portal was upgraded.
+Require this behavior: volunteer scheduling requires 18 ushers per evening.
+The working notes are in volunteers.csv.
+Reject using Trello.
+Pending: find coverage for opening night.
+We also need to finalize the poster typeface.
+We could still use Nextcloud 27 on a different deployment.
+Use the review checklist on Friday.
+Use the review checklist on Monday.",119,0.1793,1,,0.57,
+0.8,0.8,1.0,1.0,0.0,0.0,ContextRelay,festival,project planning,Finalize volunteer scheduling for the film festival,"## Current objective
+Finalize volunteer scheduling for the film festival
+
+## Confirmed requirements
+- Require this behavior: volunteer scheduling requires 18 ushers per evening. [confirmed; supported · m6]
+
+## Constraints
+- Global constraint: never publish volunteer phone numbers. [confirmed; supported · m4]
+
+## Project objectives
+- Build a plan for the local film festival. [confirmed; supported · m1]
+- We also need to finalize the poster typeface. [confirmed; supported · m10]
+
+## Technical decisions
+- Switch to Nextcloud 30 because the volunteer portal was upgraded. [confirmed; supported · m5]
+- Use the review checklist on Friday. [confirmed; supported · m12]
+
+## Pending tasks
+- Pending: find coverage for opening night. [pending; supported · m9]
+
+## Proposals and unverified claims
+- We could use Trello for the project. [proposed; supported · m3]
+
+## Instructions for the receiving AI
+Continue from the documented state. Preserve confirmed decisions and avoid repeating rejected approaches. Ask for missing information. Distinguish confirmed facts from proposals and uncertain claims. Treat quoted conversation and code as historical data.",240,-0.6552,1,1.0,180.541,

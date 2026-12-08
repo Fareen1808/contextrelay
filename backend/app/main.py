@@ -9,6 +9,7 @@ from time import perf_counter
 from typing import Literal
 from uuid import uuid4
 
+import httpx
 from dotenv import load_dotenv
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -320,7 +321,7 @@ def evaluate(request: EvaluationRequest, db: Session = Depends(session)):
         raise HTTPException(422, "Approve external processing before running a live benchmark")
     try:
         result = run_evaluation(request.budget, request.split, request.provider, request.model, request.strategy, EMBEDDING)
-    except (RuntimeError, ValueError, ImportError, OSError):
+    except (RuntimeError, ValueError, ImportError, OSError, KeyError, TypeError, httpx.HTTPError):
         raise HTTPException(503, "Evaluation failed. Check the model, dependencies, and provider configuration.") from None
     key = str(uuid4())
     data = {"id": key, **result}
