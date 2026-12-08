@@ -1,0 +1,27 @@
+# GenAI concepts in ContextRelay
+
+Each row names the implementation, why it is there, its trade-off, and an interview prompt.
+
+| Concept | Meaning, implementation, and trade-off | Interview prompt |
+| --- | --- | --- |
+| LLMs | Generative language models turn text into candidate records. `extract.complete` sends a bounded transcript batch to the chosen provider. Output quality varies and calls add cost and privacy exposure. | When would you choose the offline extractor? |
+| Tokenization | Tokenizers map text to model units. `tokens.count` uses cl100k_base on final serialization. Other providers may count differently. | Why count after rendering? |
+| Embeddings | Dense vectors encode semantic relationships. `retrieval.vector_search` embeds chunks and records and reuses a digest-keyed index. Synonyms can match while exact identifiers can be weak. | How would you measure embedding drift? |
+| Cosine similarity | Angular similarity describes direction agreement. Unit-normalized vectors let FAISS use inner products. Numeric precision and embedding quality affect score margins. | Why normalize queries and indexed vectors? |
+| Sentence Transformers | A pretrained encoder maps text to vectors. `embedding_model` loads the configured model once per process. Large inputs can exceed its internal token window. | How do pooling and truncation affect retrieval? |
+| FAISS | A vector-search library. `IndexFlatIP` provides exact search and serializes indexes to disk. Exact scanning is attractive for small conversations and scales linearly. | When would you change the index type? |
+| Chunking | Segments define what retrieval can rank. `retrieval.chunks` groups user turns and responses, or builds fixed and overlapping token windows. Turns preserve code yet can be long. | How would you compare chunkers on code recall? |
+| BM25 | A keyword ranker with document-length normalization and saturating frequency. `keyword_scores` keeps common query terms positive in small corpora and preserves delimiters inside file paths and identifiers. Exact terms can dominate mild wording changes. | Why is BM25 useful for error codes? |
+| Hybrid retrieval | Combines semantic and lexical rankings. `retrieve` builds independent candidate lists, then merges them. It adds inference cost when vector search is enabled. | What types of query favor hybrid search? |
+| Reciprocal Rank Fusion | Adds reciprocal rank contributions across lists. `retrieve` calculates 1/(60 + rank), avoiding direct comparison of score scales. Similar scores can flatten original relevance differences. | Why not simply add cosine and BM25? |
+| Reranking | Reorders a shortlist with a more expensive joint query/document model. `cross_encoder` runs only under the rerank strategy. It can improve ordering at additional latency. | How many candidates should be reranked? |
+| RAG | Retrieval supplies material for a later generative task. ContextRelay exports evidence-linked context for a receiving AI and uses an LLM for candidate extraction when enabled. The receiving task runs outside the app. | Where does retrieval end and generation begin? |
+| Structured outputs | Constrained JSON is validated against typed fields. `Extracted` checks categories, evidence and scores, and `extract_batch` retries invalid responses. Valid fields can still contain errors. | Why validate provider JSON locally? |
+| Context engineering | Selects inputs according to task, evidence and budget. `context.generate` ranks records and combines confirmed constraints with relevant history. Ranking weights require calibration. | How does the next task change retrieval? |
+| Temporal reasoning | Tracks which decisions still apply. `context.resolve` considers related records, order and explicit corrections. It handles explicit versions more reliably than implicit policy changes. | Why is newer insufficient for overwriting a record? |
+| Semantic deduplication | Drops very similar records within a category and status. `allocate` compares normalized vectors and protects mandatory/numeric/code records from semantic dedupe. A threshold can miss paraphrases or collapse nuance. | How would you tune the similarity threshold? |
+| Context compression | Fits relevant records and formatting within a finite budget. `allocate` tests all exports and can remove a trailing explanation from an optional record. Greedy selection can miss an optimal combination. | How could a knapsack solver improve allocation? |
+| Grounded generation | Claims link back to source evidence. `Record.source_message_ids` and the inspector connect statements to original messages. Transcript grounding is separate from verifying real-world truth. | How do you handle partial support? |
+| Hallucination verification | Checks claims against evidence. `extract.verify` rejects missing sources, unsupported numbers, and unsupported identifiers. Word overlap gives a conservative heuristic for paraphrases. | What can lexical verification miss? |
+| Guardrails | Restrict how untrusted data enters processing. The app redacts common secret patterns, separates provider instructions from data, and gives providers no tools. Keyword detectors only cover known patterns. | What is the remaining impact of prompt injection? |
+| LLM evaluation | Measures representative tasks against baselines and annotations. `evaluation.run_evaluation` quantifies retention and can send identical questions to a live receiving model. Synthetic coverage and literal scoring limit generalization. | How would you design a stronger held-out set? |

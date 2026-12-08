@@ -136,7 +136,7 @@ def run_evaluation(budget=1000, split="evaluation", provider="offline", model=""
 
 def as_csv(result):
     stream = io.StringIO()
-    writer = csv.DictWriter(stream, fieldnames=list(result["rows"][0]))
+    writer = csv.DictWriter(stream, fieldnames=list(result["rows"][0]), lineterminator="\n")
     writer.writeheader()
     writer.writerows(result["rows"])
     return stream.getvalue()

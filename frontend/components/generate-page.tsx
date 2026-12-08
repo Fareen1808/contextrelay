@@ -112,7 +112,7 @@ export function GeneratePage({ initialConversation, conversations, preferences, 
         </details>
         <details open className="panel collapsible"><summary>Context package</summary>
           {busy ? <Loading label="Retrieving and verifying context"/> : result ? <div className="padded form">
-            <div className="package-metrics"><span><strong>{result.metrics.tokens.toLocaleString()}</strong> / {result.budget.toLocaleString()} tokens</span><span className="badge">{percent(result.metrics.compression)} compression</span></div>
+            <div className="package-metrics"><span><strong>{result.metrics.tokens.toLocaleString()}</strong> / {result.budget.toLocaleString()} tokens</span><span className="badge">{result.metrics.compression < 0 ? percent(-result.metrics.compression) + " larger" : percent(result.metrics.compression) + " smaller"}</span></div>
             <small className="muted">{result.metrics.latency_ms} ms · {result.metrics.strategy.toUpperCase()} · cl100k_base estimate for other tokenizers</small>
             <small className="muted">{result.records.filter((record) => result.selected.includes(record.id) && record.verification === "supported").length} supported of {result.selected.length} exported records</small>
             {result.warnings.map((warning) => <Notice key={warning}>{warning}</Notice>)}

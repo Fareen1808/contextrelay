@@ -1,0 +1,17 @@
+FROM python:3.12-slim
+WORKDIR /app/backend
+
+ARG INSTALL_NEURAL=false
+RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 && rm -rf /var/lib/apt/lists/*
+COPY backend/requirements*.txt ./
+RUN if [ "$INSTALL_NEURAL" = "true" ]; then \
+      pip install --no-cache-dir torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu && \
+      pip install --no-cache-dir -r requirements-neural.txt; \
+    else pip install --no-cache-dir -r requirements.txt; fi
+COPY backend/app ./app
+COPY datasets/samples /app/datasets/samples
+COPY datasets/development /app/datasets/development
+COPY datasets/evaluation /app/datasets/evaluation
+ENV RELAY_DATA_DIR=/app/data TIKTOKEN_CACHE_DIR=/app/data/tokenizer HF_HOME=/app/data/huggingface
+EXPOSE 8000
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]

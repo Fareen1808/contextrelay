@@ -1,0 +1,35 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+      args:
+        INSTALL_NEURAL: ${INSTALL_NEURAL:-false}
+    environment:
+      RELAY_GEMINI_KEY: ${RELAY_GEMINI_KEY:-}
+      RELAY_GEMINI_MODEL: ${RELAY_GEMINI_MODEL:-}
+      RELAY_GROQ_KEY: ${RELAY_GROQ_KEY:-}
+      RELAY_GROQ_MODEL: ${RELAY_GROQ_MODEL:-}
+      RELAY_EMBEDDING_MODEL: ${RELAY_EMBEDDING_MODEL:-sentence-transformers/all-MiniLM-L6-v2}
+      RELAY_RERANK_MODEL: ${RELAY_RERANK_MODEL:-}
+    volumes:
+      - relay-data:/app/data
+    ports:
+      - "127.0.0.1:8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2)"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+  frontend:
+    build:
+      context: frontend
+      args:
+        RELAY_API_ORIGIN: http://backend:8000
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:3000:3000"
+volumes:
+  relay-data:

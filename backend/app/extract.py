@@ -23,7 +23,9 @@ SENSITIVE = re.compile(
 IDENTIFIERS = re.compile(r"\b\d+(?:\.\d+)*\b|\b[\w-]+\.(?:py|tsx?|java|json|ya?ml|toml|sql|md)\b|(?<!\w)/[\w/-]+", re.I)
 CORRECTION = re.compile(r"\b(?:switch to|move to|replace|instead|correction|upgrade to|downgrade to|no longer|change to|change .+ to)\b", re.I)
 RULES = [
+    ("decision", r"^(?:correction\s*:|switch to|move to|replace|upgrade to|downgrade to|change to)"),
     ("constraint", r"\b(?:global constraint|constraint|must not|never|limit|at most|within|only)\b"),
+    ("stack", r"^(?:stack|technology stack)\s*:"),
     ("rejected", r"\b(?:reject|rejected|ruled out|do not use|avoid using)\b"),
     ("resolved", r"\b(?:resolved|fixed|solved)\b"),
     ("pending", r"\b(?:pending|todo|still need|remaining)\b"),

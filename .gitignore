@@ -11,3 +11,4 @@ backend/data/
 test-results/
 playwright-report/
 .DS_Store
+frontend/next-env.d.ts

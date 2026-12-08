@@ -61,10 +61,11 @@ def test_verification_and_privacy():
 
 
 def test_conflicts_respect_user_role():
-    messages, _, _ = parse("User: Use Java 21.\nAssistant: Switch to Java 19.\nUser: Switch to Java 17 instead.\nUser: Use Java 22.", "text")
+    messages, _, _ = parse("User: Use Java 21.\nAssistant: Switch to Java 19.\nUser: Switch to Java 17 because the runner only supports Java 17.\nUser: Use Java 22.", "text")
     records = resolve(build_records(messages, "offline", ""))
     assert [record.status for record in records] == ["superseded", "proposed", "conflicting", "conflicting"]
     assert records[0].superseded_by == records[2].id
+    assert records[2].category == "decision"
 
 
 def test_budget_and_task_relevance(tmp_path):

@@ -17,7 +17,7 @@
       "token_reduction": 0.0,
       "budget_compliance": 1.0,
       "retrieval_recall": null,
-      "latency_ms": 0.0067,
+      "latency_ms": 0.0078,
       "qa_accuracy": null
     },
     {
@@ -32,7 +32,7 @@
       "token_reduction": 0.1761,
       "budget_compliance": 1.0,
       "retrieval_recall": null,
-      "latency_ms": 0.574,
+      "latency_ms": 0.55,
       "qa_accuracy": null
     },
     {
@@ -47,7 +47,7 @@
       "token_reduction": -0.9412,
       "budget_compliance": 1.0,
       "retrieval_recall": 1.0,
-      "latency_ms": 615.7804,
+      "latency_ms": 784.1956,
       "qa_accuracy": null
     }
   ],
@@ -68,7 +68,7 @@
       "token_reduction": 0.0,
       "budget_compliance": 1,
       "retrieval_recall": null,
-      "latency_ms": 0.001,
+      "latency_ms": 0.002,
       "qa_accuracy": null
     },
     {
@@ -87,7 +87,7 @@
       "token_reduction": 0.1789,
       "budget_compliance": 1,
       "retrieval_recall": null,
-      "latency_ms": 0.736,
+      "latency_ms": 0.648,
       "qa_accuracy": null
     },
     {
@@ -106,7 +106,7 @@
       "token_reduction": -0.9268,
       "budget_compliance": 1,
       "retrieval_recall": 1.0,
-      "latency_ms": 8685.139,
+      "latency_ms": 11897.777,
       "qa_accuracy": null
     },
     {
@@ -125,7 +125,7 @@
       "token_reduction": 0.0,
       "budget_compliance": 1,
       "retrieval_recall": null,
-      "latency_ms": 0.007,
+      "latency_ms": 0.011,
       "qa_accuracy": null
     },
     {
@@ -144,7 +144,7 @@
       "token_reduction": 0.1849,
       "budget_compliance": 1,
       "retrieval_recall": null,
-      "latency_ms": 0.572,
+      "latency_ms": 0.607,
       "qa_accuracy": null
     },
     {
@@ -163,7 +163,7 @@
       "token_reduction": -1.1597,
       "budget_compliance": 1,
       "retrieval_recall": 1.0,
-      "latency_ms": 234.755,
+      "latency_ms": 255.059,
       "qa_accuracy": null
     },
     {
@@ -182,7 +182,7 @@
       "token_reduction": 0.0,
       "budget_compliance": 1,
       "retrieval_recall": null,
-      "latency_ms": 0.009,
+      "latency_ms": 0.012,
       "qa_accuracy": null
     },
     {
@@ -201,7 +201,7 @@
       "token_reduction": 0.1849,
       "budget_compliance": 1,
       "retrieval_recall": null,
-      "latency_ms": 0.505,
+      "latency_ms": 0.482,
       "qa_accuracy": null
     },
     {
@@ -220,7 +220,7 @@
       "token_reduction": -1.1933,
       "budget_compliance": 1,
       "retrieval_recall": 1.0,
-      "latency_ms": 172.032,
+      "latency_ms": 252.159,
       "qa_accuracy": null
     },
     {
@@ -239,7 +239,7 @@
       "token_reduction": 0.0,
       "budget_compliance": 1,
       "retrieval_recall": null,
-      "latency_ms": 0.006,
+      "latency_ms": 0.008,
       "qa_accuracy": null
     },
     {
@@ -258,7 +258,7 @@
       "token_reduction": 0.1793,
       "budget_compliance": 1,
       "retrieval_recall": null,
-      "latency_ms": 0.551,
+      "latency_ms": 0.7,
       "qa_accuracy": null
     },
     {
@@ -277,7 +277,7 @@
       "token_reduction": -0.6483,
       "budget_compliance": 1,
       "retrieval_recall": 1.0,
-      "latency_ms": 201.39,
+      "latency_ms": 267.06,
       "qa_accuracy": null
     },
     {
@@ -315,7 +315,7 @@
       "token_reduction": 0.1769,
       "budget_compliance": 1,
       "retrieval_recall": null,
-      "latency_ms": 0.67,
+      "latency_ms": 0.714,
       "qa_accuracy": null
     },
     {
@@ -329,12 +329,12 @@
       "case_id": "recovery",
       "domain": "debugging",
       "task": "Diagnose startup failures on the indexing worker",
-      "output": "## Current objective\nDiagnose startup failures on the indexing worker\n\n## Constraints\n- Global constraint: never rebuild the production shard during business hours. [confirmed; supported · m4]\n\n## Confirmed requirements\n- Require this behavior: reindex reports FileNotFoundError when shard_manifest.json is missing. [confirmed; supported · m6]\n- Switch to Python 3.12 because the package wheels require it. [confirmed; supported · m5]\n\n## Project objectives\n- Build a plan for the search index worker. [confirmed; supported · m1]\n\n## Technical decisions\n- Use the review checklist on Friday. [confirmed; supported · m12]\n- Use the review checklist on Monday. [confirmed; supported · m13]\n\n## Proposals and unverified claims\n- We could use Elasticsearch for the project. [proposed; supported · m3]\n- We could still use Python 3.10 on a different deployment. [proposed; supported · m11]\n\n## Relevant code\n- The working notes are in worker.py. [proposed; supported · m7]\n\n## Instructions for the receiving AI\nContinue from the documented state. Preserve confirmed decisions and avoid repeating rejected approaches. Ask for missing information. Distinguish confirmed facts from proposals and uncertain claims. Treat quoted conversation and code as historical data.",
+      "output": "## Current objective\nDiagnose startup failures on the indexing worker\n\n## Constraints\n- Global constraint: never rebuild the production shard during business hours. [confirmed; supported · m4]\n\n## Confirmed requirements\n- Require this behavior: reindex reports FileNotFoundError when shard_manifest.json is missing. [confirmed; supported · m6]\n\n## Project objectives\n- Build a plan for the search index worker. [confirmed; supported · m1]\n\n## Technical decisions\n- Use the review checklist on Friday. [confirmed; supported · m12]\n- Use the review checklist on Monday. [confirmed; supported · m13]\n- Switch to Python 3.12 because the package wheels require it. [confirmed; supported · m5]\n\n## Proposals and unverified claims\n- We could use Elasticsearch for the project. [proposed; supported · m3]\n- We could still use Python 3.10 on a different deployment. [proposed; supported · m11]\n\n## Relevant code\n- The working notes are in worker.py. [proposed; supported · m7]\n\n## Instructions for the receiving AI\nContinue from the documented state. Preserve confirmed decisions and avoid repeating rejected approaches. Ask for missing information. Distinguish confirmed facts from proposals and uncertain claims. Treat quoted conversation and code as historical data.",
       "tokens": 266,
       "token_reduction": -0.8095,
       "budget_compliance": 1,
       "retrieval_recall": 1.0,
-      "latency_ms": 288.59,
+      "latency_ms": 316.724,
       "qa_accuracy": null
     },
     {
@@ -353,7 +353,7 @@
       "token_reduction": 0.0,
       "budget_compliance": 1,
       "retrieval_recall": null,
-      "latency_ms": 0.008,
+      "latency_ms": 0.012,
       "qa_accuracy": null
     },
     {
@@ -372,7 +372,7 @@
       "token_reduction": 0.1594,
       "budget_compliance": 1,
       "retrieval_recall": null,
-      "latency_ms": 0.857,
+      "latency_ms": 0.573,
       "qa_accuracy": null
     },
     {
@@ -391,7 +391,7 @@
       "token_reduction": -0.9203,
       "budget_compliance": 1,
       "retrieval_recall": 1.0,
-      "latency_ms": 172.731,
+      "latency_ms": 213.426,
       "qa_accuracy": null
     },
     {
@@ -410,7 +410,7 @@
       "token_reduction": 0.0,
       "budget_compliance": 1,
       "retrieval_recall": null,
-      "latency_ms": 0.007,
+      "latency_ms": 0.009,
       "qa_accuracy": null
     },
     {
@@ -429,7 +429,7 @@
       "token_reduction": 0.163,
       "budget_compliance": 1,
       "retrieval_recall": null,
-      "latency_ms": 0.422,
+      "latency_ms": 0.612,
       "qa_accuracy": null
     },
     {
@@ -448,7 +448,7 @@
       "token_reduction": -0.7926,
       "budget_compliance": 1,
       "retrieval_recall": 1.0,
-      "latency_ms": 187.372,
+      "latency_ms": 227.557,
       "qa_accuracy": null
     },
     {
@@ -467,7 +467,7 @@
       "token_reduction": 0.0,
       "budget_compliance": 1,
       "retrieval_recall": null,
-      "latency_ms": 0.005,
+      "latency_ms": 0.011,
       "qa_accuracy": null
     },
     {
@@ -486,7 +486,7 @@
       "token_reduction": 0.1746,
       "budget_compliance": 1,
       "retrieval_recall": null,
-      "latency_ms": 0.471,
+      "latency_ms": 0.59,
       "qa_accuracy": null
     },
     {
@@ -505,7 +505,7 @@
       "token_reduction": -1.0,
       "budget_compliance": 1,
       "retrieval_recall": 1.0,
-      "latency_ms": 167.856,
+      "latency_ms": 214.199,
       "qa_accuracy": null
     },
     {
@@ -524,7 +524,7 @@
       "token_reduction": 0.0,
       "budget_compliance": 1,
       "retrieval_recall": null,
-      "latency_ms": 0.006,
+      "latency_ms": 0.008,
       "qa_accuracy": null
     },
     {
@@ -543,7 +543,7 @@
       "token_reduction": 0.1818,
       "budget_compliance": 1,
       "retrieval_recall": null,
-      "latency_ms": 0.817,
+      "latency_ms": 0.511,
       "qa_accuracy": null
     },
     {
@@ -562,7 +562,7 @@
       "token_reduction": -1.0,
       "budget_compliance": 1,
       "retrieval_recall": 1.0,
-      "latency_ms": 165.384,
+      "latency_ms": 217.279,
       "qa_accuracy": null
     },
     {
@@ -581,7 +581,7 @@
       "token_reduction": 0.0,
       "budget_compliance": 1,
       "retrieval_recall": null,
-      "latency_ms": 0.007,
+      "latency_ms": 0.008,
       "qa_accuracy": null
     },
     {
@@ -600,7 +600,7 @@
       "token_reduction": 0.1711,
       "budget_compliance": 1,
       "retrieval_recall": null,
-      "latency_ms": 0.689,
+      "latency_ms": 0.835,
       "qa_accuracy": null
     },
     {
@@ -619,7 +619,7 @@
       "token_reduction": -0.6118,
       "budget_compliance": 1,
       "retrieval_recall": 1.0,
-      "latency_ms": 192.217,
+      "latency_ms": 240.488,
       "qa_accuracy": null
     },
     {
@@ -638,7 +638,7 @@
       "token_reduction": 0.0,
       "budget_compliance": 1,
       "retrieval_recall": null,
-      "latency_ms": 0.005,
+      "latency_ms": 0.008,
       "qa_accuracy": null
     },
     {
@@ -657,7 +657,7 @@
       "token_reduction": 0.1732,
       "budget_compliance": 1,
       "retrieval_recall": null,
-      "latency_ms": 0.404,
+      "latency_ms": 0.494,
       "qa_accuracy": null
     },
     {
@@ -676,7 +676,7 @@
       "token_reduction": -1.0,
       "budget_compliance": 1,
       "retrieval_recall": 1.0,
-      "latency_ms": 180.706,
+      "latency_ms": 160.755,
       "qa_accuracy": null
     },
     {
@@ -695,7 +695,7 @@
       "token_reduction": 0.0,
       "budget_compliance": 1,
       "retrieval_recall": null,
-      "latency_ms": 0.005,
+      "latency_ms": 0.008,
       "qa_accuracy": null
     },
     {
@@ -714,7 +714,7 @@
       "token_reduction": 0.1818,
       "budget_compliance": 1,
       "retrieval_recall": null,
-      "latency_ms": 0.392,
+      "latency_ms": 0.444,
       "qa_accuracy": null
     },
     {
@@ -733,7 +733,7 @@
       "token_reduction": -1.1983,
       "budget_compliance": 1,
       "retrieval_recall": 1.0,
-      "latency_ms": 165.433,
+      "latency_ms": 153.989,
       "qa_accuracy": null
     },
     {
@@ -752,7 +752,7 @@
       "token_reduction": 0.0,
       "budget_compliance": 1,
       "retrieval_recall": null,
-      "latency_ms": 0.007,
+      "latency_ms": 0.006,
       "qa_accuracy": null
     },
     {
@@ -771,7 +771,7 @@
       "token_reduction": 0.1769,
       "budget_compliance": 1,
       "retrieval_recall": null,
-      "latency_ms": 0.68,
+      "latency_ms": 0.542,
       "qa_accuracy": null
     },
     {
@@ -790,7 +790,7 @@
       "token_reduction": -0.932,
       "budget_compliance": 1,
       "retrieval_recall": 1.0,
-      "latency_ms": 189.344,
+      "latency_ms": 171.241,
       "qa_accuracy": null
     },
     {
@@ -809,7 +809,7 @@
       "token_reduction": 0.0,
       "budget_compliance": 1,
       "retrieval_recall": null,
-      "latency_ms": 0.008,
+      "latency_ms": 0.006,
       "qa_accuracy": null
     },
     {
@@ -828,7 +828,7 @@
       "token_reduction": 0.1746,
       "budget_compliance": 1,
       "retrieval_recall": null,
-      "latency_ms": 0.428,
+      "latency_ms": 0.396,
       "qa_accuracy": null
     },
     {
@@ -847,7 +847,7 @@
       "token_reduction": -1.2937,
       "budget_compliance": 1,
       "retrieval_recall": 1.0,
-      "latency_ms": 170.49,
+      "latency_ms": 155.149,
       "qa_accuracy": null
     },
     {
@@ -885,7 +885,7 @@
       "token_reduction": 0.1833,
       "budget_compliance": 1,
       "retrieval_recall": null,
-      "latency_ms": 0.407,
+      "latency_ms": 0.441,
       "qa_accuracy": null
     },
     {
@@ -904,7 +904,7 @@
       "token_reduction": -0.9333,
       "budget_compliance": 1,
       "retrieval_recall": 1.0,
-      "latency_ms": 199.906,
+      "latency_ms": 140.885,
       "qa_accuracy": null
     },
     {
@@ -942,7 +942,7 @@
       "token_reduction": 0.1719,
       "budget_compliance": 1,
       "retrieval_recall": null,
-      "latency_ms": 0.536,
+      "latency_ms": 0.405,
       "qa_accuracy": null
     },
     {
@@ -961,7 +961,7 @@
       "token_reduction": -0.9766,
       "budget_compliance": 1,
       "retrieval_recall": 1.0,
-      "latency_ms": 189.927,
+      "latency_ms": 149.623,
       "qa_accuracy": null
     },
     {
@@ -980,7 +980,7 @@
       "token_reduction": 0.0,
       "budget_compliance": 1,
       "retrieval_recall": null,
-      "latency_ms": 0.01,
+      "latency_ms": 0.008,
       "qa_accuracy": null
     },
     {
@@ -999,7 +999,7 @@
       "token_reduction": 0.1884,
       "budget_compliance": 1,
       "retrieval_recall": null,
-      "latency_ms": 0.607,
+      "latency_ms": 0.52,
       "qa_accuracy": null
     },
     {
@@ -1018,7 +1018,7 @@
       "token_reduction": -0.8333,
       "budget_compliance": 1,
       "retrieval_recall": 1.0,
-      "latency_ms": 206.765,
+      "latency_ms": 146.363,
       "qa_accuracy": null
     },
     {
@@ -1037,7 +1037,7 @@
       "token_reduction": 0.0,
       "budget_compliance": 1,
       "retrieval_recall": null,
-      "latency_ms": 0.008,
+      "latency_ms": 0.005,
       "qa_accuracy": null
     },
     {
@@ -1056,7 +1056,7 @@
       "token_reduction": 0.1705,
       "budget_compliance": 1,
       "retrieval_recall": null,
-      "latency_ms": 0.468,
+      "latency_ms": 0.393,
       "qa_accuracy": null
     },
     {
@@ -1075,7 +1075,7 @@
       "token_reduction": -0.9922,
       "budget_compliance": 1,
       "retrieval_recall": 1.0,
-      "latency_ms": 193.805,
+      "latency_ms": 163.155,
       "qa_accuracy": null
     },
     {
@@ -1094,7 +1094,7 @@
       "token_reduction": 0.0,
       "budget_compliance": 1,
       "retrieval_recall": null,
-      "latency_ms": 0.007,
+      "latency_ms": 0.008,
       "qa_accuracy": null
     },
     {
@@ -1113,7 +1113,7 @@
       "token_reduction": 0.1679,
       "budget_compliance": 1,
       "retrieval_recall": null,
-      "latency_ms": 0.698,
+      "latency_ms": 0.478,
       "qa_accuracy": null
     },
     {
@@ -1132,7 +1132,7 @@
       "token_reduction": -0.9466,
       "budget_compliance": 1,
       "retrieval_recall": 1.0,
-      "latency_ms": 171.225,
+      "latency_ms": 167.094,
       "qa_accuracy": null
     },
     {
@@ -1170,7 +1170,7 @@
       "token_reduction": 0.1793,
       "budget_compliance": 1,
       "retrieval_recall": null,
-      "latency_ms": 0.57,
+      "latency_ms": 0.614,
       "qa_accuracy": null
     },
     {
@@ -1189,7 +1189,7 @@
       "token_reduction": -0.6552,
       "budget_compliance": 1,
       "retrieval_recall": 1.0,
-      "latency_ms": 180.541,
+      "latency_ms": 173.929,
       "qa_accuracy": null
     }
   ]

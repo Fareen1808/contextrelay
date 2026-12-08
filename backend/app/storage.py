@@ -5,7 +5,7 @@ from sqlalchemy import JSON, ForeignKey, String, create_engine, event
 from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column
 
 DATA = Path(os.getenv("RELAY_DATA_DIR", "data")).resolve()
-DATA.mkdir(parents=True, exist_ok=True)
+DATA.mkdir(mode=0o700, parents=True, exist_ok=True)
 engine = create_engine(f"sqlite:///{DATA / 'relay.sqlite3'}")
 
 
