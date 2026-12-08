@@ -1,0 +1,4 @@
+-r requirements.txt
+sentence-transformers==5.1.2
+faiss-cpu==1.11.0
+langchain-core==0.3.66
