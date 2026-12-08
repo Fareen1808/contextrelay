@@ -67,7 +67,7 @@ def redact(text):
 def local_extract(messages):
     for message in messages:
         # Keep fenced snippets as a single unit, including line breaks.
-        parts = re.split(r"((?ms)^```[^\n]*\n.*?^```[^\n]*$)", message.content)
+        parts = re.split(r"(?ms)(^```[^\n]*\n.*?^```[^\n]*$)", message.content)
         for part in parts:
             lines = [part] if part.startswith("```") else part.splitlines()
             for line in lines:

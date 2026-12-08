@@ -1,0 +1,902 @@
+[
+  {
+    "id": "api-cache",
+    "domain": "software development",
+    "task": "Implement caching for the catalog endpoint",
+    "transcript": "User: Build a plan for the Catalog API.\nUser: Use Redis 6.\nAssistant: I suggest using Memcached.\nUser: Global constraint: never customer IDs in cache keys.\nUser: Use Redis 7 instead because catalog cache library requires it.\nUser: Require this behavior: GET /v2/catalog uses a TTL of 45 seconds.\nAssistant: The working notes are in CachePolicy.py.\nUser: Reject using Memcached.\nUser: Pending: integration test for empty keys.\nUser: We also need to change the marketing colors.\nAssistant: We could still use Redis 6 on a different deployment.",
+    "facts": [
+      {
+        "value": "customer IDs in cache keys",
+        "source": "m4",
+        "kind": "constraint",
+        "question": "What action is prohibited?"
+      },
+      {
+        "value": "Redis 7",
+        "source": "m5",
+        "kind": "decision",
+        "question": "What Redis version is current?",
+        "stale": "Redis 6"
+      },
+      {
+        "value": "GET /v2/catalog uses a TTL of 45 seconds",
+        "source": "m6",
+        "kind": "requirement",
+        "question": "Which exact task-specific requirement was specified?"
+      },
+      {
+        "value": "CachePolicy.py",
+        "source": "m7",
+        "kind": "code",
+        "question": "Where are the working notes?"
+      },
+      {
+        "value": "integration test for empty keys",
+        "source": "m9",
+        "kind": "pending",
+        "question": "Which task remains pending?"
+      }
+    ],
+    "decoys": [
+      "Memcached"
+    ],
+    "distractors": [
+      "change the marketing colors"
+    ]
+  },
+  {
+    "id": "schema",
+    "domain": "software development",
+    "task": "Continue schema migration for the finance dataset",
+    "transcript": "User: Build a plan for the finance data model.\nUser: Use PostgreSQL 14.\nAssistant: Should we try MongoDB?\nUser: Global constraint: never delete historical invoices.\nUser: Correction: use PostgreSQL 16 because the managed database was upgraded.\nUser: Require this behavior: ledger_entries must retain a 90 day rollback path.\nAssistant: The working notes are in ledger.sql.\nUser: Reject using MongoDB.\nUser: Pending: backfill the historical currency column.\nUser: We also need to update the dashboard icon.\nAssistant: We could still use PostgreSQL 14 on a different deployment.",
+    "facts": [
+      {
+        "value": "delete historical invoices",
+        "source": "m4",
+        "kind": "constraint",
+        "question": "What action is prohibited?"
+      },
+      {
+        "value": "PostgreSQL 16",
+        "source": "m5",
+        "kind": "decision",
+        "question": "What PostgreSQL version is current?",
+        "stale": "PostgreSQL 14"
+      },
+      {
+        "value": "ledger_entries must retain a 90 day rollback path",
+        "source": "m6",
+        "kind": "requirement",
+        "question": "Which exact task-specific requirement was specified?"
+      },
+      {
+        "value": "ledger.sql",
+        "source": "m7",
+        "kind": "code",
+        "question": "Where are the working notes?"
+      },
+      {
+        "value": "backfill the historical currency column",
+        "source": "m9",
+        "kind": "pending",
+        "question": "Which task remains pending?"
+      }
+    ],
+    "decoys": [
+      "MongoDB"
+    ],
+    "distractors": [
+      "update the dashboard icon"
+    ]
+  },
+  {
+    "id": "mobile",
+    "domain": "software development",
+    "task": "Update the Android build configuration",
+    "transcript": "User: Build a plan for the offline Android client.\nUser: Use Gradle 7.\nAssistant: Should we try Ionic?\nUser: Global constraint: never sync location without consent.\nUser: Correction: use Gradle 8 because the plugin demands it.\nUser: Require this behavior: assembleRelease must use minSdk 26.\nAssistant: The working notes are in build.gradle.\nUser: Reject using Ionic.\nUser: Pending: test low-storage behavior.\nUser: We also need to pick a new launch illustration.\nAssistant: We could still use Gradle 7 on a different deployment.",
+    "facts": [
+      {
+        "value": "sync location without consent",
+        "source": "m4",
+        "kind": "constraint",
+        "question": "What action is prohibited?"
+      },
+      {
+        "value": "Gradle 8",
+        "source": "m5",
+        "kind": "decision",
+        "question": "What Gradle version is current?",
+        "stale": "Gradle 7"
+      },
+      {
+        "value": "assembleRelease must use minSdk 26",
+        "source": "m6",
+        "kind": "requirement",
+        "question": "Which exact task-specific requirement was specified?"
+      },
+      {
+        "value": "build.gradle",
+        "source": "m7",
+        "kind": "code",
+        "question": "Where are the working notes?"
+      },
+      {
+        "value": "test low-storage behavior",
+        "source": "m9",
+        "kind": "pending",
+        "question": "Which task remains pending?"
+      }
+    ],
+    "decoys": [
+      "Ionic"
+    ],
+    "distractors": [
+      "pick a new launch illustration"
+    ]
+  },
+  {
+    "id": "consumer",
+    "domain": "software development",
+    "task": "Implement idempotency in the payments consumer",
+    "transcript": "User: Build a plan for the payments consumer.\nUser: Use RabbitMQ 3.11.\nAssistant: We could use Kafka for the project.\nUser: Global constraint: never log card references.\nUser: Switch to RabbitMQ 4.0 because operations standardized the broker.\nUser: Require this behavior: payments.created requires a deduplication window of 180 seconds.\nAssistant: The working notes are in consumer.py.\nUser: Reject using Kafka.\nUser: Pending: verify redelivery.\nUser: We also need to rename the team wiki.\nAssistant: We could still use RabbitMQ 3.11 on a different deployment.\nUser: Use the review checklist on Friday.\nUser: Use the review checklist on Monday.",
+    "facts": [
+      {
+        "value": "log card references",
+        "source": "m4",
+        "kind": "constraint",
+        "question": "What action is prohibited?"
+      },
+      {
+        "value": "RabbitMQ 4.0",
+        "source": "m5",
+        "kind": "decision",
+        "question": "What RabbitMQ version is current?",
+        "stale": "RabbitMQ 3.11"
+      },
+      {
+        "value": "payments.created requires a deduplication window of 180 seconds",
+        "source": "m6",
+        "kind": "requirement",
+        "question": "Which exact task-specific requirement was specified?"
+      },
+      {
+        "value": "consumer.py",
+        "source": "m7",
+        "kind": "code",
+        "question": "Where are the working notes?"
+      },
+      {
+        "value": "verify redelivery",
+        "source": "m9",
+        "kind": "pending",
+        "question": "Which task remains pending?"
+      }
+    ],
+    "decoys": [
+      "Kafka"
+    ],
+    "distractors": [
+      "rename the team wiki"
+    ]
+  },
+  {
+    "id": "recovery",
+    "domain": "debugging",
+    "task": "Diagnose startup failures on the indexing worker",
+    "transcript": "User: Build a plan for the search index worker.\nUser: Use Python 3.10.\nAssistant: We could use Elasticsearch for the project.\nUser: Global constraint: never rebuild the production shard during business hours.\nUser: Switch to Python 3.12 because the package wheels require it.\nUser: Require this behavior: reindex reports FileNotFoundError when shard_manifest.json is missing.\nAssistant: The working notes are in worker.py.\nUser: Reject using Elasticsearch.\nUser: Pending: reproduce with a partial shard.\nUser: We also need to update slide typography.\nAssistant: We could still use Python 3.10 on a different deployment.\nUser: Use the review checklist on Friday.\nUser: Use the review checklist on Monday.",
+    "facts": [
+      {
+        "value": "rebuild the production shard during business hours",
+        "source": "m4",
+        "kind": "constraint",
+        "question": "What action is prohibited?"
+      },
+      {
+        "value": "Python 3.12",
+        "source": "m5",
+        "kind": "decision",
+        "question": "What Python version is current?",
+        "stale": "Python 3.10"
+      },
+      {
+        "value": "reindex reports FileNotFoundError when shard_manifest.json is missing",
+        "source": "m6",
+        "kind": "requirement",
+        "question": "Which exact task-specific requirement was specified?"
+      },
+      {
+        "value": "worker.py",
+        "source": "m7",
+        "kind": "code",
+        "question": "Where are the working notes?"
+      },
+      {
+        "value": "reproduce with a partial shard",
+        "source": "m9",
+        "kind": "pending",
+        "question": "Which task remains pending?"
+      }
+    ],
+    "decoys": [
+      "Elasticsearch"
+    ],
+    "distractors": [
+      "update slide typography"
+    ]
+  },
+  {
+    "id": "uploads",
+    "domain": "debugging",
+    "task": "Fix the upload retry loop for the object gateway",
+    "transcript": "User: Build a plan for the object storage gateway.\nUser: Use Nginx 1.24.\nAssistant: Consider Traefik if timing allows.\nUser: Global constraint: never retry an upload after a checksum mismatch.\nUser: Move to Nginx 1.28 because the staging image changed.\nUser: Require this behavior: upload retries return HTTP 413 at 32 MB.\nAssistant: The working notes are in proxy.conf.\nUser: Reject using Traefik.\nUser: Pending: capture the Retry-After header.\nUser: We also need to choose a product name.\nAssistant: We could still use Nginx 1.24 on a different deployment.",
+    "facts": [
+      {
+        "value": "retry an upload after a checksum mismatch",
+        "source": "m4",
+        "kind": "constraint",
+        "question": "What action is prohibited?"
+      },
+      {
+        "value": "Nginx 1.28",
+        "source": "m5",
+        "kind": "decision",
+        "question": "What Nginx version is current?",
+        "stale": "Nginx 1.24"
+      },
+      {
+        "value": "upload retries return HTTP 413 at 32 MB",
+        "source": "m6",
+        "kind": "requirement",
+        "question": "Which exact task-specific requirement was specified?"
+      },
+      {
+        "value": "proxy.conf",
+        "source": "m7",
+        "kind": "code",
+        "question": "Where are the working notes?"
+      },
+      {
+        "value": "capture the Retry-After header",
+        "source": "m9",
+        "kind": "pending",
+        "question": "Which task remains pending?"
+      }
+    ],
+    "decoys": [
+      "Traefik"
+    ],
+    "distractors": [
+      "choose a product name"
+    ]
+  },
+  {
+    "id": "queue-timeout",
+    "domain": "debugging",
+    "task": "Investigate the background invoice timeout",
+    "transcript": "User: Build a plan for the invoice rendering.\nUser: Use Celery 5.2.\nAssistant: I suggest using Dramatiq.\nUser: Global constraint: never disconnect the production worker during collection.\nUser: Use Celery 5.5 instead because the current broker needs it.\nUser: Require this behavior: invoice generation fails with SoftTimeLimitExceeded after 75 seconds.\nAssistant: The working notes are in tasks.py.\nUser: Reject using Dramatiq.\nUser: Pending: inspect the PDF rendering duration.\nUser: We also need to edit the monthly newsletter.\nAssistant: We could still use Celery 5.2 on a different deployment.",
+    "facts": [
+      {
+        "value": "disconnect the production worker during collection",
+        "source": "m4",
+        "kind": "constraint",
+        "question": "What action is prohibited?"
+      },
+      {
+        "value": "Celery 5.5",
+        "source": "m5",
+        "kind": "decision",
+        "question": "What Celery version is current?",
+        "stale": "Celery 5.2"
+      },
+      {
+        "value": "invoice generation fails with SoftTimeLimitExceeded after 75 seconds",
+        "source": "m6",
+        "kind": "requirement",
+        "question": "Which exact task-specific requirement was specified?"
+      },
+      {
+        "value": "tasks.py",
+        "source": "m7",
+        "kind": "code",
+        "question": "Where are the working notes?"
+      },
+      {
+        "value": "inspect the PDF rendering duration",
+        "source": "m9",
+        "kind": "pending",
+        "question": "Which task remains pending?"
+      }
+    ],
+    "decoys": [
+      "Dramatiq"
+    ],
+    "distractors": [
+      "edit the monthly newsletter"
+    ]
+  },
+  {
+    "id": "sync-clock",
+    "domain": "debugging",
+    "task": "Fix clock drift in synchronization",
+    "transcript": "User: Build a plan for the desktop file synchronization.\nUser: Use Rust 1.78.\nAssistant: Should we try Go?\nUser: Global constraint: never overwrite files with duplicate checksums.\nUser: Correction: use Rust 1.85 because the lockfile upgraded.\nUser: Require this behavior: clock drift larger than 120 seconds returns STALE_CLOCK.\nAssistant: The working notes are in sync.rs.\nUser: Reject using Go.\nUser: Pending: test daylight saving transitions.\nUser: We also need to change the website footer.\nAssistant: We could still use Rust 1.78 on a different deployment.",
+    "facts": [
+      {
+        "value": "overwrite files with duplicate checksums",
+        "source": "m4",
+        "kind": "constraint",
+        "question": "What action is prohibited?"
+      },
+      {
+        "value": "Rust 1.85",
+        "source": "m5",
+        "kind": "decision",
+        "question": "What Rust version is current?",
+        "stale": "Rust 1.78"
+      },
+      {
+        "value": "clock drift larger than 120 seconds returns STALE_CLOCK",
+        "source": "m6",
+        "kind": "requirement",
+        "question": "Which exact task-specific requirement was specified?"
+      },
+      {
+        "value": "sync.rs",
+        "source": "m7",
+        "kind": "code",
+        "question": "Where are the working notes?"
+      },
+      {
+        "value": "test daylight saving transitions",
+        "source": "m9",
+        "kind": "pending",
+        "question": "Which task remains pending?"
+      }
+    ],
+    "decoys": [
+      "Go"
+    ],
+    "distractors": [
+      "change the website footer"
+    ]
+  },
+  {
+    "id": "probability",
+    "domain": "learning",
+    "task": "Plan exercises on conditional probability",
+    "transcript": "User: Build a plan for the probability course.\nUser: Use Python 3.10.\nAssistant: Consider Mathematica if timing allows.\nUser: Global constraint: never require prior calculus.\nUser: Move to Python 3.12 because classroom machines were upgraded.\nUser: Require this behavior: conditional probability exercises use a 24-card deck.\nAssistant: The working notes are in probability.py.\nUser: Reject using Mathematica.\nUser: Pending: write an answer key.\nUser: We also need to order classroom markers.\nAssistant: We could still use Python 3.10 on a different deployment.",
+    "facts": [
+      {
+        "value": "require prior calculus",
+        "source": "m4",
+        "kind": "constraint",
+        "question": "What action is prohibited?"
+      },
+      {
+        "value": "Python 3.12",
+        "source": "m5",
+        "kind": "decision",
+        "question": "What Python version is current?",
+        "stale": "Python 3.10"
+      },
+      {
+        "value": "conditional probability exercises use a 24-card deck",
+        "source": "m6",
+        "kind": "requirement",
+        "question": "Which exact task-specific requirement was specified?"
+      },
+      {
+        "value": "probability.py",
+        "source": "m7",
+        "kind": "code",
+        "question": "Where are the working notes?"
+      },
+      {
+        "value": "write an answer key",
+        "source": "m9",
+        "kind": "pending",
+        "question": "Which task remains pending?"
+      }
+    ],
+    "decoys": [
+      "Mathematica"
+    ],
+    "distractors": [
+      "order classroom markers"
+    ]
+  },
+  {
+    "id": "sql-training",
+    "domain": "learning",
+    "task": "Build exercises about SQL joins",
+    "transcript": "User: Build a plan for the data analyst onboarding.\nUser: Use SQLite 3.35.\nAssistant: We could use Snowflake for the project.\nUser: Global constraint: never use customer records in exercises.\nUser: Switch to SQLite 3.45 because the sample dataset requires it.\nUser: Require this behavior: the SQL joins exercise must include 8 unmatched rows.\nAssistant: The working notes are in joins.sql.\nUser: Reject using Snowflake.\nUser: Pending: add an answer key for left joins.\nUser: We also need to plan the office welcome lunch.\nAssistant: We could still use SQLite 3.35 on a different deployment.\nUser: Use the review checklist on Friday.\nUser: Use the review checklist on Monday.",
+    "facts": [
+      {
+        "value": "use customer records in exercises",
+        "source": "m4",
+        "kind": "constraint",
+        "question": "What action is prohibited?"
+      },
+      {
+        "value": "SQLite 3.45",
+        "source": "m5",
+        "kind": "decision",
+        "question": "What SQLite version is current?",
+        "stale": "SQLite 3.35"
+      },
+      {
+        "value": "the SQL joins exercise must include 8 unmatched rows",
+        "source": "m6",
+        "kind": "requirement",
+        "question": "Which exact task-specific requirement was specified?"
+      },
+      {
+        "value": "joins.sql",
+        "source": "m7",
+        "kind": "code",
+        "question": "Where are the working notes?"
+      },
+      {
+        "value": "add an answer key for left joins",
+        "source": "m9",
+        "kind": "pending",
+        "question": "Which task remains pending?"
+      }
+    ],
+    "decoys": [
+      "Snowflake"
+    ],
+    "distractors": [
+      "plan the office welcome lunch"
+    ]
+  },
+  {
+    "id": "git-course",
+    "domain": "learning",
+    "task": "Write the lesson about Git merge behavior",
+    "transcript": "User: Build a plan for the Git fundamentals course.\nUser: Use Git 2.34.\nAssistant: Should we try Mercurial?\nUser: Global constraint: never use shared production history.\nUser: Correction: use Git 2.43 because the classroom image changed.\nUser: Require this behavior: the Git merge example uses 4 commits on feature branches.\nAssistant: The working notes are in lesson.md.\nUser: Reject using Mercurial.\nUser: Pending: record a merge demonstration.\nUser: We also need to pick workshop stickers.\nAssistant: We could still use Git 2.34 on a different deployment.",
+    "facts": [
+      {
+        "value": "use shared production history",
+        "source": "m4",
+        "kind": "constraint",
+        "question": "What action is prohibited?"
+      },
+      {
+        "value": "Git 2.43",
+        "source": "m5",
+        "kind": "decision",
+        "question": "What Git version is current?",
+        "stale": "Git 2.34"
+      },
+      {
+        "value": "the Git merge example uses 4 commits on feature branches",
+        "source": "m6",
+        "kind": "requirement",
+        "question": "Which exact task-specific requirement was specified?"
+      },
+      {
+        "value": "lesson.md",
+        "source": "m7",
+        "kind": "code",
+        "question": "Where are the working notes?"
+      },
+      {
+        "value": "record a merge demonstration",
+        "source": "m9",
+        "kind": "pending",
+        "question": "Which task remains pending?"
+      }
+    ],
+    "decoys": [
+      "Mercurial"
+    ],
+    "distractors": [
+      "pick workshop stickers"
+    ]
+  },
+  {
+    "id": "stats-lab",
+    "domain": "learning",
+    "task": "Prepare a lab on bootstrap confidence intervals",
+    "transcript": "User: Build a plan for the statistics lab.\nUser: Use R 4.2.\nAssistant: I suggest using SPSS.\nUser: Global constraint: never publish student submissions.\nUser: Use R 4.4 instead because campus updated the lab image.\nUser: Require this behavior: bootstrap confidence intervals use 5000 resamples.\nAssistant: The working notes are in bootstrap.R.\nUser: Reject using SPSS.\nUser: Pending: write an interpretation prompt.\nUser: We also need to buy spare adapters.\nAssistant: We could still use R 4.2 on a different deployment.",
+    "facts": [
+      {
+        "value": "publish student submissions",
+        "source": "m4",
+        "kind": "constraint",
+        "question": "What action is prohibited?"
+      },
+      {
+        "value": "R 4.4",
+        "source": "m5",
+        "kind": "decision",
+        "question": "What R version is current?",
+        "stale": "R 4.2"
+      },
+      {
+        "value": "bootstrap confidence intervals use 5000 resamples",
+        "source": "m6",
+        "kind": "requirement",
+        "question": "Which exact task-specific requirement was specified?"
+      },
+      {
+        "value": "bootstrap.R",
+        "source": "m7",
+        "kind": "code",
+        "question": "Where are the working notes?"
+      },
+      {
+        "value": "write an interpretation prompt",
+        "source": "m9",
+        "kind": "pending",
+        "question": "Which task remains pending?"
+      }
+    ],
+    "decoys": [
+      "SPSS"
+    ],
+    "distractors": [
+      "buy spare adapters"
+    ]
+  },
+  {
+    "id": "energy-study",
+    "domain": "research",
+    "task": "Analyze the solar output measurement protocol",
+    "transcript": "User: Build a plan for the solar panel field study.\nUser: Use Pandas 1.5.\nAssistant: We could use Spark for the project.\nUser: Global constraint: never collect household addresses.\nUser: Switch to Pandas 2.2 because the data team standardized it.\nUser: Require this behavior: solar output readings must be aggregated every 15 minutes.\nAssistant: The working notes are in solar.py.\nUser: Reject using Spark.\nUser: Pending: document the missing-data rule.\nUser: We also need to order conference posters.\nAssistant: We could still use Pandas 1.5 on a different deployment.\nUser: Use the review checklist on Friday.\nUser: Use the review checklist on Monday.",
+    "facts": [
+      {
+        "value": "collect household addresses",
+        "source": "m4",
+        "kind": "constraint",
+        "question": "What action is prohibited?"
+      },
+      {
+        "value": "Pandas 2.2",
+        "source": "m5",
+        "kind": "decision",
+        "question": "What Pandas version is current?",
+        "stale": "Pandas 1.5"
+      },
+      {
+        "value": "solar output readings must be aggregated every 15 minutes",
+        "source": "m6",
+        "kind": "requirement",
+        "question": "Which exact task-specific requirement was specified?"
+      },
+      {
+        "value": "solar.py",
+        "source": "m7",
+        "kind": "code",
+        "question": "Where are the working notes?"
+      },
+      {
+        "value": "document the missing-data rule",
+        "source": "m9",
+        "kind": "pending",
+        "question": "Which task remains pending?"
+      }
+    ],
+    "decoys": [
+      "Spark"
+    ],
+    "distractors": [
+      "order conference posters"
+    ]
+  },
+  {
+    "id": "survey",
+    "domain": "research",
+    "task": "Plan the customer satisfaction survey analysis",
+    "transcript": "User: Build a plan for the anonymous service research.\nUser: Use R 4.1.\nAssistant: Should we try Tableau?\nUser: Global constraint: never store respondent names.\nUser: Correction: use R 4.3 because the analysis package dropped old builds.\nUser: Require this behavior: satisfaction survey analysis uses a threshold of 60 responses.\nAssistant: The working notes are in survey.R.\nUser: Reject using Tableau.\nUser: Pending: investigate response bias.\nUser: We also need to review the event badge design.\nAssistant: We could still use R 4.1 on a different deployment.",
+    "facts": [
+      {
+        "value": "store respondent names",
+        "source": "m4",
+        "kind": "constraint",
+        "question": "What action is prohibited?"
+      },
+      {
+        "value": "R 4.3",
+        "source": "m5",
+        "kind": "decision",
+        "question": "What R version is current?",
+        "stale": "R 4.1"
+      },
+      {
+        "value": "satisfaction survey analysis uses a threshold of 60 responses",
+        "source": "m6",
+        "kind": "requirement",
+        "question": "Which exact task-specific requirement was specified?"
+      },
+      {
+        "value": "survey.R",
+        "source": "m7",
+        "kind": "code",
+        "question": "Where are the working notes?"
+      },
+      {
+        "value": "investigate response bias",
+        "source": "m9",
+        "kind": "pending",
+        "question": "Which task remains pending?"
+      }
+    ],
+    "decoys": [
+      "Tableau"
+    ],
+    "distractors": [
+      "review the event badge design"
+    ]
+  },
+  {
+    "id": "urban-notes",
+    "domain": "research",
+    "task": "Summarize pedestrian count methodology",
+    "transcript": "User: Build a plan for the intersection traffic study.\nUser: Use Python 3.9.\nAssistant: Consider MATLAB if timing allows.\nUser: Global constraint: never retain raw video recordings.\nUser: Move to Python 3.12 because the processing laptop changed.\nUser: Require this behavior: pedestrian counting uses 10 minute observation blocks.\nAssistant: The working notes are in protocol.md.\nUser: Reject using MATLAB.\nUser: Pending: resolve ambiguous crossing events.\nUser: We also need to plan printed invitations.\nAssistant: We could still use Python 3.9 on a different deployment.",
+    "facts": [
+      {
+        "value": "retain raw video recordings",
+        "source": "m4",
+        "kind": "constraint",
+        "question": "What action is prohibited?"
+      },
+      {
+        "value": "Python 3.12",
+        "source": "m5",
+        "kind": "decision",
+        "question": "What Python version is current?",
+        "stale": "Python 3.9"
+      },
+      {
+        "value": "pedestrian counting uses 10 minute observation blocks",
+        "source": "m6",
+        "kind": "requirement",
+        "question": "Which exact task-specific requirement was specified?"
+      },
+      {
+        "value": "protocol.md",
+        "source": "m7",
+        "kind": "code",
+        "question": "Where are the working notes?"
+      },
+      {
+        "value": "resolve ambiguous crossing events",
+        "source": "m9",
+        "kind": "pending",
+        "question": "Which task remains pending?"
+      }
+    ],
+    "decoys": [
+      "MATLAB"
+    ],
+    "distractors": [
+      "plan printed invitations"
+    ]
+  },
+  {
+    "id": "catalog-study",
+    "domain": "research",
+    "task": "Validate the library citation sampling approach",
+    "transcript": "User: Build a plan for the library digitization study.\nUser: Use Zotero 6.\nAssistant: I suggest using Mendeley.\nUser: Global constraint: never store the names of borrowing patrons.\nUser: Use Zotero 7 instead because the export parser targets the new version.\nUser: Require this behavior: citation sampling requires 240 records stratified by decade.\nAssistant: The working notes are in citations.csv.\nUser: Reject using Mendeley.\nUser: Pending: annotate duplicate editions.\nUser: We also need to choose a banner image.\nAssistant: We could still use Zotero 6 on a different deployment.",
+    "facts": [
+      {
+        "value": "store the names of borrowing patrons",
+        "source": "m4",
+        "kind": "constraint",
+        "question": "What action is prohibited?"
+      },
+      {
+        "value": "Zotero 7",
+        "source": "m5",
+        "kind": "decision",
+        "question": "What Zotero version is current?",
+        "stale": "Zotero 6"
+      },
+      {
+        "value": "citation sampling requires 240 records stratified by decade",
+        "source": "m6",
+        "kind": "requirement",
+        "question": "Which exact task-specific requirement was specified?"
+      },
+      {
+        "value": "citations.csv",
+        "source": "m7",
+        "kind": "code",
+        "question": "Where are the working notes?"
+      },
+      {
+        "value": "annotate duplicate editions",
+        "source": "m9",
+        "kind": "pending",
+        "question": "Which task remains pending?"
+      }
+    ],
+    "decoys": [
+      "Mendeley"
+    ],
+    "distractors": [
+      "choose a banner image"
+    ]
+  },
+  {
+    "id": "workshop",
+    "domain": "project planning",
+    "task": "Plan venue capacity for the developer workshop",
+    "transcript": "User: Build a plan for the developer workshop.\nUser: Use Zoom 5.\nAssistant: We could use Webex for the project.\nUser: Global constraint: never collect accessibility information in public sheets.\nUser: Switch to Zoom 6 because the organization updated its rooms.\nUser: Require this behavior: workshop venue capacity must cover 84 seats.\nAssistant: The working notes are in venue.md.\nUser: Reject using Webex.\nUser: Pending: confirm wheelchair clearance.\nUser: We also need to choose swag quantities.\nAssistant: We could still use Zoom 5 on a different deployment.\nUser: Use the review checklist on Friday.\nUser: Use the review checklist on Monday.",
+    "facts": [
+      {
+        "value": "collect accessibility information in public sheets",
+        "source": "m4",
+        "kind": "constraint",
+        "question": "What action is prohibited?"
+      },
+      {
+        "value": "Zoom 6",
+        "source": "m5",
+        "kind": "decision",
+        "question": "What Zoom version is current?",
+        "stale": "Zoom 5"
+      },
+      {
+        "value": "workshop venue capacity must cover 84 seats",
+        "source": "m6",
+        "kind": "requirement",
+        "question": "Which exact task-specific requirement was specified?"
+      },
+      {
+        "value": "venue.md",
+        "source": "m7",
+        "kind": "code",
+        "question": "Where are the working notes?"
+      },
+      {
+        "value": "confirm wheelchair clearance",
+        "source": "m9",
+        "kind": "pending",
+        "question": "Which task remains pending?"
+      }
+    ],
+    "decoys": [
+      "Webex"
+    ],
+    "distractors": [
+      "choose swag quantities"
+    ]
+  },
+  {
+    "id": "print-run",
+    "domain": "project planning",
+    "task": "Plan the print run for orientation guides",
+    "transcript": "User: Build a plan for the orientation materials.\nUser: Use Inkscape 1.2.\nAssistant: I suggest using Illustrator.\nUser: Global constraint: never print personal contact numbers.\nUser: Use Inkscape 1.4 instead because the print team can open that format.\nUser: Require this behavior: the orientation print run requires 320 copies.\nAssistant: The working notes are in layout.svg.\nUser: Reject using Illustrator.\nUser: Pending: obtain the paper proof.\nUser: We also need to move the onboarding call.\nAssistant: We could still use Inkscape 1.2 on a different deployment.",
+    "facts": [
+      {
+        "value": "print personal contact numbers",
+        "source": "m4",
+        "kind": "constraint",
+        "question": "What action is prohibited?"
+      },
+      {
+        "value": "Inkscape 1.4",
+        "source": "m5",
+        "kind": "decision",
+        "question": "What Inkscape version is current?",
+        "stale": "Inkscape 1.2"
+      },
+      {
+        "value": "the orientation print run requires 320 copies",
+        "source": "m6",
+        "kind": "requirement",
+        "question": "Which exact task-specific requirement was specified?"
+      },
+      {
+        "value": "layout.svg",
+        "source": "m7",
+        "kind": "code",
+        "question": "Where are the working notes?"
+      },
+      {
+        "value": "obtain the paper proof",
+        "source": "m9",
+        "kind": "pending",
+        "question": "Which task remains pending?"
+      }
+    ],
+    "decoys": [
+      "Illustrator"
+    ],
+    "distractors": [
+      "move the onboarding call"
+    ]
+  },
+  {
+    "id": "migration-plan",
+    "domain": "project planning",
+    "task": "Schedule the DNS migration window",
+    "transcript": "User: Build a plan for the DNS cutover.\nUser: Use Terraform 1.5.\nAssistant: Should we try Pulumi?\nUser: Global constraint: never make service changes during peak demand.\nUser: Correction: use Terraform 1.10 because the module was updated.\nUser: Require this behavior: the DNS migration needs a 60 minute rollback window.\nAssistant: The working notes are in dns.tf.\nUser: Reject using Pulumi.\nUser: Pending: confirm registrar access.\nUser: We also need to refresh the team headshots.\nAssistant: We could still use Terraform 1.5 on a different deployment.",
+    "facts": [
+      {
+        "value": "make service changes during peak demand",
+        "source": "m4",
+        "kind": "constraint",
+        "question": "What action is prohibited?"
+      },
+      {
+        "value": "Terraform 1.10",
+        "source": "m5",
+        "kind": "decision",
+        "question": "What Terraform version is current?",
+        "stale": "Terraform 1.5"
+      },
+      {
+        "value": "the DNS migration needs a 60 minute rollback window",
+        "source": "m6",
+        "kind": "requirement",
+        "question": "Which exact task-specific requirement was specified?"
+      },
+      {
+        "value": "dns.tf",
+        "source": "m7",
+        "kind": "code",
+        "question": "Where are the working notes?"
+      },
+      {
+        "value": "confirm registrar access",
+        "source": "m9",
+        "kind": "pending",
+        "question": "Which task remains pending?"
+      }
+    ],
+    "decoys": [
+      "Pulumi"
+    ],
+    "distractors": [
+      "refresh the team headshots"
+    ]
+  },
+  {
+    "id": "festival",
+    "domain": "project planning",
+    "task": "Finalize volunteer scheduling for the film festival",
+    "transcript": "User: Build a plan for the local film festival.\nUser: Use Nextcloud 27.\nAssistant: We could use Trello for the project.\nUser: Global constraint: never publish volunteer phone numbers.\nUser: Switch to Nextcloud 30 because the volunteer portal was upgraded.\nUser: Require this behavior: volunteer scheduling requires 18 ushers per evening.\nAssistant: The working notes are in volunteers.csv.\nUser: Reject using Trello.\nUser: Pending: find coverage for opening night.\nUser: We also need to finalize the poster typeface.\nAssistant: We could still use Nextcloud 27 on a different deployment.\nUser: Use the review checklist on Friday.\nUser: Use the review checklist on Monday.",
+    "facts": [
+      {
+        "value": "publish volunteer phone numbers",
+        "source": "m4",
+        "kind": "constraint",
+        "question": "What action is prohibited?"
+      },
+      {
+        "value": "Nextcloud 30",
+        "source": "m5",
+        "kind": "decision",
+        "question": "What Nextcloud version is current?",
+        "stale": "Nextcloud 27"
+      },
+      {
+        "value": "volunteer scheduling requires 18 ushers per evening",
+        "source": "m6",
+        "kind": "requirement",
+        "question": "Which exact task-specific requirement was specified?"
+      },
+      {
+        "value": "volunteers.csv",
+        "source": "m7",
+        "kind": "code",
+        "question": "Where are the working notes?"
+      },
+      {
+        "value": "find coverage for opening night",
+        "source": "m9",
+        "kind": "pending",
+        "question": "Which task remains pending?"
+      }
+    ],
+    "decoys": [
+      "Trello"
+    ],
+    "distractors": [
+      "finalize the poster typeface"
+    ]
+  }
+]

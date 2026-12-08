@@ -301,3 +301,44 @@ def export(key: str, format: Literal["md", "json", "txt"] = "md", db: Session = 
         raise HTTPException(409, "This export exceeds the token budget")
     mime = {"md": "text/markdown", "json": "application/json", "txt": "text/plain"}
     return Response(text, media_type=mime[format], headers={"Content-Disposition": f"attachment; filename=contextrelay.{format}"})
+
+
+class EvaluationRequest(BaseModel):
+    budget: int = Field(1000, ge=128, le=8000)
+    split: Literal["evaluation", "development"] = "evaluation"
+    provider: Literal["offline", "gemini", "groq"] = "offline"
+    strategy: Literal["bm25", "vector", "hybrid"] = "bm25"
+    model: str = Field("", max_length=160)
+    external_consent: bool = False
+
+
+@app.post(API + "/evaluation/run", status_code=201)
+def evaluate(request: EvaluationRequest, db: Session = Depends(session)):
+    from .evaluation import run_evaluation
+
+    if request.provider != "offline" and not request.external_consent:
+        raise HTTPException(422, "Approve external processing before running a live benchmark")
+    try:
+        result = run_evaluation(request.budget, request.split, request.provider, request.model, request.strategy, EMBEDDING)
+    except (RuntimeError, ValueError, ImportError, OSError):
+        raise HTTPException(503, "Evaluation failed. Check the model, dependencies, and provider configuration.") from None
+    key = str(uuid4())
+    data = {"id": key, **result}
+    db.add(Evaluation(id=key, data=data))
+    db.commit()
+    return data
+
+
+@app.get(API + "/evaluation/{key}")
+def get_evaluation(key: str, db: Session = Depends(session)):
+    return found(db, Evaluation, key).data
+
+
+@app.get(API + "/evaluation/{key}/export")
+def export_evaluation(key: str, format: Literal["json", "csv"] = "json", db: Session = Depends(session)):
+    from .evaluation import as_csv
+
+    data = found(db, Evaluation, key).data
+    content = json.dumps(data, ensure_ascii=False, indent=2) if format == "json" else as_csv(data)
+    return Response(content, media_type="application/json" if format == "json" else "text/csv",
+                    headers={"Content-Disposition": f"attachment; filename=contextrelay-evaluation.{format}"})

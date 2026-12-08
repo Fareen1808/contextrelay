@@ -1,0 +1,12 @@
+[
+  {
+    "id": "dev-atlas", "domain": "software development", "task": "Continue JWT authentication for the release API.",
+    "transcript": "User: Build the Atlas dashboard.\nUser: Never export customer identifiers.\nUser: Use Java 21.\nAssistant: We could use PostgreSQL.\nUser: Switch to Java 17 due to runner compatibility.\nUser: Require JWT on /api/releases.\nUser: Pending: add a Docker healthcheck.",
+    "facts": [
+      {"value": "customer identifiers", "source": "m2", "kind": "constraint", "question": "What identifiers are restricted?"},
+      {"value": "Java 17", "source": "m5", "kind": "decision", "stale": "Java 21", "question": "Which Java version is current?"},
+      {"value": "/api/releases", "source": "m6", "kind": "decision", "question": "Which endpoint requires JWT?"}
+    ],
+    "decoys": ["PostgreSQL"], "distractors": ["Docker healthcheck"]
+  }
+]
