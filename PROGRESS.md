@@ -28,6 +28,7 @@
 | Reproducible evaluation | `ec0555c` |
 | Neural verification and backend tests | `7a49a29` |
 | Responsive Next.js workspace | `d4eb849` |
+| Release verification and documentation | `d22f3ce` |
 
 ## Known limitations
 
@@ -35,4 +36,6 @@ The benchmark fixtures are short and patterned. Structured exports used more tok
 
 ## Delivery
 
-The repository is built directly in the local workspace. The delivery ZIP is generated from tracked source with `git archive`.
+The repository was built directly in the local workspace. GitHub accepted the release on `origin/main`, and `git ls-remote` returned release commit `d22f3ce7dc01f82d600cabfffcb063f43c96bb37`. This delivery record follows that release.
+
+The source ZIP lives in the repository's parent directory as `contextrelay-source.zip`. It is generated from tracked source with `git archive` and checked against the working tree. Dependencies, caches, databases, Git metadata and local environment files are excluded.
