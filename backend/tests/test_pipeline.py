@@ -63,7 +63,7 @@ def test_verification_and_privacy():
 def test_conflicts_respect_user_role():
     messages, _, _ = parse("User: Use Java 21.\nAssistant: Switch to Java 19.\nUser: Switch to Java 17 because the runner only supports Java 17.\nUser: Use Java 22.", "text")
     records = resolve(build_records(messages, "offline", ""))
-    assert [record.status for record in records] == ["superseded", "proposed", "conflicting", "conflicting"]
+    assert [record.status for record in records] == ["superseded", "superseded", "conflicting", "conflicting"]
     assert records[0].superseded_by == records[2].id
     assert records[2].category == "decision"
 
@@ -110,7 +110,8 @@ def test_provider_boundary_and_retry(monkeypatch):
 
     monkeypatch.setattr(extract, "complete", provider)
     records = extract.build_records(messages, "groq", "")
-    assert len(attempts) == 2 and records[0].status == "confirmed"
+    assert len(attempts) == 2
+    assert any(record.statement == "Require JWT." and record.status == "confirmed" for record in records)
     monkeypatch.setattr(extract, "complete", lambda *args: "{}")
     with pytest.raises(RuntimeError, match="two attempts"):
         extract.build_records(messages, "groq", "")

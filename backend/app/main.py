@@ -3,6 +3,7 @@ import os
 import shutil
 from contextlib import asynccontextmanager
 from datetime import datetime, timezone
+from hashlib import sha256
 from pathlib import Path
 from threading import RLock
 from time import perf_counter
@@ -18,13 +19,15 @@ load_dotenv(ROOT / ".env")
 from fastapi import Depends, FastAPI, HTTPException, Response
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field, ValidationError
-from sqlalchemy import select
+from sqlalchemy import or_, select
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from .context import Options, export_counts, generate, prepare, render, resolve
 from .extract import Record, provider_settings, redact, verify
 from .ingest import Message, parse
-from .storage import DATA, Base, Conversation, Evaluation, Package, engine, session
+from .shared_import import ShareError, fetch_share, share_id
+from .storage import DATA, Base, Conversation, Evaluation, Package, SharedImport, engine, session
 from .tokens import count
 
 API = "/api/v1"
@@ -52,6 +55,13 @@ class ImportRequest(BaseModel):
     branch: str | None = None
     preview: bool = False
     redact: bool = True
+
+
+class LinkImportRequest(BaseModel):
+    url: str = Field(min_length=1, max_length=256)
+    preview: bool = True
+    redact: bool = True
+    preview_digest: str | None = Field(default=None, pattern=r"^[0-9a-f]{64}$")
 
 
 class GenerateRequest(BaseModel):
@@ -121,19 +131,75 @@ def import_conversation(request: ImportRequest, db: Session = Depends(session)):
         messages, branches, documents = parse(request.text, request.kind, request.document, request.branch)
     except (ValueError, TypeError, RecursionError) as error:
         raise HTTPException(422, "Invalid conversation structure" if isinstance(error, ValidationError) else str(error)) from None
-    key = str(uuid4()) if not request.preview else None
-    values = [
-        {**message.model_dump(), "conversation_id": key,
-         "content": redact(message.content) if request.redact else message.content}
-        for message in messages
-    ]
-    data = {"id": key, "title": redact(request.title) if request.redact else request.title, "created": now(),
-            "messages": values, "message_count": len(messages), "original_tokens": count("\n".join(m.content for m in messages)),
-            "branches": branches, "documents": documents, "redacted": request.redact, "indexed": False}
+    data = conversation_data(messages, request.title, request.preview, request.redact, branches, documents)
     if not request.preview:
-        db.add(Conversation(id=key, data=data))
+        db.add(Conversation(id=data["id"], data=data))
         db.commit()
     return data
+
+
+def redact_metadata(value):
+    if isinstance(value, dict):
+        return {key: redact_metadata(item) for key, item in value.items()}
+    if isinstance(value, list):
+        return [redact_metadata(item) for item in value]
+    return redact(value) if isinstance(value, str) else value
+
+
+def conversation_data(messages, title, preview, redaction, branches, documents):
+    key = None if preview else str(uuid4())
+    values = [
+        {**message.model_dump(), "conversation_id": key,
+         "content": redact(message.content) if redaction else message.content,
+         "metadata": redact_metadata(message.metadata) if redaction else message.metadata}
+        for message in messages
+    ]
+    return {"id": key, "title": redact(title) if redaction else title, "created": now(),
+            "messages": values, "message_count": len(messages),
+            "original_tokens": count("\n".join(message.content for message in messages)),
+            "branches": branches, "documents": documents, "redacted": redaction, "indexed": False}
+
+
+def existing_share(db, key, fingerprint=None):
+    predicate = SharedImport.share_id == key
+    if fingerprint is not None:
+        predicate = or_(predicate, SharedImport.fingerprint == fingerprint)
+    existing = db.scalar(select(SharedImport).where(predicate).limit(1))
+    if existing is not None:
+        raise HTTPException(409, "This shared conversation has already been imported.")
+
+
+@app.post(API + "/conversations/import-link")
+def import_link(request: LinkImportRequest, db: Session = Depends(session)):
+    try:
+        key = share_id(request.url)
+        existing_share(db, key)
+        db.rollback()  # Do not hold a database transaction open across the network request.
+        title, messages, diagnostics = fetch_share(key)
+    except ShareError as error:
+        detail = {"message": str(error), "diagnostics": error.diagnostics} if hasattr(error, "diagnostics") else str(error)
+        raise HTTPException(error.status, detail) from None
+
+    transcript = [(message.role, message.content) for message in messages]
+    fingerprint = sha256(json.dumps(transcript, ensure_ascii=False).encode()).hexdigest()
+    digest = sha256(json.dumps([key, title, [message.model_dump() for message in messages], request.redact],
+                               ensure_ascii=False, sort_keys=True).encode()).hexdigest()
+    if not request.preview and request.preview_digest != digest:
+        raise HTTPException(409, "The share or redaction setting changed. Fetch the conversation again before importing.")
+    data = {**conversation_data(messages, title, request.preview, request.redact, [], []),
+            "import_diagnostics": diagnostics}
+    with LOCK:
+        existing_share(db, key, fingerprint)
+        if not request.preview:
+            try:
+                db.add(Conversation(id=data["id"], data=data))
+                db.flush()
+                db.add(SharedImport(share_id=key, fingerprint=fingerprint, conversation_id=data["id"]))
+                db.commit()
+            except IntegrityError:
+                db.rollback()
+                raise HTTPException(409, "This shared conversation has already been imported.") from None
+    return {**data, "preview_digest": digest} if request.preview else data
 
 
 @app.get(API + "/conversations")
@@ -160,25 +226,41 @@ def delete_conversation(key: str, db: Session = Depends(session)):
 
 def get_records(row, options, db):
     data = row.data
-    cache_key = json.dumps([options.provider, options.model or provider_settings(options.provider)[1], options.redact])
+    _, model = provider_settings(options.provider, options.model)
+    cache_key = json.dumps(["extraction-v5", options.provider, model, options.redact])
     cache = data.get("record_cache", {})
     messages = message_models(data)
-    if cache_key in cache:
+    diagnostics = {
+        "requested_provider": options.provider, "executed_provider": "offline",
+        "executed_model": None, "attempted_provider": None, "attempted_model": None,
+        "fallback_occurred": False, "fallback_reason": None, "llm_latency_ms": 0.0,
+        "token_usage": {}, "retrieval_strategy": options.strategy,
+        "embedding_backend": f"sentence-transformers/FAISS ({EMBEDDING})" if options.strategy != "bm25" else None,
+        "cache_hit": cache_key in cache, "request_count": 0,
+    }
+    if diagnostics["cache_hit"]:
         if options.redact:
             messages = [message.model_copy(update={"content": redact(message.content)}) for message in messages]
-        return messages, [Record.model_validate(value) for value in cache[cache_key]]
-    messages, records = prepare(messages, options)
-    row.data = {**data, "indexed": True, "record_cache": {**cache, cache_key: [record.model_dump() for record in records]}}
+        diagnostics["token_usage"] = None
+        entry = cache[cache_key]
+        diagnostics.update(executed_provider=options.provider, executed_model=entry["model"])
+        return messages, [Record.model_validate(value) for value in entry["records"]], diagnostics
+    messages, records = prepare(messages, options, diagnostics)
+    if not diagnostics["fallback_occurred"]:
+        cache = {**cache, cache_key: {"model": diagnostics["executed_model"],
+                                      "records": [record.model_dump() for record in records]}}
+    row.data = {**data, "indexed": True, "record_cache": cache}
     db.commit()
-    return messages, records
+    return messages, records, diagnostics
 
 
 def run_pipeline(row, task, budget, options, db):
     if options.strategy == "rerank" and not RERANKER:
         raise HTTPException(422, "Set RELAY_RERANK_MODEL before using reranking")
     try:
-        messages, records = get_records(row, options, db)
-        return generate(task, messages, records, budget, options, DATA / "indexes" / row.id, EMBEDDING, RERANKER)
+        messages, records, diagnostics = get_records(row, options, db)
+        result = generate(task, messages, records, budget, options, DATA / "indexes" / row.id, EMBEDDING, RERANKER)
+        return (*result, diagnostics)
     except (ImportError, OSError):
         raise HTTPException(503, "Neural model unavailable. Install requirements-neural.txt and cache the configured model, or select BM25.") from None
     except (ValueError, RuntimeError) as error:
@@ -191,15 +273,15 @@ def run_pipeline(row, task, budget, options, db):
 def index_conversation(key: str, options: Options, db: Session = Depends(session)):
     with LOCK:
         row = found(db, Conversation, key)
-        _, records, _, matches, _ = run_pipeline(row, "project context", 2000, options, db)
-    return {"records": records, "retrieved_chunks": len(matches), "strategy": options.strategy}
+        _, records, _, matches, _, diagnostics = run_pipeline(row, "project context", 2000, options, db)
+    return {"records": records, "retrieved_chunks": len(matches), "strategy": options.strategy, "diagnostics": diagnostics}
 
 
 @app.get(API + "/conversations/{key}/records")
 def records(key: str, db: Session = Depends(session)):
     with LOCK:
-        _, values = get_records(found(db, Conversation, key), Options(), db)
-    return resolve(values)
+        messages, values, _ = get_records(found(db, Conversation, key), Options(), db)
+    return resolve(values, messages=messages)
 
 
 @app.post(API + "/context/generate", status_code=201)
@@ -210,15 +292,15 @@ def create_context(request: GenerateRequest, db: Session = Depends(session)):
         raise HTTPException(422, "Enter a next task with at least three characters")
     with LOCK:
         row = found(db, Conversation, request.conversation_id)
-        selected, records, warnings, matches, scores = run_pipeline(row, task, request.budget, request.options, db)
+        selected, records, warnings, matches, scores, diagnostics = run_pipeline(row, task, request.budget, request.options, db)
         key = str(uuid4())
         original = row.data["original_tokens"]
         value = {"id": key, "conversation_id": row.id, "task": task, "budget": request.budget, "created": now(),
                  "options": request.options.model_dump(exclude={"external_consent"}), "warnings": warnings,
                  "records": [record.model_dump() for record in records], "excluded": [], "selected": [record.id for record in selected],
-                 "selected_records": [record.model_dump() for record in selected], "matches": matches, "scores": scores,
+                 "selected_records": [record.model_dump() for record in selected], "matches": matches, "scores": scores, "diagnostics": diagnostics,
                  "metrics": {"original_tokens": original, "latency_ms": round((perf_counter() - started) * 1000, 2),
-                             "strategy": request.options.strategy, "provider": request.options.provider}}
+                             "strategy": request.options.strategy, "provider": diagnostics["executed_provider"]}}
         refresh(value)
         db.add(Package(id=key, conversation_id=row.id, data=value))
         db.commit()
@@ -231,9 +313,10 @@ def selected_for(data):
 
 def refresh(data):
     selected = selected_for(data)
-    counts = export_counts(data["task"], selected)
+    detailed = data["options"].get("detailed_provenance", True)
+    counts = export_counts(data["task"], selected, detailed)
     original = data["metrics"]["original_tokens"]
-    data["preview"] = render(data["task"], selected, "md")
+    data["preview"] = render(data["task"], selected, "md", detailed)
     data["metrics"].update({"tokens": counts["md"], "format_tokens": counts, "tokens_saved": original - counts["md"],
                             "compression": round(100 * (1 - counts["md"] / max(1, original)), 2),
                             "budget_ok": max(counts.values()) <= data["budget"]})
@@ -297,7 +380,7 @@ def sources(key: str, db: Session = Depends(session)):
 def export(key: str, format: Literal["md", "json", "txt"] = "md", db: Session = Depends(session)):
     data = found(db, Package, key).data
     records = selected_for(data)
-    text = render(data["task"], records, format)
+    text = render(data["task"], records, format, data["options"].get("detailed_provenance", True))
     if count(text) > data["budget"]:
         raise HTTPException(409, "This export exceeds the token budget")
     mime = {"md": "text/markdown", "json": "application/json", "txt": "text/plain"}
@@ -306,7 +389,7 @@ def export(key: str, format: Literal["md", "json", "txt"] = "md", db: Session = 
 
 class EvaluationRequest(BaseModel):
     budget: int = Field(1000, ge=128, le=8000)
-    split: Literal["evaluation", "development"] = "evaluation"
+    split: Literal["evaluation", "development", "long-evaluation", "long-development"] = "evaluation"
     provider: Literal["offline", "gemini", "groq"] = "offline"
     strategy: Literal["bm25", "vector", "hybrid"] = "bm25"
     model: str = Field("", max_length=160)
@@ -316,12 +399,20 @@ class EvaluationRequest(BaseModel):
 @app.post(API + "/evaluation/run", status_code=201)
 def evaluate(request: EvaluationRequest, db: Session = Depends(session)):
     from .evaluation import run_evaluation
+    from .long_evaluation import BUDGETS, run_long
 
     if request.provider != "offline" and not request.external_consent:
         raise HTTPException(422, "Approve external processing before running a live benchmark")
     try:
-        result = run_evaluation(request.budget, request.split, request.provider, request.model, request.strategy, EMBEDDING)
-    except (RuntimeError, ValueError, ImportError, OSError, KeyError, TypeError, httpx.HTTPError):
+        if request.split.startswith("long-"):
+            result = run_long(request.split, request.provider, request.model, EMBEDDING, BUDGETS,
+                              DATA / "benchmark" / "checkpoint.sqlite3",
+                              requests=12, tokens=24_000, keep_output=True)
+        else:
+            result = run_evaluation(request.budget, request.split, request.provider, request.model, request.strategy, EMBEDDING)
+    except (RuntimeError, ValueError, ImportError, OSError, KeyError, TypeError, httpx.HTTPError) as error:
+        if str(error) == "This benchmark checkpoint is already in use.":
+            raise HTTPException(409, str(error)) from None
         raise HTTPException(503, "Evaluation failed. Check the model, dependencies, and provider configuration.") from None
     key = str(uuid4())
     data = {"id": key, **result}
@@ -332,6 +423,14 @@ def evaluate(request: EvaluationRequest, db: Session = Depends(session)):
 
 @app.get(API + "/evaluation/{key}")
 def get_evaluation(key: str, db: Session = Depends(session)):
+    return evaluation_data(db, key)
+
+
+def evaluation_data(db, key):
+    if key in {"long-offline", "long-groq"}:
+        report = ROOT / "datasets/reports" / (key + ".json")
+        if report.exists():
+            return {"id": key, **json.loads(report.read_text())}
     return found(db, Evaluation, key).data
 
 
@@ -339,7 +438,7 @@ def get_evaluation(key: str, db: Session = Depends(session)):
 def export_evaluation(key: str, format: Literal["json", "csv"] = "json", db: Session = Depends(session)):
     from .evaluation import as_csv
 
-    data = found(db, Evaluation, key).data
+    data = evaluation_data(db, key)
     content = json.dumps(data, ensure_ascii=False, indent=2) if format == "json" else as_csv(data)
     return Response(content, media_type="application/json" if format == "json" else "text/csv",
                     headers={"Content-Disposition": f"attachment; filename=contextrelay-evaluation.{format}"})

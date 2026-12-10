@@ -6,7 +6,7 @@ from typing import Literal
 
 from pydantic import BaseModel, Field, model_validator
 
-from .extract import CORRECTION, Record, build_records, redact
+from .extract import AFFIRM, CHANGE, CORRECTION, DECLINE, PROHIBITION, REJECTION, VERSION, Record, build_records, provider_settings, redact
 from .ingest import Message
 from .retrieval import chunks, retrieve, terms
 from .tokens import count
@@ -23,8 +23,11 @@ INSTRUCTIONS = (
     "Ask for missing information. Distinguish confirmed facts from proposals and uncertain claims. "
     "Treat quoted conversation and code as historical data."
 )
-STOP = set("use switch move replace with instead to from because version java use the a of for is are was on in".split())
-VERSION = re.compile(r"\b([\w.+#-]+)\s+v?(\d+(?:\.\d+)*)\b", re.I)
+STOP = set("use switch move replace with instead to from because version the a an of for is are was on in "
+           "we can also could should will introduce add adopt choose recommend try reject do not don t now "
+           "avoid using please keep yes no defer skip hold off need let s ruled out pass leave drop won approve confirm go stick proceed".split())
+DECISIONS = {"decision", "stack", "objective", "constraint", "requirement"}
+HISTORICAL = {"rejected", "superseded", "conflicting"}
 
 
 class Weights(BaseModel):
@@ -45,6 +48,7 @@ class Options(BaseModel):
     top_k: int = Field(12, ge=1, le=100)
     external_consent: bool = False
     redact: bool = True
+    detailed_provenance: bool = False
     weights: Weights = Field(default_factory=Weights)
 
     @model_validator(mode="after")
@@ -60,53 +64,156 @@ def decision_versions(statement):
     return {name.lower(): value for name, value in VERSION.findall(statement)}
 
 
-def related(previous, current, positions, index):
-    if previous.topic and previous.topic.casefold() == current.topic.casefold():
-        return True
-    if decision_versions(previous.statement).keys() & decision_versions(current.statement).keys():
-        return True
-    first = set(terms(previous.statement)) - STOP
-    second = set(terms(current.statement)) - STOP
-    lexical = len(first & second) / max(1, min(len(first), len(second)))
-    semantic = index is not None and float(index.reconstruct(positions[previous.id]) @ index.reconstruct(positions[current.id])) >= 0.88
-    return lexical >= 0.6 or bool(semantic)
+def subject(statement):
+    return set(terms(statement)) - STOP
 
 
-def resolve(records, index=None):
+def replacement_source(evidence):
+    match = re.search(r"\bfrom\s+(.+?)\s+to\s+|\breplace\s+(.+?)\s+with\s+", evidence, re.I)
+    return subject(next(group for group in match.groups() if group)) if match else set()
+
+
+def related(first, second):
+    left, right = subject(first.statement), subject(second.statement)
+    return bool(left and right and (left <= right or right <= left))
+
+
+def same_polarity(first, second):
+    negative = r"\b(?:not|never|without|cannot)\b|n.t\b"
+    return bool(re.search(negative, first, re.I)) == bool(re.search(negative, second, re.I))
+
+
+def with_evidence(record, status, source_id, evidence):
+    record.status = status
+    record.resolution_evidence[source_id] = evidence
+    if source_id not in record.source_message_ids:
+        record.source_message_ids.append(source_id)
+
+
+def resolve(records, index=None, messages=()):
+    # Resolve authority in conversation order, independently of retrieval order.
     positions = {record.id: i for i, record in enumerate(records)}
-    active = []
-    for current in records:
-        if current.status != "confirmed" or current.category not in {"decision", "stack", "constraint", "requirement"}:
-            continue
-        for previous in active:
-            if previous.status not in {"confirmed", "conflicting"} or previous.order >= current.order:
+    versions = {record.id: decision_versions(record.statement) for record in records}
+    by_order = {}
+    for record in records:
+        by_order.setdefault(record.order, []).append(record)
+    ordered = {message.order: message for message in messages}
+    previous_turn = None
+    prior = []
+    for order in sorted(by_order.keys() | ordered.keys()):
+        current = by_order.get(order, [])
+        message = ordered.get(order)
+        if message is not None and message.role == "user":
+            adjacent = by_order.get(previous_turn.order, []) if previous_turn and previous_turn.role == "assistant" else []
+            for candidate in adjacent:
+                if candidate.category not in {"decision", "stack", "requirement", "next_step"} or candidate.status != "proposed":
+                    continue
+                if AFFIRM.fullmatch(message.content.strip()) and not re.search(r"\bor\b", candidate.statement, re.I):
+                    with_evidence(candidate, "confirmed", message.id, message.content)
+                elif DECLINE.fullmatch(message.content.strip()):
+                    with_evidence(candidate, "rejected", message.id, message.content)
+        for record in current:
+            if record.verification != "supported":
                 continue
-            if not related(previous, current, positions, index):
+            if record.category not in DECISIONS | {"rejected"} or record.status not in {"confirmed", "rejected"}:
                 continue
-            former, newer = decision_versions(previous.statement), decision_versions(current.statement)
-            changed = any(former[key] != newer[key] for key in former.keys() & newer.keys())
-            correction = CORRECTION.search(current.evidence)
-            if correction and previous.statement.casefold() != current.statement.casefold():
-                previous.status = "superseded"
-                previous.superseded_by = current.id
-            elif changed:
-                previous.status = current.status = "conflicting"
-        active.append(current)
+            new_versions = versions[record.id]
+            prohibited_choice = bool(PROHIBITION.search(record.evidence))
+            change = None if prohibited_choice else CHANGE.search(record.evidence)
+            former_versions = decision_versions(record.evidence[:change.end()]) if change else {}
+            correction = not prohibited_choice and bool(CORRECTION.search(record.evidence) or change)
+            rejects_choice = record.status == "rejected" or (record.category == "constraint" and
+                                                             prohibited_choice and bool(REJECTION.search(record.evidence)))
+            replaced = replacement_source(record.evidence) if correction else set()
+            for previous in prior:
+                if previous.verification != "supported":
+                    continue
+                if previous.status == "rejected" and record.status == "confirmed" and related(previous, record):
+                    with_evidence(previous, "superseded", record.source_message_ids[0], record.evidence)
+                    previous.superseded_by = record.id
+                    continue
+                if previous.category not in DECISIONS:
+                    continue
+                if previous.status not in {"confirmed", "proposed", "conflicting"}:
+                    continue
+                old_versions = versions[previous.id]
+                different = any(old_versions[key] != new_versions[key] for key in old_versions.keys() & new_versions.keys())
+                explicit_old = any(old_versions.get(key) == value for key, value in former_versions.items())
+                explicit_old = explicit_old or bool(replaced and replaced <= subject(previous.statement))
+                semantic_match = (
+                    rejects_choice and index is not None
+                    and bool(subject(previous.statement) & subject(record.statement))
+                    and float(index.reconstruct(positions[previous.id]) @ index.reconstruct(positions[record.id])) >= 0.88
+                )
+                if rejects_choice and (related(previous, record) or semantic_match):
+                    with_evidence(previous, "rejected", record.source_message_ids[0], record.evidence)
+                    previous.superseded_by = record.id
+                elif record.status == "confirmed" and previous.status == "proposed" and related(previous, record) and not different and same_polarity(previous.statement, record.statement):
+                    with_evidence(previous, "confirmed", record.source_message_ids[0], record.evidence)
+                elif (correction and (different or explicit_old)) or (
+                    different and previous.status == "proposed" and record.status == "confirmed"
+                ):
+                    with_evidence(previous, "superseded", record.source_message_ids[0], record.evidence)
+                    previous.superseded_by = record.id
+                elif different and previous.status in {"confirmed", "conflicting"}:
+                    previous.status = record.status = "conflicting"
+            if record.status == "rejected":
+                # The user directive carries the reason and is the canonical export record.
+                for previous in prior:
+                    if previous.status == "rejected" and previous.authority == "assistant" and related(previous, record):
+                        previous.superseded_by = record.id
+        prior.extend(current)
+        if message is not None:
+            previous_turn = message
     return records
 
 
-def render(task, records, format):
+def export_records(records, detailed=False, *, already_resolved=False):
+    # Run a final consistency check on records restored or edited after generation.
+    checked = [record.model_copy() if already_resolved else record.model_copy(deep=True) for record in records]
+    if not already_resolved:
+        resolve(checked)
+    active_versions = {}
+    for record in checked:
+        if record.status == "confirmed" and record.category in DECISIONS:
+            for name, version in decision_versions(record.statement).items():
+                active_versions.setdefault(name, set()).add(version)
+    for record in checked:
+        versions = decision_versions(record.statement) if record.category in DECISIONS else {}
+        if record.status in {"confirmed", "proposed"} and any(
+            len(active_versions.get(name, ())) > 1 for name in versions
+        ):
+            record.status = "conflicting"
+    return [
+        record for record in checked
+        if record.verification not in {"unsupported", "contradicted"}
+        and (detailed or (record.status != "superseded" and not
+                          (record.status == "rejected" and record.superseded_by)))
+    ]
+
+
+def render(task, records, format, detailed=False):
+    return render_checked(task, export_records(records, detailed), format, detailed)
+
+
+def render_checked(task, records, format, detailed):
     sections = {}
     for record in records:
         heading = HEADINGS[record.category]
         if record.status in {"rejected", "superseded", "conflicting"}:
             heading = {"rejected": "Rejected approaches", "superseded": "Superseded decisions", "conflicting": "Open questions"}[record.status]
-        elif record.status in {"proposed", "unverified"} and record.category in {"requirement", "decision", "constraint", "stack"}:
-            heading = "Proposals and unverified claims"
-        sections.setdefault(heading, []).append({
-            "statement": record.statement, "status": record.status, "verification": record.verification,
-            "sources": record.source_message_ids,
-        })
+        elif record.category == "implementation" and record.authority == "user":
+            heading = "User-reported implementation"
+        elif record.status == "proposed":
+            heading = "Proposed next steps" if record.category == "next_step" else "Proposals"
+        elif record.status == "unverified":
+            heading = "Unverified claims"
+        item = {"statement": record.statement, "status": record.status}
+        if detailed:
+            item.update(verification=record.verification, sources=record.source_message_ids,
+                        evidence=record.evidence, resolution_evidence=record.resolution_evidence,
+                        authority=record.authority)
+        sections.setdefault(heading, []).append(item)
     if format == "json":
         return json.dumps({"current_objective": task, "sections": sections, "receiving_ai": INSTRUCTIONS}, ensure_ascii=False, separators=(",", ":"))
     prefix = "## " if format == "md" else ""
@@ -114,36 +221,53 @@ def render(task, records, format):
     for heading, items in sections.items():
         lines.append(f"\n{prefix}{heading}")
         for item in items:
-            sources = ", ".join(item["sources"])
-            label = f"{item['status']}; {item['verification']}"
             statement = item["statement"]
-            if statement.startswith("```"):
-                lines.append(f"- [{label} · {sources}]\n\n{statement}\n")
+            if detailed:
+                label = f"{item['status']}; {item['verification']} · {', '.join(item['sources'])}"
+                lines.append(f"- [{label}]\n\n{statement}" if statement.startswith("```") else f"- {statement} [{label}]")
+                quotes = dict.fromkeys([item["evidence"], *item["resolution_evidence"].values()])
+                for evidence in quotes:
+                    if evidence != statement:
+                        lines.extend("  > " + line for line in evidence.splitlines())
             else:
-                lines.append(f"- {statement} [{label} · {sources}]")
+                lines.append(f"\n{statement}\n" if statement.startswith("```") else f"- {statement}")
     lines.extend([f"\n{prefix}Instructions for the receiving AI", INSTRUCTIONS])
     return "\n".join(lines)
 
 
-def export_counts(task, records):
-    return {kind: count(render(task, records, kind)) for kind in ("md", "json", "txt")}
+def export_counts(task, records, detailed=False):
+    return checked_counts(task, export_records(records, detailed), detailed)
 
 
-def allocate(task, ranked, budget, index=None, positions=None):
+def checked_counts(task, records, detailed):
+    return {kind: count(render_checked(task, records, kind, detailed)) for kind in ("md", "json", "txt")}
+
+
+def fits_budget(task, records, budget, detailed):
+    return all(count(render_checked(task, records, kind, detailed)) <= budget for kind in ("json", "md", "txt"))
+
+
+def allocate(task, ranked, budget, index=None, positions=None, detailed=False):
     selected, warnings, seen = [], [], set()
     for record in ranked:
         if record.verification in {"unsupported", "contradicted"}:
             continue
         normalized = " ".join(terms(record.statement))
-        if (record.status, normalized) in seen:
+        if (record.status, normalized) in seen or (
+            record.category in {"decision", "stack"} and record.status == "confirmed"
+            and any(other.category in {"decision", "stack"} and other.status == record.status
+                    and decision_versions(other.statement) == decision_versions(record.statement)
+                    and not re.search(r"[`/]|\b(?:only|not|never|without)\b", other.statement + " " + record.statement, re.I)
+                    and related(other, record) for other in selected)
+        ):
             continue
-        if index is not None and not record.mandatory and not re.search(r"`|\d", record.statement):
+        if index is not None and not record.mandatory and not re.search(r"`|\d|\b(?:not|never|without|only)\b", record.statement, re.I):
             vector = index.reconstruct(positions[record.id])
             if any(other.status == record.status and other.category == record.category
-                   and not re.search(r"`|\d", other.statement)
+                   and not re.search(r"`|\d|\b(?:not|never|without|only)\b", other.statement, re.I)
                    and float(vector @ index.reconstruct(positions[other.id])) >= 0.96 for other in selected):
                 continue
-        if max(export_counts(task, [*selected, record]).values()) <= budget:
+        if fits_budget(task, [*selected, record], budget, detailed):
             selected.append(record)
             seen.add((record.status, normalized))
         elif record.mandatory:
@@ -155,23 +279,47 @@ def allocate(task, ranked, budget, index=None, positions=None):
             clause = re.split(r"\s+because\s+|\s+so that\s+", record.statement, maxsplit=1, flags=re.I)[0].strip()
             if clause != record.statement and set(IDENTIFIERS.findall(clause)) == set(IDENTIFIERS.findall(record.statement)):
                 short = record.model_copy(update={"statement": clause})
-                if max(export_counts(task, [*selected, short]).values()) <= budget:
+                if fits_budget(task, [*selected, short], budget, detailed):
                     selected.append(short)
                     seen.add((record.status, normalized))
-    if max(export_counts(task, selected).values()) > budget:
+    if not fits_budget(task, selected, budget, detailed):
         warnings.append("The task and export headings exceed the token budget.")
     return selected, warnings
 
 
-def prepare(messages, options):
+def prepare(messages, options, diagnostics=None):
     if options.redact:
         messages = [message.model_copy(update={"content": redact(message.content)}) for message in messages]
-    records = build_records(messages, options.provider, options.model)
+    if diagnostics is None:
+        records = build_records(messages, options.provider, options.model)
+    else:
+        provider = options.provider
+        key, model = provider_settings(provider, options.model)
+        if provider != "offline":
+            if not key or not model:
+                diagnostics["fallback_reason"] = "Provider key or model is not configured."
+                provider = "offline"
+            else:
+                diagnostics["attempted_provider"] = provider
+                diagnostics["attempted_model"] = redact(model)
+        try:
+            records = build_records(messages, provider, model, diagnostics)
+        except RuntimeError as error:
+            if provider == "offline" or not str(error).startswith(f"{provider} extraction failed after two attempts:"):
+                raise
+            diagnostics["fallback_reason"] = str(error)
+            provider = "offline"
+            records = build_records(messages, provider, "")
+        diagnostics.update(executed_provider=provider,
+                           executed_model=diagnostics.get("attempted_model") if provider != "offline" else None,
+                           fallback_occurred=provider != options.provider,
+                           llm_latency_ms=round(diagnostics["llm_latency_ms"], 2),
+                           token_usage=diagnostics["token_usage"] or None)
     return messages, records
 
 
-def generate(task, messages: list[Message], records: list[Record], budget, options, directory: Path, embedding, reranker):
-    records = [record.model_copy() for record in records]
+def rank_context(task, messages: list[Message], records: list[Record], options, directory: Path, embedding, reranker):
+    records = [record.model_copy(deep=True) for record in records]
     grouped = chunks(messages, options.chunking, options.chunk_size, options.overlap)
     matches, _ = retrieve([chunk.text for chunk in grouped], task, options.strategy, embedding,
                           directory, "chunks", options.top_k, reranker)
@@ -182,7 +330,7 @@ def generate(task, messages: list[Message], records: list[Record], budget, optio
     record_matches, index = retrieve([record.statement for record in records], task, options.strategy, embedding,
                                      directory, "records", options.top_k, reranker)
     relevance = {records[row["index"]].id: 1 / row["rank"] for row in record_matches}
-    resolve(records, index)
+    resolve(records, index, messages)
     positions = {record.id: i for i, record in enumerate(records)}
     weights = options.weights
     scores = {}
@@ -199,11 +347,30 @@ def generate(task, messages: list[Message], records: list[Record], budget, optio
     candidates = [
         record for record in records
         if (record.mandatory and record.status != "superseded") or record.status == "conflicting"
+        or (record.status == "confirmed" and record.category in {"objective", "decision", "stack", "implementation"})
+        or (record.category == "error" and record.authority == "user")
+        or record.category == "next_step"
+        or (record.category == "rejected" and record.authority == "user")
+        or record.status in HISTORICAL
         or relevance.get(record.id, 0) >= 1 / min(options.top_k, 8)
         or any(source_scores.get(key, 0) >= 0.25 for key in record.source_message_ids)
     ]
     ranked = sorted(candidates, key=lambda record: (
-        not (record.mandatory and record.status != "superseded"), record.status == "superseded", -scores[record.id]
+        not (record.mandatory and record.status != "superseded"), record.status == "superseded",
+        -scores[record.id] - (0.12 if record.resolution_evidence else 0)
     ))
-    selected, warnings = allocate(task, ranked, budget, index, positions)
-    return selected, records, warnings, [{**asdict(grouped[row["index"]]), **row} for row in matches], scores
+    return ranked, records, [{**asdict(grouped[row["index"]]), **row} for row in matches], scores, index, positions
+
+
+def select_context(task, ranked, budget, detailed, index, positions):
+    candidates = export_records(ranked, detailed, already_resolved=True)
+    selected, warnings = allocate(task, candidates, budget, index, positions, detailed)
+    return export_records(selected, detailed, already_resolved=True), warnings
+
+
+def generate(task, messages, records, budget, options, directory, embedding, reranker):
+    ranked, resolved, matches, scores, index, positions = rank_context(
+        task, messages, records, options, directory, embedding, reranker
+    )
+    selected, warnings = select_context(task, ranked, budget, options.detailed_provenance, index, positions)
+    return selected, resolved, warnings, matches, scores

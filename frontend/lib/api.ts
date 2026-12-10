@@ -1,3 +1,9 @@
+export class ApiError extends Error {
+  constructor(message: string, readonly detail: unknown) {
+    super(message);
+  }
+}
+
 export async function api<T>(path: string, init?: RequestInit): Promise<T> {
   const response = await fetch("/api/v1" + path, {
     ...init,
@@ -7,8 +13,10 @@ export async function api<T>(path: string, init?: RequestInit): Promise<T> {
   if (!response.ok) {
     const body = await response.json().catch(() => null);
     const detail = body?.detail;
-    throw new Error(typeof detail === "string" ? detail : Array.isArray(detail) ?
-      detail.map((item) => item.msg).join(". ") : "Request failed (" + response.status + "). Check that the backend is running.");
+    const message = typeof detail === "string" ? detail : Array.isArray(detail) ?
+      detail.map((item) => item.msg).join(". ") : typeof detail?.message === "string" ? detail.message :
+      "Request failed (" + response.status + "). Check that the backend is running.";
+    throw new ApiError(message, detail);
   }
   return response.status === 204 ? undefined as T : response.json();
 }

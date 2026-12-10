@@ -19,6 +19,9 @@ export function Messages({ messages, active, onSelect }: { messages: Message[]; 
   return <div className="message-list">{messages.map((message) => <article key={message.id} id={"source-" + message.id} className={"message " + (active === message.id ? "highlight" : "")}>
     <header><span className={"badge " + (message.role === "user" ? "positive" : "")}>{message.role}</span>{onSelect ? <button className="text-button mono" onClick={() => onSelect(message.id)}>{message.id}</button> : <span className="mono muted">{message.id}</span>}</header>
     <pre>{message.content}</pre>
+    {!!message.metadata?.attachments?.length && <small className="muted">
+      Attachment metadata only · {message.metadata.attachments.map((item) => item.name ?? item.media_type ?? item.kind).join(", ")}
+    </small>}
   </article>)}</div>;
 }
 

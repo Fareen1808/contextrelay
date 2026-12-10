@@ -5,7 +5,9 @@ services:
       dockerfile: backend/Dockerfile
       args:
         INSTALL_NEURAL: ${INSTALL_NEURAL:-false}
+        INSTALL_SHARE_BROWSER: ${INSTALL_SHARE_BROWSER:-false}
     environment:
+      RELAY_SHARE_BROWSER: ${RELAY_SHARE_BROWSER:-1}
       RELAY_GEMINI_KEY: ${RELAY_GEMINI_KEY:-}
       RELAY_GEMINI_MODEL: ${RELAY_GEMINI_MODEL:-}
       RELAY_GROQ_KEY: ${RELAY_GROQ_KEY:-}

@@ -30,6 +30,7 @@ export function GeneratePage({ initialConversation, conversations, preferences, 
   const conversationId = useWatch({ control, name: "conversation_id" });
   const selectedBudget = useWatch({ control, name: "budget" });
   const [config, setConfig] = useState(preferences);
+  const [detailedProvenance, setDetailedProvenance] = useState(false);
   const [customBudget, setCustomBudget] = useState(![1000, 2000, 4000, 8000].includes(preferences.budget));
   const [messages, setMessages] = useState<Message[]>([]);
   const [result, setResult] = useState<ContextPackage>();
@@ -62,7 +63,7 @@ export function GeneratePage({ initialConversation, conversations, preferences, 
         options: {
           provider: config.provider, model: config.model, strategy: config.strategy, chunking: config.chunking,
           chunk_size: config.chunk_size, overlap: config.overlap, top_k: config.top_k, redact: config.redact,
-          external_consent: value.consent, weights: config.weights,
+          external_consent: value.consent, weights: config.weights, detailed_provenance: detailedProvenance,
         },
       }));
       setResult(next); setSourceTab("matches"); notify("Context package generated"); await onDone();
@@ -95,6 +96,7 @@ export function GeneratePage({ initialConversation, conversations, preferences, 
             <details className="form-details"><summary>Advanced configuration</summary><div className="form">
               <RetrievalControls value={config} change={setConfig} rerank={settings?.rerank_model}/><ProviderControls value={config} change={setConfig} settings={settings}/>
               <label className="checkbox"><input type="checkbox" checked={config.redact} onChange={(event) => setConfig({ ...config, redact: event.target.checked })}/> Redact detected sensitive text</label>
+              <label className="checkbox"><input type="checkbox" checked={detailedProvenance} onChange={(event) => setDetailedProvenance(event.target.checked)}/> Include source quotes and decision history in export</label>
             </div></details>
             {displaysExternalConsent(config.provider) && <label className="checkbox"><input type="checkbox" {...register("consent")}/> Send all readable messages in the selected branch to {config.provider} in chunks for this extraction.</label>}
             <button className="button primary" disabled={busy}><Sparkles size={16}/>{busy ? "Generating…" : "Generate context"}</button>
@@ -115,6 +117,7 @@ export function GeneratePage({ initialConversation, conversations, preferences, 
             <div className="package-metrics"><span><strong>{result.metrics.tokens.toLocaleString()}</strong> / {result.budget.toLocaleString()} tokens</span><span className="badge">{result.metrics.compression < 0 ? percent(-result.metrics.compression) + " larger" : percent(result.metrics.compression) + " smaller"}</span></div>
             <small className="muted">{result.metrics.latency_ms} ms · {result.metrics.strategy.toUpperCase()} · cl100k_base estimate for other tokenizers</small>
             <small className="muted">{result.records.filter((record) => result.selected.includes(record.id) && record.verification === "supported").length} supported of {result.selected.length} exported records</small>
+            {result.diagnostics && <RunDiagnostics diagnostics={result.diagnostics}/>}
             {result.warnings.map((warning) => <Notice key={warning}>{warning}</Notice>)}
             <pre className="package-preview">{result.preview}</pre>
             <div className="actions"><button className="button secondary" onClick={() => void copy()}><Copy size={15}/> Copy Markdown</button>
@@ -126,6 +129,29 @@ export function GeneratePage({ initialConversation, conversations, preferences, 
           </div> : <Blank title="Your context package will appear here"/>}
         </details>
       </div>}
+  </>;
+}
+
+function RunDiagnostics({ diagnostics }: { diagnostics: NonNullable<ContextPackage["diagnostics"]> }) {
+  const usage = diagnostics.token_usage;
+  const value = (tokens?: number) => tokens === undefined ? "—" : tokens.toLocaleString();
+  return <>
+    {diagnostics.fallback_occurred && <Notice>Used offline extraction. {diagnostics.fallback_reason}</Notice>}
+    <details className="form-details">
+      <summary>Execution diagnostics</summary>
+      <dl className="muted">
+        <dt>Requested provider</dt><dd>{diagnostics.requested_provider}</dd>
+        <dt>Executed provider</dt><dd>{diagnostics.executed_provider}</dd>
+        <dt>Executed model</dt><dd>{diagnostics.executed_model ?? "None"}</dd>
+        <dt>Fallback</dt><dd>{diagnostics.fallback_occurred ? "Yes" : "No"}</dd>
+        <dt>LLM latency</dt><dd>{diagnostics.llm_latency_ms} ms</dd>
+        <dt>LLM tokens (input / output / total)</dt><dd>{usage ? [usage.input_tokens, usage.output_tokens, usage.total_tokens].map(value).join(" / ") : "Unavailable"}</dd>
+        <dt>Retrieval strategy</dt><dd>{diagnostics.retrieval_strategy.toUpperCase()}</dd>
+        <dt>Embedding backend</dt><dd>{diagnostics.embedding_backend ?? "None"}</dd>
+        <dt>Extraction cache</dt><dd>{diagnostics.cache_hit ? "Hit" : "Miss"}</dd>
+        {diagnostics.request_count !== undefined && <><dt>Provider requests</dt><dd>{diagnostics.request_count}</dd></>}
+      </dl>
+    </details>
   </>;
 }
 
@@ -207,6 +233,8 @@ export function InspectorPage({ initialPackage, conversations, packages, notify 
                   {pkg && <><span className="muted">Ranking {pkg.scores[record.id]?.toFixed(3) ?? "—"}</span><span className="badge">{excluded ? "Excluded" : pkg.selected.includes(record.id) ? "In export" : "Outside export"}</span></>}</div>
                 {editId === record.id ? <div className="form"><textarea aria-label="Edit statement" value={draft} onChange={(event) => setDraft(event.target.value)} rows={4}/><div className="actions"><button className="button primary" disabled={busy || !draft.trim()} onClick={() => void edit(record, { statement: draft.trim() })}>Save edit</button><button className="button secondary" onClick={() => setEditId("")}>Cancel</button></div></div> : <pre>{record.statement}</pre>}
                 <blockquote>{record.evidence}</blockquote>
+                {Object.entries(record.resolution_evidence ?? {}).map(([sourceId, quote]) =>
+                  <blockquote key={sourceId}>{quote}</blockquote>)}
                 <div className="actions">{record.source_message_ids.map((key) => <button className="text-button mono" key={key} onClick={() => setSource(key)}>{key}</button>)}
                   {pkg && <><button className="text-button" disabled={busy} onClick={() => { setDraft(record.statement); setEditId(record.id); }}>Edit</button>
                     {pkg.selected.includes(record.id) && <button className="text-button" disabled={busy} onClick={() => void edit(record, { exclude: !excluded })}>{excluded ? "Restore" : "Exclude"}</button>}</>}</div>

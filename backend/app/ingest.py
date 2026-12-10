@@ -54,6 +54,10 @@ def parse_text(text):
 
 def parse(text: str, kind: Literal["text", "json"], document=0, branch=None):
     raw = json.loads(text) if kind == "json" else parse_text(text)
+    return parse_conversation(raw, document, branch)
+
+
+def parse_conversation(raw, document=0, branch=None):
     documents = []
     if isinstance(raw, list) and raw and all(isinstance(item, dict) and "mapping" in item for item in raw):
         documents = [str(item.get("title") or f"Conversation {i + 1}") for i, item in enumerate(raw)]

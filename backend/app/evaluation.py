@@ -136,7 +136,16 @@ def run_evaluation(budget=1000, split="evaluation", provider="offline", model=""
 
 def as_csv(result):
     stream = io.StringIO()
-    writer = csv.DictWriter(stream, fieldnames=list(result["rows"][0]), lineterminator="\n")
+    if "planned" in result:
+        records = [{**row, "status": "complete"} for row in result["rows"]]
+        records.extend({**row, "status": "failed"} for row in result["failures"])
+        records.extend({**row, "status": "remaining"} for row in result["remaining"])
+    else:
+        records = result["rows"]
+    if not records:
+        return ""
+    fields = list(dict.fromkeys(key for row in records for key in row))
+    writer = csv.DictWriter(stream, fieldnames=fields, lineterminator="\n")
     writer.writeheader()
-    writer.writerows(result["rows"])
+    writer.writerows(records)
     return stream.getvalue()

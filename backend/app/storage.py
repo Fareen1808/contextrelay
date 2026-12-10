@@ -24,6 +24,13 @@ class Conversation(Base):
     data: Mapped[dict] = mapped_column(JSON)
 
 
+class SharedImport(Base):
+    __tablename__ = "shared_imports"
+    share_id: Mapped[str] = mapped_column(String, primary_key=True)
+    fingerprint: Mapped[str] = mapped_column(String, unique=True)
+    conversation_id: Mapped[str] = mapped_column(ForeignKey("conversations.id", ondelete="CASCADE"))
+
+
 class Package(Base):
     __tablename__ = "packages"
     id: Mapped[str] = mapped_column(String, primary_key=True)
