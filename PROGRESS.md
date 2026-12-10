@@ -39,3 +39,21 @@ The benchmark fixtures are short and patterned. Structured exports used more tok
 The repository was built directly in the local workspace. GitHub accepted the release on `origin/main`, and `git ls-remote` returned release commit `d22f3ce7dc01f82d600cabfffcb063f43c96bb37`. This delivery record follows that release.
 
 The source ZIP lives in the repository's parent directory as `contextrelay-source.zip`. It is generated from tracked source with `git archive` and checked against the working tree. Dependencies, caches, databases, Git metadata and local environment files are excluded.
+
+## Shared-link transcript reconciliation
+
+- Added an optional anonymous Chromium fallback for ChatGPT shares whose HTTPX response contains only metadata.
+- The supplied capture contained eight message frames and seven recovery UI rows. The importer matches the eight frame IDs to the visible conversation, takes assistant content from the visible Markdown root, and preserves available attachment metadata.
+- Import diagnostics identify the fetch and parse paths, role counts, elapsed time and completeness. The backend caps the browser response, pins Chromium to a public address, and blocks redirects and subresources.
+- Verified the actual public share through the ContextRelay UI with an isolated local database. Saved and live captures agreed on all eight IDs, roles, content words and order after Markdown punctuation and link destinations were normalized. The transcript contained four user and four assistant messages.
+- Live Groq and hybrid FAISS generation succeeded after the real UI import. A second live UI import also succeeded, but the repeated Groq generation received HTTP 429 and used the reported offline fallback.
+- Passed 49 backend tests with live Groq and neural retrieval enabled, two frontend unit tests, and all three Chrome smoke tests. Frontend lint, type checking, the production build and Compose configuration validation passed.
+
+## Long-context evaluation
+
+- Added 20 held-out synthetic conversations and two development fixtures with annotated tasks, sources, constraints, decisions, supersessions, rejections, and QA targets.
+- Completed 420 offline comparisons. The Groq pilot completed six comparisons on one case, then hit HTTP 429. No offline fallback entered the live report.
+- Successful provider extraction persists across application generations. The benchmark persists completed rows, valid extraction batches, provider responses and cumulative usage. Requests use bounded retry with jitter and honor Retry-After within the wait ceiling.
+- The benchmark exposed a prohibition classification bug and repeated temporal-resolution work. Fixed both and remeasured the offline grid. See [results and failure analysis](docs/LONG_CONTEXT_EVALUATION.md).
+- Added an authenticated TLS proxy configuration for an operator-managed public host. No internet-facing deployment was made.
+- Verified all 55 backend tests, including opt-in Groq and neural tests, both frontend unit tests and all three Chrome smoke tests. Also checked the Benchmark Lab's measured report, budget chart, and CSV download, and validated the Compose configuration.

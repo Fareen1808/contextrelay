@@ -1,0 +1,421 @@
+context_recall,context_precision,constraint_retention,decision_retention,rejected_accuracy,stale_rate,unsupported_claim_rate,case_id,domain,task,method,budget,original_tokens,tokens,token_reduction,latency_ms,budget_compliance,retrieval_recall,qa_accuracy,warnings,misses,status,stage,reason
+1.0,0.75,1.0,1.0,1.0,1.0,,billing,development,Implement invoice reconciliation,Full conversation,,2375,2375,0.0,0.0,,,1.0,[],[],complete,,
+0.8333,0.8333,1.0,1.0,1.0,0.0,,billing,development,Implement invoice reconciliation,Conventional summary,500,2375,357,0.8497,1386.47,1,,0.8333,[],"[{'source': 'm25', 'kind': 'error', 'stage': 'baseline omission'}]",complete,,
+0.6667,1.0,1.0,0.5,1.0,0.0,0.0,billing,development,Implement invoice reconciliation,Vector,500,2375,388,0.8366,10910.74,1,0.3333,0.5,[],"[{'source': 'm12', 'kind': 'decision', 'stage': 'compression or deduplication'}, {'source': 'm21', 'kind': 'resolved', 'stage': 'retrieval or ranking'}]",complete,,
+0.5,1.0,1.0,0.5,1.0,0.0,0.0,billing,development,Implement invoice reconciliation,BM25,500,2375,389,0.8362,31.8,1,0.1667,0.3333,[],"[{'source': 'm12', 'kind': 'decision', 'stage': 'compression or deduplication'}, {'source': 'm21', 'kind': 'resolved', 'stage': 'retrieval or ranking'}, {'source': 'm25', 'kind': 'error', 'stage': 'compression or deduplication'}]",complete,,
+0.5,1.0,1.0,0.5,1.0,0.0,0.0,billing,development,Implement invoice reconciliation,Hybrid compact,500,2375,385,0.8379,99.46,1,0.3333,0.3333,[],"[{'source': 'm12', 'kind': 'decision', 'stage': 'compression or deduplication'}, {'source': 'm21', 'kind': 'resolved', 'stage': 'retrieval or ranking'}, {'source': 'm25', 'kind': 'error', 'stage': 'compression or deduplication'}]",complete,,
+0.5,1.0,1.0,0.5,1.0,0.0,0.0,billing,development,Implement invoice reconciliation,Hybrid auditable,500,2375,266,0.888,17.25,1,0.3333,0.5,[],"[{'source': 'm12', 'kind': 'decision', 'stage': 'compression or deduplication'}, {'source': 'm21', 'kind': 'resolved', 'stage': 'retrieval or ranking'}, {'source': 'm25', 'kind': 'error', 'stage': 'compression or deduplication'}]",complete,,
+,,,,,,,billing,,,Conventional summary,1000,,,,,,,,,,failed,baseline,Provider returned HTTP 429.
+,,,,,,,billing,,,Vector,1000,,,,,,,,,,remaining,,Provider returned HTTP 429.
+,,,,,,,billing,,,BM25,1000,,,,,,,,,,remaining,,Provider returned HTTP 429.
+,,,,,,,billing,,,Hybrid compact,1000,,,,,,,,,,remaining,,Provider returned HTTP 429.
+,,,,,,,billing,,,Hybrid auditable,1000,,,,,,,,,,remaining,,Provider returned HTTP 429.
+,,,,,,,billing,,,Conventional summary,2000,,,,,,,,,,remaining,,Provider returned HTTP 429.
+,,,,,,,billing,,,Vector,2000,,,,,,,,,,remaining,,Provider returned HTTP 429.
+,,,,,,,billing,,,BM25,2000,,,,,,,,,,remaining,,Provider returned HTTP 429.
+,,,,,,,billing,,,Hybrid compact,2000,,,,,,,,,,remaining,,Provider returned HTTP 429.
+,,,,,,,billing,,,Hybrid auditable,2000,,,,,,,,,,remaining,,Provider returned HTTP 429.
+,,,,,,,billing,,,Conventional summary,4000,,,,,,,,,,remaining,,Provider returned HTTP 429.
+,,,,,,,billing,,,Vector,4000,,,,,,,,,,remaining,,Provider returned HTTP 429.
+,,,,,,,billing,,,BM25,4000,,,,,,,,,,remaining,,Provider returned HTTP 429.
+,,,,,,,billing,,,Hybrid compact,4000,,,,,,,,,,remaining,,Provider returned HTTP 429.
+,,,,,,,billing,,,Hybrid auditable,4000,,,,,,,,,,remaining,,Provider returned HTTP 429.
+,,,,,,,sensor,,,Full conversation,,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,sensor,,,Conventional summary,500,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,sensor,,,Vector,500,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,sensor,,,BM25,500,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,sensor,,,Hybrid compact,500,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,sensor,,,Hybrid auditable,500,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,sensor,,,Conventional summary,1000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,sensor,,,Vector,1000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,sensor,,,BM25,1000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,sensor,,,Hybrid compact,1000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,sensor,,,Hybrid auditable,1000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,sensor,,,Conventional summary,2000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,sensor,,,Vector,2000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,sensor,,,BM25,2000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,sensor,,,Hybrid compact,2000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,sensor,,,Hybrid auditable,2000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,sensor,,,Conventional summary,4000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,sensor,,,Vector,4000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,sensor,,,BM25,4000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,sensor,,,Hybrid compact,4000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,sensor,,,Hybrid auditable,4000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,studio,,,Full conversation,,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,studio,,,Conventional summary,500,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,studio,,,Vector,500,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,studio,,,BM25,500,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,studio,,,Hybrid compact,500,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,studio,,,Hybrid auditable,500,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,studio,,,Conventional summary,1000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,studio,,,Vector,1000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,studio,,,BM25,1000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,studio,,,Hybrid compact,1000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,studio,,,Hybrid auditable,1000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,studio,,,Conventional summary,2000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,studio,,,Vector,2000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,studio,,,BM25,2000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,studio,,,Hybrid compact,2000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,studio,,,Hybrid auditable,2000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,studio,,,Conventional summary,4000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,studio,,,Vector,4000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,studio,,,BM25,4000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,studio,,,Hybrid compact,4000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,studio,,,Hybrid auditable,4000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,booking,,,Full conversation,,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,booking,,,Conventional summary,500,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,booking,,,Vector,500,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,booking,,,BM25,500,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,booking,,,Hybrid compact,500,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,booking,,,Hybrid auditable,500,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,booking,,,Conventional summary,1000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,booking,,,Vector,1000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,booking,,,BM25,1000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,booking,,,Hybrid compact,1000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,booking,,,Hybrid auditable,1000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,booking,,,Conventional summary,2000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,booking,,,Vector,2000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,booking,,,BM25,2000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,booking,,,Hybrid compact,2000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,booking,,,Hybrid auditable,2000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,booking,,,Conventional summary,4000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,booking,,,Vector,4000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,booking,,,BM25,4000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,booking,,,Hybrid compact,4000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,booking,,,Hybrid auditable,4000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,proxy,,,Full conversation,,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,proxy,,,Conventional summary,500,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,proxy,,,Vector,500,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,proxy,,,BM25,500,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,proxy,,,Hybrid compact,500,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,proxy,,,Hybrid auditable,500,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,proxy,,,Conventional summary,1000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,proxy,,,Vector,1000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,proxy,,,BM25,1000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,proxy,,,Hybrid compact,1000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,proxy,,,Hybrid auditable,1000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,proxy,,,Conventional summary,2000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,proxy,,,Vector,2000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,proxy,,,BM25,2000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,proxy,,,Hybrid compact,2000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,proxy,,,Hybrid auditable,2000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,proxy,,,Conventional summary,4000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,proxy,,,Vector,4000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,proxy,,,BM25,4000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,proxy,,,Hybrid compact,4000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,proxy,,,Hybrid auditable,4000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,print,,,Full conversation,,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,print,,,Conventional summary,500,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,print,,,Vector,500,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,print,,,BM25,500,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,print,,,Hybrid compact,500,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,print,,,Hybrid auditable,500,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,print,,,Conventional summary,1000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,print,,,Vector,1000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,print,,,BM25,1000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,print,,,Hybrid compact,1000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,print,,,Hybrid auditable,1000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,print,,,Conventional summary,2000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,print,,,Vector,2000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,print,,,BM25,2000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,print,,,Hybrid compact,2000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,print,,,Hybrid auditable,2000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,print,,,Conventional summary,4000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,print,,,Vector,4000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,print,,,BM25,4000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,print,,,Hybrid compact,4000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,print,,,Hybrid auditable,4000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,worker,,,Full conversation,,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,worker,,,Conventional summary,500,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,worker,,,Vector,500,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,worker,,,BM25,500,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,worker,,,Hybrid compact,500,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,worker,,,Hybrid auditable,500,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,worker,,,Conventional summary,1000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,worker,,,Vector,1000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,worker,,,BM25,1000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,worker,,,Hybrid compact,1000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,worker,,,Hybrid auditable,1000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,worker,,,Conventional summary,2000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,worker,,,Vector,2000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,worker,,,BM25,2000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,worker,,,Hybrid compact,2000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,worker,,,Hybrid auditable,2000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,worker,,,Conventional summary,4000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,worker,,,Vector,4000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,worker,,,BM25,4000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,worker,,,Hybrid compact,4000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,worker,,,Hybrid auditable,4000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,audio,,,Full conversation,,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,audio,,,Conventional summary,500,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,audio,,,Vector,500,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,audio,,,BM25,500,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,audio,,,Hybrid compact,500,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,audio,,,Hybrid auditable,500,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,audio,,,Conventional summary,1000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,audio,,,Vector,1000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,audio,,,BM25,1000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,audio,,,Hybrid compact,1000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,audio,,,Hybrid auditable,1000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,audio,,,Conventional summary,2000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,audio,,,Vector,2000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,audio,,,BM25,2000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,audio,,,Hybrid compact,2000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,audio,,,Hybrid auditable,2000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,audio,,,Conventional summary,4000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,audio,,,Vector,4000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,audio,,,BM25,4000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,audio,,,Hybrid compact,4000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,audio,,,Hybrid auditable,4000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,sql,,,Full conversation,,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,sql,,,Conventional summary,500,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,sql,,,Vector,500,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,sql,,,BM25,500,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,sql,,,Hybrid compact,500,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,sql,,,Hybrid auditable,500,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,sql,,,Conventional summary,1000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,sql,,,Vector,1000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,sql,,,BM25,1000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,sql,,,Hybrid compact,1000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,sql,,,Hybrid auditable,1000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,sql,,,Conventional summary,2000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,sql,,,Vector,2000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,sql,,,BM25,2000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,sql,,,Hybrid compact,2000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,sql,,,Hybrid auditable,2000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,sql,,,Conventional summary,4000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,sql,,,Vector,4000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,sql,,,BM25,4000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,sql,,,Hybrid compact,4000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,sql,,,Hybrid auditable,4000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,systems,,,Full conversation,,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,systems,,,Conventional summary,500,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,systems,,,Vector,500,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,systems,,,BM25,500,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,systems,,,Hybrid compact,500,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,systems,,,Hybrid auditable,500,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,systems,,,Conventional summary,1000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,systems,,,Vector,1000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,systems,,,BM25,1000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,systems,,,Hybrid compact,1000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,systems,,,Hybrid auditable,1000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,systems,,,Conventional summary,2000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,systems,,,Vector,2000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,systems,,,BM25,2000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,systems,,,Hybrid compact,2000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,systems,,,Hybrid auditable,2000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,systems,,,Conventional summary,4000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,systems,,,Vector,4000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,systems,,,BM25,4000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,systems,,,Hybrid compact,4000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,systems,,,Hybrid auditable,4000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,react,,,Full conversation,,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,react,,,Conventional summary,500,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,react,,,Vector,500,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,react,,,BM25,500,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,react,,,Hybrid compact,500,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,react,,,Hybrid auditable,500,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,react,,,Conventional summary,1000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,react,,,Vector,1000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,react,,,BM25,1000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,react,,,Hybrid compact,1000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,react,,,Hybrid auditable,1000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,react,,,Conventional summary,2000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,react,,,Vector,2000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,react,,,BM25,2000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,react,,,Hybrid compact,2000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,react,,,Hybrid auditable,2000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,react,,,Conventional summary,4000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,react,,,Vector,4000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,react,,,BM25,4000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,react,,,Hybrid compact,4000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,react,,,Hybrid auditable,4000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,graphs,,,Full conversation,,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,graphs,,,Conventional summary,500,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,graphs,,,Vector,500,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,graphs,,,BM25,500,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,graphs,,,Hybrid compact,500,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,graphs,,,Hybrid auditable,500,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,graphs,,,Conventional summary,1000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,graphs,,,Vector,1000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,graphs,,,BM25,1000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,graphs,,,Hybrid compact,1000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,graphs,,,Hybrid auditable,1000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,graphs,,,Conventional summary,2000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,graphs,,,Vector,2000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,graphs,,,BM25,2000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,graphs,,,Hybrid compact,2000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,graphs,,,Hybrid auditable,2000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,graphs,,,Conventional summary,4000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,graphs,,,Vector,4000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,graphs,,,BM25,4000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,graphs,,,Hybrid compact,4000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,graphs,,,Hybrid auditable,4000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,water,,,Full conversation,,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,water,,,Conventional summary,500,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,water,,,Vector,500,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,water,,,BM25,500,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,water,,,Hybrid compact,500,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,water,,,Hybrid auditable,500,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,water,,,Conventional summary,1000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,water,,,Vector,1000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,water,,,BM25,1000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,water,,,Hybrid compact,1000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,water,,,Hybrid auditable,1000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,water,,,Conventional summary,2000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,water,,,Vector,2000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,water,,,BM25,2000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,water,,,Hybrid compact,2000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,water,,,Hybrid auditable,2000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,water,,,Conventional summary,4000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,water,,,Vector,4000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,water,,,BM25,4000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,water,,,Hybrid compact,4000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,water,,,Hybrid auditable,4000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,taxonomy,,,Full conversation,,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,taxonomy,,,Conventional summary,500,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,taxonomy,,,Vector,500,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,taxonomy,,,BM25,500,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,taxonomy,,,Hybrid compact,500,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,taxonomy,,,Hybrid auditable,500,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,taxonomy,,,Conventional summary,1000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,taxonomy,,,Vector,1000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,taxonomy,,,BM25,1000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,taxonomy,,,Hybrid compact,1000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,taxonomy,,,Hybrid auditable,1000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,taxonomy,,,Conventional summary,2000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,taxonomy,,,Vector,2000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,taxonomy,,,BM25,2000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,taxonomy,,,Hybrid compact,2000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,taxonomy,,,Hybrid auditable,2000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,taxonomy,,,Conventional summary,4000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,taxonomy,,,Vector,4000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,taxonomy,,,BM25,4000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,taxonomy,,,Hybrid compact,4000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,taxonomy,,,Hybrid auditable,4000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,mobility,,,Full conversation,,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,mobility,,,Conventional summary,500,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,mobility,,,Vector,500,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,mobility,,,BM25,500,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,mobility,,,Hybrid compact,500,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,mobility,,,Hybrid auditable,500,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,mobility,,,Conventional summary,1000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,mobility,,,Vector,1000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,mobility,,,BM25,1000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,mobility,,,Hybrid compact,1000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,mobility,,,Hybrid auditable,1000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,mobility,,,Conventional summary,2000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,mobility,,,Vector,2000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,mobility,,,BM25,2000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,mobility,,,Hybrid compact,2000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,mobility,,,Hybrid auditable,2000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,mobility,,,Conventional summary,4000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,mobility,,,Vector,4000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,mobility,,,BM25,4000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,mobility,,,Hybrid compact,4000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,mobility,,,Hybrid auditable,4000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,seeds,,,Full conversation,,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,seeds,,,Conventional summary,500,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,seeds,,,Vector,500,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,seeds,,,BM25,500,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,seeds,,,Hybrid compact,500,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,seeds,,,Hybrid auditable,500,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,seeds,,,Conventional summary,1000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,seeds,,,Vector,1000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,seeds,,,BM25,1000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,seeds,,,Hybrid compact,1000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,seeds,,,Hybrid auditable,1000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,seeds,,,Conventional summary,2000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,seeds,,,Vector,2000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,seeds,,,BM25,2000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,seeds,,,Hybrid compact,2000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,seeds,,,Hybrid auditable,2000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,seeds,,,Conventional summary,4000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,seeds,,,Vector,4000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,seeds,,,BM25,4000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,seeds,,,Hybrid compact,4000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,seeds,,,Hybrid auditable,4000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,festival,,,Full conversation,,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,festival,,,Conventional summary,500,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,festival,,,Vector,500,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,festival,,,BM25,500,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,festival,,,Hybrid compact,500,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,festival,,,Hybrid auditable,500,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,festival,,,Conventional summary,1000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,festival,,,Vector,1000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,festival,,,BM25,1000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,festival,,,Hybrid compact,1000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,festival,,,Hybrid auditable,1000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,festival,,,Conventional summary,2000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,festival,,,Vector,2000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,festival,,,BM25,2000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,festival,,,Hybrid compact,2000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,festival,,,Hybrid auditable,2000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,festival,,,Conventional summary,4000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,festival,,,Vector,4000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,festival,,,BM25,4000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,festival,,,Hybrid compact,4000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,festival,,,Hybrid auditable,4000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,museum,,,Full conversation,,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,museum,,,Conventional summary,500,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,museum,,,Vector,500,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,museum,,,BM25,500,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,museum,,,Hybrid compact,500,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,museum,,,Hybrid auditable,500,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,museum,,,Conventional summary,1000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,museum,,,Vector,1000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,museum,,,BM25,1000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,museum,,,Hybrid compact,1000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,museum,,,Hybrid auditable,1000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,museum,,,Conventional summary,2000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,museum,,,Vector,2000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,museum,,,BM25,2000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,museum,,,Hybrid compact,2000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,museum,,,Hybrid auditable,2000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,museum,,,Conventional summary,4000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,museum,,,Vector,4000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,museum,,,BM25,4000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,museum,,,Hybrid compact,4000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,museum,,,Hybrid auditable,4000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,clinic,,,Full conversation,,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,clinic,,,Conventional summary,500,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,clinic,,,Vector,500,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,clinic,,,BM25,500,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,clinic,,,Hybrid compact,500,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,clinic,,,Hybrid auditable,500,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,clinic,,,Conventional summary,1000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,clinic,,,Vector,1000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,clinic,,,BM25,1000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,clinic,,,Hybrid compact,1000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,clinic,,,Hybrid auditable,1000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,clinic,,,Conventional summary,2000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,clinic,,,Vector,2000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,clinic,,,BM25,2000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,clinic,,,Hybrid compact,2000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,clinic,,,Hybrid auditable,2000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,clinic,,,Conventional summary,4000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,clinic,,,Vector,4000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,clinic,,,BM25,4000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,clinic,,,Hybrid compact,4000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,clinic,,,Hybrid auditable,4000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,warehouse,,,Full conversation,,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,warehouse,,,Conventional summary,500,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,warehouse,,,Vector,500,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,warehouse,,,BM25,500,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,warehouse,,,Hybrid compact,500,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,warehouse,,,Hybrid auditable,500,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,warehouse,,,Conventional summary,1000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,warehouse,,,Vector,1000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,warehouse,,,BM25,1000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,warehouse,,,Hybrid compact,1000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,warehouse,,,Hybrid auditable,1000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,warehouse,,,Conventional summary,2000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,warehouse,,,Vector,2000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,warehouse,,,BM25,2000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,warehouse,,,Hybrid compact,2000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,warehouse,,,Hybrid auditable,2000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,warehouse,,,Conventional summary,4000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,warehouse,,,Vector,4000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,warehouse,,,BM25,4000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,warehouse,,,Hybrid compact,4000,,,,,,,,,,remaining,,Outside this run's case selection.
+,,,,,,,warehouse,,,Hybrid auditable,4000,,,,,,,,,,remaining,,Outside this run's case selection.

@@ -1,0 +1,17 @@
+{$RELAY_PUBLIC_HOST} {
+	basic_auth {
+		{$RELAY_PUBLIC_USER} {$RELAY_PUBLIC_PASSWORD_HASH}
+	}
+	header {
+		Referrer-Policy "no-referrer"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Cache-Control "private, no-store"
+	}
+	request_body {
+		max_size 10MB
+	}
+	reverse_proxy 127.0.0.1:3000 {
+		header_up -Authorization
+	}
+}

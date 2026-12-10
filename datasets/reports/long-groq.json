@@ -1,0 +1,2846 @@
+{
+  "mode": "Live groq",
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "cases": 20,
+  "split": "long-evaluation",
+  "budgets": [
+    500,
+    1000,
+    2000,
+    4000
+  ],
+  "budget": 500,
+  "summary": [
+    {
+      "method": "Full conversation",
+      "budget": null,
+      "completed": 1,
+      "original_tokens": 2375.0,
+      "tokens": 2375.0,
+      "token_reduction": 0.0,
+      "context_recall": 1.0,
+      "context_precision": 0.75,
+      "constraint_retention": 1.0,
+      "decision_retention": 1.0,
+      "rejected_accuracy": 1.0,
+      "stale_rate": 1.0,
+      "unsupported_claim_rate": null,
+      "retrieval_recall": null,
+      "qa_accuracy": 1.0,
+      "latency_ms": 0.0,
+      "budget_compliance": null
+    },
+    {
+      "method": "Conventional summary",
+      "budget": 500,
+      "completed": 1,
+      "original_tokens": 2375.0,
+      "tokens": 357.0,
+      "token_reduction": 0.8497,
+      "context_recall": 0.8333,
+      "context_precision": 0.8333,
+      "constraint_retention": 1.0,
+      "decision_retention": 1.0,
+      "rejected_accuracy": 1.0,
+      "stale_rate": 0.0,
+      "unsupported_claim_rate": null,
+      "retrieval_recall": null,
+      "qa_accuracy": 0.8333,
+      "latency_ms": 1386.47,
+      "budget_compliance": 1.0
+    },
+    {
+      "method": "Vector",
+      "budget": 500,
+      "completed": 1,
+      "original_tokens": 2375.0,
+      "tokens": 388.0,
+      "token_reduction": 0.8366,
+      "context_recall": 0.6667,
+      "context_precision": 1.0,
+      "constraint_retention": 1.0,
+      "decision_retention": 0.5,
+      "rejected_accuracy": 1.0,
+      "stale_rate": 0.0,
+      "unsupported_claim_rate": 0.0,
+      "retrieval_recall": 0.3333,
+      "qa_accuracy": 0.5,
+      "latency_ms": 10910.74,
+      "budget_compliance": 1.0
+    },
+    {
+      "method": "BM25",
+      "budget": 500,
+      "completed": 1,
+      "original_tokens": 2375.0,
+      "tokens": 389.0,
+      "token_reduction": 0.8362,
+      "context_recall": 0.5,
+      "context_precision": 1.0,
+      "constraint_retention": 1.0,
+      "decision_retention": 0.5,
+      "rejected_accuracy": 1.0,
+      "stale_rate": 0.0,
+      "unsupported_claim_rate": 0.0,
+      "retrieval_recall": 0.1667,
+      "qa_accuracy": 0.3333,
+      "latency_ms": 31.8,
+      "budget_compliance": 1.0
+    },
+    {
+      "method": "Hybrid compact",
+      "budget": 500,
+      "completed": 1,
+      "original_tokens": 2375.0,
+      "tokens": 385.0,
+      "token_reduction": 0.8379,
+      "context_recall": 0.5,
+      "context_precision": 1.0,
+      "constraint_retention": 1.0,
+      "decision_retention": 0.5,
+      "rejected_accuracy": 1.0,
+      "stale_rate": 0.0,
+      "unsupported_claim_rate": 0.0,
+      "retrieval_recall": 0.3333,
+      "qa_accuracy": 0.3333,
+      "latency_ms": 99.46,
+      "budget_compliance": 1.0
+    },
+    {
+      "method": "Hybrid auditable",
+      "budget": 500,
+      "completed": 1,
+      "original_tokens": 2375.0,
+      "tokens": 266.0,
+      "token_reduction": 0.888,
+      "context_recall": 0.5,
+      "context_precision": 1.0,
+      "constraint_retention": 1.0,
+      "decision_retention": 0.5,
+      "rejected_accuracy": 1.0,
+      "stale_rate": 0.0,
+      "unsupported_claim_rate": 0.0,
+      "retrieval_recall": 0.3333,
+      "qa_accuracy": 0.5,
+      "latency_ms": 17.25,
+      "budget_compliance": 1.0
+    }
+  ],
+  "rows": [
+    {
+      "context_recall": 1.0,
+      "context_precision": 0.75,
+      "constraint_retention": 1.0,
+      "decision_retention": 1.0,
+      "rejected_accuracy": 1.0,
+      "stale_rate": 1.0,
+      "unsupported_claim_rate": null,
+      "case_id": "billing",
+      "domain": "development",
+      "task": "Implement invoice reconciliation",
+      "method": "Full conversation",
+      "budget": null,
+      "original_tokens": 2375,
+      "tokens": 2375,
+      "token_reduction": 0.0,
+      "latency_ms": 0.0,
+      "budget_compliance": null,
+      "retrieval_recall": null,
+      "qa_accuracy": 1.0,
+      "warnings": [],
+      "misses": []
+    },
+    {
+      "context_recall": 0.8333,
+      "context_precision": 0.8333,
+      "constraint_retention": 1.0,
+      "decision_retention": 1.0,
+      "rejected_accuracy": 1.0,
+      "stale_rate": 0.0,
+      "unsupported_claim_rate": null,
+      "case_id": "billing",
+      "domain": "development",
+      "task": "Implement invoice reconciliation",
+      "method": "Conventional summary",
+      "budget": 500,
+      "original_tokens": 2375,
+      "tokens": 357,
+      "token_reduction": 0.8497,
+      "latency_ms": 1386.47,
+      "budget_compliance": 1,
+      "retrieval_recall": null,
+      "qa_accuracy": 0.8333,
+      "warnings": [],
+      "misses": [
+        {
+          "source": "m25",
+          "kind": "error",
+          "stage": "baseline omission"
+        }
+      ]
+    },
+    {
+      "context_recall": 0.6667,
+      "context_precision": 1.0,
+      "constraint_retention": 1.0,
+      "decision_retention": 0.5,
+      "rejected_accuracy": 1.0,
+      "stale_rate": 0.0,
+      "unsupported_claim_rate": 0.0,
+      "case_id": "billing",
+      "domain": "development",
+      "task": "Implement invoice reconciliation",
+      "method": "Vector",
+      "budget": 500,
+      "original_tokens": 2375,
+      "tokens": 388,
+      "token_reduction": 0.8366,
+      "latency_ms": 10910.74,
+      "budget_compliance": 1,
+      "retrieval_recall": 0.3333,
+      "qa_accuracy": 0.5,
+      "warnings": [],
+      "misses": [
+        {
+          "source": "m12",
+          "kind": "decision",
+          "stage": "compression or deduplication"
+        },
+        {
+          "source": "m21",
+          "kind": "resolved",
+          "stage": "retrieval or ranking"
+        }
+      ]
+    },
+    {
+      "context_recall": 0.5,
+      "context_precision": 1.0,
+      "constraint_retention": 1.0,
+      "decision_retention": 0.5,
+      "rejected_accuracy": 1.0,
+      "stale_rate": 0.0,
+      "unsupported_claim_rate": 0.0,
+      "case_id": "billing",
+      "domain": "development",
+      "task": "Implement invoice reconciliation",
+      "method": "BM25",
+      "budget": 500,
+      "original_tokens": 2375,
+      "tokens": 389,
+      "token_reduction": 0.8362,
+      "latency_ms": 31.8,
+      "budget_compliance": 1,
+      "retrieval_recall": 0.1667,
+      "qa_accuracy": 0.3333,
+      "warnings": [],
+      "misses": [
+        {
+          "source": "m12",
+          "kind": "decision",
+          "stage": "compression or deduplication"
+        },
+        {
+          "source": "m21",
+          "kind": "resolved",
+          "stage": "retrieval or ranking"
+        },
+        {
+          "source": "m25",
+          "kind": "error",
+          "stage": "compression or deduplication"
+        }
+      ]
+    },
+    {
+      "context_recall": 0.5,
+      "context_precision": 1.0,
+      "constraint_retention": 1.0,
+      "decision_retention": 0.5,
+      "rejected_accuracy": 1.0,
+      "stale_rate": 0.0,
+      "unsupported_claim_rate": 0.0,
+      "case_id": "billing",
+      "domain": "development",
+      "task": "Implement invoice reconciliation",
+      "method": "Hybrid compact",
+      "budget": 500,
+      "original_tokens": 2375,
+      "tokens": 385,
+      "token_reduction": 0.8379,
+      "latency_ms": 99.46,
+      "budget_compliance": 1,
+      "retrieval_recall": 0.3333,
+      "qa_accuracy": 0.3333,
+      "warnings": [],
+      "misses": [
+        {
+          "source": "m12",
+          "kind": "decision",
+          "stage": "compression or deduplication"
+        },
+        {
+          "source": "m21",
+          "kind": "resolved",
+          "stage": "retrieval or ranking"
+        },
+        {
+          "source": "m25",
+          "kind": "error",
+          "stage": "compression or deduplication"
+        }
+      ]
+    },
+    {
+      "context_recall": 0.5,
+      "context_precision": 1.0,
+      "constraint_retention": 1.0,
+      "decision_retention": 0.5,
+      "rejected_accuracy": 1.0,
+      "stale_rate": 0.0,
+      "unsupported_claim_rate": 0.0,
+      "case_id": "billing",
+      "domain": "development",
+      "task": "Implement invoice reconciliation",
+      "method": "Hybrid auditable",
+      "budget": 500,
+      "original_tokens": 2375,
+      "tokens": 266,
+      "token_reduction": 0.888,
+      "latency_ms": 17.25,
+      "budget_compliance": 1,
+      "retrieval_recall": 0.3333,
+      "qa_accuracy": 0.5,
+      "warnings": [],
+      "misses": [
+        {
+          "source": "m12",
+          "kind": "decision",
+          "stage": "compression or deduplication"
+        },
+        {
+          "source": "m21",
+          "kind": "resolved",
+          "stage": "retrieval or ranking"
+        },
+        {
+          "source": "m25",
+          "kind": "error",
+          "stage": "compression or deduplication"
+        }
+      ]
+    }
+  ],
+  "planned": 420,
+  "completed": 6,
+  "failures": [
+    {
+      "case_id": "billing",
+      "method": "Conventional summary",
+      "budget": 1000,
+      "stage": "baseline",
+      "reason": "Provider returned HTTP 429."
+    }
+  ],
+  "remaining": [
+    {
+      "case_id": "billing",
+      "method": "Vector",
+      "budget": 1000,
+      "reason": "Provider returned HTTP 429."
+    },
+    {
+      "case_id": "billing",
+      "method": "BM25",
+      "budget": 1000,
+      "reason": "Provider returned HTTP 429."
+    },
+    {
+      "case_id": "billing",
+      "method": "Hybrid compact",
+      "budget": 1000,
+      "reason": "Provider returned HTTP 429."
+    },
+    {
+      "case_id": "billing",
+      "method": "Hybrid auditable",
+      "budget": 1000,
+      "reason": "Provider returned HTTP 429."
+    },
+    {
+      "case_id": "billing",
+      "method": "Conventional summary",
+      "budget": 2000,
+      "reason": "Provider returned HTTP 429."
+    },
+    {
+      "case_id": "billing",
+      "method": "Vector",
+      "budget": 2000,
+      "reason": "Provider returned HTTP 429."
+    },
+    {
+      "case_id": "billing",
+      "method": "BM25",
+      "budget": 2000,
+      "reason": "Provider returned HTTP 429."
+    },
+    {
+      "case_id": "billing",
+      "method": "Hybrid compact",
+      "budget": 2000,
+      "reason": "Provider returned HTTP 429."
+    },
+    {
+      "case_id": "billing",
+      "method": "Hybrid auditable",
+      "budget": 2000,
+      "reason": "Provider returned HTTP 429."
+    },
+    {
+      "case_id": "billing",
+      "method": "Conventional summary",
+      "budget": 4000,
+      "reason": "Provider returned HTTP 429."
+    },
+    {
+      "case_id": "billing",
+      "method": "Vector",
+      "budget": 4000,
+      "reason": "Provider returned HTTP 429."
+    },
+    {
+      "case_id": "billing",
+      "method": "BM25",
+      "budget": 4000,
+      "reason": "Provider returned HTTP 429."
+    },
+    {
+      "case_id": "billing",
+      "method": "Hybrid compact",
+      "budget": 4000,
+      "reason": "Provider returned HTTP 429."
+    },
+    {
+      "case_id": "billing",
+      "method": "Hybrid auditable",
+      "budget": 4000,
+      "reason": "Provider returned HTTP 429."
+    },
+    {
+      "case_id": "sensor",
+      "method": "Full conversation",
+      "budget": null,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "sensor",
+      "method": "Conventional summary",
+      "budget": 500,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "sensor",
+      "method": "Vector",
+      "budget": 500,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "sensor",
+      "method": "BM25",
+      "budget": 500,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "sensor",
+      "method": "Hybrid compact",
+      "budget": 500,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "sensor",
+      "method": "Hybrid auditable",
+      "budget": 500,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "sensor",
+      "method": "Conventional summary",
+      "budget": 1000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "sensor",
+      "method": "Vector",
+      "budget": 1000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "sensor",
+      "method": "BM25",
+      "budget": 1000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "sensor",
+      "method": "Hybrid compact",
+      "budget": 1000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "sensor",
+      "method": "Hybrid auditable",
+      "budget": 1000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "sensor",
+      "method": "Conventional summary",
+      "budget": 2000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "sensor",
+      "method": "Vector",
+      "budget": 2000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "sensor",
+      "method": "BM25",
+      "budget": 2000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "sensor",
+      "method": "Hybrid compact",
+      "budget": 2000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "sensor",
+      "method": "Hybrid auditable",
+      "budget": 2000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "sensor",
+      "method": "Conventional summary",
+      "budget": 4000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "sensor",
+      "method": "Vector",
+      "budget": 4000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "sensor",
+      "method": "BM25",
+      "budget": 4000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "sensor",
+      "method": "Hybrid compact",
+      "budget": 4000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "sensor",
+      "method": "Hybrid auditable",
+      "budget": 4000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "studio",
+      "method": "Full conversation",
+      "budget": null,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "studio",
+      "method": "Conventional summary",
+      "budget": 500,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "studio",
+      "method": "Vector",
+      "budget": 500,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "studio",
+      "method": "BM25",
+      "budget": 500,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "studio",
+      "method": "Hybrid compact",
+      "budget": 500,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "studio",
+      "method": "Hybrid auditable",
+      "budget": 500,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "studio",
+      "method": "Conventional summary",
+      "budget": 1000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "studio",
+      "method": "Vector",
+      "budget": 1000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "studio",
+      "method": "BM25",
+      "budget": 1000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "studio",
+      "method": "Hybrid compact",
+      "budget": 1000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "studio",
+      "method": "Hybrid auditable",
+      "budget": 1000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "studio",
+      "method": "Conventional summary",
+      "budget": 2000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "studio",
+      "method": "Vector",
+      "budget": 2000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "studio",
+      "method": "BM25",
+      "budget": 2000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "studio",
+      "method": "Hybrid compact",
+      "budget": 2000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "studio",
+      "method": "Hybrid auditable",
+      "budget": 2000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "studio",
+      "method": "Conventional summary",
+      "budget": 4000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "studio",
+      "method": "Vector",
+      "budget": 4000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "studio",
+      "method": "BM25",
+      "budget": 4000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "studio",
+      "method": "Hybrid compact",
+      "budget": 4000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "studio",
+      "method": "Hybrid auditable",
+      "budget": 4000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "booking",
+      "method": "Full conversation",
+      "budget": null,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "booking",
+      "method": "Conventional summary",
+      "budget": 500,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "booking",
+      "method": "Vector",
+      "budget": 500,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "booking",
+      "method": "BM25",
+      "budget": 500,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "booking",
+      "method": "Hybrid compact",
+      "budget": 500,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "booking",
+      "method": "Hybrid auditable",
+      "budget": 500,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "booking",
+      "method": "Conventional summary",
+      "budget": 1000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "booking",
+      "method": "Vector",
+      "budget": 1000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "booking",
+      "method": "BM25",
+      "budget": 1000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "booking",
+      "method": "Hybrid compact",
+      "budget": 1000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "booking",
+      "method": "Hybrid auditable",
+      "budget": 1000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "booking",
+      "method": "Conventional summary",
+      "budget": 2000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "booking",
+      "method": "Vector",
+      "budget": 2000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "booking",
+      "method": "BM25",
+      "budget": 2000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "booking",
+      "method": "Hybrid compact",
+      "budget": 2000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "booking",
+      "method": "Hybrid auditable",
+      "budget": 2000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "booking",
+      "method": "Conventional summary",
+      "budget": 4000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "booking",
+      "method": "Vector",
+      "budget": 4000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "booking",
+      "method": "BM25",
+      "budget": 4000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "booking",
+      "method": "Hybrid compact",
+      "budget": 4000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "booking",
+      "method": "Hybrid auditable",
+      "budget": 4000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "proxy",
+      "method": "Full conversation",
+      "budget": null,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "proxy",
+      "method": "Conventional summary",
+      "budget": 500,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "proxy",
+      "method": "Vector",
+      "budget": 500,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "proxy",
+      "method": "BM25",
+      "budget": 500,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "proxy",
+      "method": "Hybrid compact",
+      "budget": 500,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "proxy",
+      "method": "Hybrid auditable",
+      "budget": 500,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "proxy",
+      "method": "Conventional summary",
+      "budget": 1000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "proxy",
+      "method": "Vector",
+      "budget": 1000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "proxy",
+      "method": "BM25",
+      "budget": 1000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "proxy",
+      "method": "Hybrid compact",
+      "budget": 1000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "proxy",
+      "method": "Hybrid auditable",
+      "budget": 1000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "proxy",
+      "method": "Conventional summary",
+      "budget": 2000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "proxy",
+      "method": "Vector",
+      "budget": 2000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "proxy",
+      "method": "BM25",
+      "budget": 2000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "proxy",
+      "method": "Hybrid compact",
+      "budget": 2000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "proxy",
+      "method": "Hybrid auditable",
+      "budget": 2000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "proxy",
+      "method": "Conventional summary",
+      "budget": 4000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "proxy",
+      "method": "Vector",
+      "budget": 4000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "proxy",
+      "method": "BM25",
+      "budget": 4000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "proxy",
+      "method": "Hybrid compact",
+      "budget": 4000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "proxy",
+      "method": "Hybrid auditable",
+      "budget": 4000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "print",
+      "method": "Full conversation",
+      "budget": null,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "print",
+      "method": "Conventional summary",
+      "budget": 500,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "print",
+      "method": "Vector",
+      "budget": 500,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "print",
+      "method": "BM25",
+      "budget": 500,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "print",
+      "method": "Hybrid compact",
+      "budget": 500,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "print",
+      "method": "Hybrid auditable",
+      "budget": 500,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "print",
+      "method": "Conventional summary",
+      "budget": 1000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "print",
+      "method": "Vector",
+      "budget": 1000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "print",
+      "method": "BM25",
+      "budget": 1000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "print",
+      "method": "Hybrid compact",
+      "budget": 1000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "print",
+      "method": "Hybrid auditable",
+      "budget": 1000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "print",
+      "method": "Conventional summary",
+      "budget": 2000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "print",
+      "method": "Vector",
+      "budget": 2000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "print",
+      "method": "BM25",
+      "budget": 2000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "print",
+      "method": "Hybrid compact",
+      "budget": 2000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "print",
+      "method": "Hybrid auditable",
+      "budget": 2000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "print",
+      "method": "Conventional summary",
+      "budget": 4000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "print",
+      "method": "Vector",
+      "budget": 4000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "print",
+      "method": "BM25",
+      "budget": 4000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "print",
+      "method": "Hybrid compact",
+      "budget": 4000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "print",
+      "method": "Hybrid auditable",
+      "budget": 4000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "worker",
+      "method": "Full conversation",
+      "budget": null,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "worker",
+      "method": "Conventional summary",
+      "budget": 500,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "worker",
+      "method": "Vector",
+      "budget": 500,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "worker",
+      "method": "BM25",
+      "budget": 500,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "worker",
+      "method": "Hybrid compact",
+      "budget": 500,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "worker",
+      "method": "Hybrid auditable",
+      "budget": 500,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "worker",
+      "method": "Conventional summary",
+      "budget": 1000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "worker",
+      "method": "Vector",
+      "budget": 1000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "worker",
+      "method": "BM25",
+      "budget": 1000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "worker",
+      "method": "Hybrid compact",
+      "budget": 1000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "worker",
+      "method": "Hybrid auditable",
+      "budget": 1000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "worker",
+      "method": "Conventional summary",
+      "budget": 2000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "worker",
+      "method": "Vector",
+      "budget": 2000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "worker",
+      "method": "BM25",
+      "budget": 2000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "worker",
+      "method": "Hybrid compact",
+      "budget": 2000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "worker",
+      "method": "Hybrid auditable",
+      "budget": 2000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "worker",
+      "method": "Conventional summary",
+      "budget": 4000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "worker",
+      "method": "Vector",
+      "budget": 4000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "worker",
+      "method": "BM25",
+      "budget": 4000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "worker",
+      "method": "Hybrid compact",
+      "budget": 4000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "worker",
+      "method": "Hybrid auditable",
+      "budget": 4000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "audio",
+      "method": "Full conversation",
+      "budget": null,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "audio",
+      "method": "Conventional summary",
+      "budget": 500,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "audio",
+      "method": "Vector",
+      "budget": 500,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "audio",
+      "method": "BM25",
+      "budget": 500,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "audio",
+      "method": "Hybrid compact",
+      "budget": 500,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "audio",
+      "method": "Hybrid auditable",
+      "budget": 500,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "audio",
+      "method": "Conventional summary",
+      "budget": 1000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "audio",
+      "method": "Vector",
+      "budget": 1000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "audio",
+      "method": "BM25",
+      "budget": 1000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "audio",
+      "method": "Hybrid compact",
+      "budget": 1000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "audio",
+      "method": "Hybrid auditable",
+      "budget": 1000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "audio",
+      "method": "Conventional summary",
+      "budget": 2000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "audio",
+      "method": "Vector",
+      "budget": 2000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "audio",
+      "method": "BM25",
+      "budget": 2000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "audio",
+      "method": "Hybrid compact",
+      "budget": 2000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "audio",
+      "method": "Hybrid auditable",
+      "budget": 2000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "audio",
+      "method": "Conventional summary",
+      "budget": 4000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "audio",
+      "method": "Vector",
+      "budget": 4000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "audio",
+      "method": "BM25",
+      "budget": 4000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "audio",
+      "method": "Hybrid compact",
+      "budget": 4000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "audio",
+      "method": "Hybrid auditable",
+      "budget": 4000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "sql",
+      "method": "Full conversation",
+      "budget": null,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "sql",
+      "method": "Conventional summary",
+      "budget": 500,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "sql",
+      "method": "Vector",
+      "budget": 500,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "sql",
+      "method": "BM25",
+      "budget": 500,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "sql",
+      "method": "Hybrid compact",
+      "budget": 500,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "sql",
+      "method": "Hybrid auditable",
+      "budget": 500,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "sql",
+      "method": "Conventional summary",
+      "budget": 1000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "sql",
+      "method": "Vector",
+      "budget": 1000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "sql",
+      "method": "BM25",
+      "budget": 1000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "sql",
+      "method": "Hybrid compact",
+      "budget": 1000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "sql",
+      "method": "Hybrid auditable",
+      "budget": 1000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "sql",
+      "method": "Conventional summary",
+      "budget": 2000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "sql",
+      "method": "Vector",
+      "budget": 2000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "sql",
+      "method": "BM25",
+      "budget": 2000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "sql",
+      "method": "Hybrid compact",
+      "budget": 2000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "sql",
+      "method": "Hybrid auditable",
+      "budget": 2000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "sql",
+      "method": "Conventional summary",
+      "budget": 4000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "sql",
+      "method": "Vector",
+      "budget": 4000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "sql",
+      "method": "BM25",
+      "budget": 4000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "sql",
+      "method": "Hybrid compact",
+      "budget": 4000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "sql",
+      "method": "Hybrid auditable",
+      "budget": 4000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "systems",
+      "method": "Full conversation",
+      "budget": null,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "systems",
+      "method": "Conventional summary",
+      "budget": 500,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "systems",
+      "method": "Vector",
+      "budget": 500,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "systems",
+      "method": "BM25",
+      "budget": 500,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "systems",
+      "method": "Hybrid compact",
+      "budget": 500,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "systems",
+      "method": "Hybrid auditable",
+      "budget": 500,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "systems",
+      "method": "Conventional summary",
+      "budget": 1000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "systems",
+      "method": "Vector",
+      "budget": 1000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "systems",
+      "method": "BM25",
+      "budget": 1000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "systems",
+      "method": "Hybrid compact",
+      "budget": 1000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "systems",
+      "method": "Hybrid auditable",
+      "budget": 1000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "systems",
+      "method": "Conventional summary",
+      "budget": 2000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "systems",
+      "method": "Vector",
+      "budget": 2000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "systems",
+      "method": "BM25",
+      "budget": 2000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "systems",
+      "method": "Hybrid compact",
+      "budget": 2000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "systems",
+      "method": "Hybrid auditable",
+      "budget": 2000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "systems",
+      "method": "Conventional summary",
+      "budget": 4000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "systems",
+      "method": "Vector",
+      "budget": 4000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "systems",
+      "method": "BM25",
+      "budget": 4000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "systems",
+      "method": "Hybrid compact",
+      "budget": 4000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "systems",
+      "method": "Hybrid auditable",
+      "budget": 4000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "react",
+      "method": "Full conversation",
+      "budget": null,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "react",
+      "method": "Conventional summary",
+      "budget": 500,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "react",
+      "method": "Vector",
+      "budget": 500,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "react",
+      "method": "BM25",
+      "budget": 500,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "react",
+      "method": "Hybrid compact",
+      "budget": 500,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "react",
+      "method": "Hybrid auditable",
+      "budget": 500,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "react",
+      "method": "Conventional summary",
+      "budget": 1000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "react",
+      "method": "Vector",
+      "budget": 1000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "react",
+      "method": "BM25",
+      "budget": 1000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "react",
+      "method": "Hybrid compact",
+      "budget": 1000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "react",
+      "method": "Hybrid auditable",
+      "budget": 1000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "react",
+      "method": "Conventional summary",
+      "budget": 2000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "react",
+      "method": "Vector",
+      "budget": 2000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "react",
+      "method": "BM25",
+      "budget": 2000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "react",
+      "method": "Hybrid compact",
+      "budget": 2000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "react",
+      "method": "Hybrid auditable",
+      "budget": 2000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "react",
+      "method": "Conventional summary",
+      "budget": 4000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "react",
+      "method": "Vector",
+      "budget": 4000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "react",
+      "method": "BM25",
+      "budget": 4000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "react",
+      "method": "Hybrid compact",
+      "budget": 4000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "react",
+      "method": "Hybrid auditable",
+      "budget": 4000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "graphs",
+      "method": "Full conversation",
+      "budget": null,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "graphs",
+      "method": "Conventional summary",
+      "budget": 500,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "graphs",
+      "method": "Vector",
+      "budget": 500,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "graphs",
+      "method": "BM25",
+      "budget": 500,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "graphs",
+      "method": "Hybrid compact",
+      "budget": 500,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "graphs",
+      "method": "Hybrid auditable",
+      "budget": 500,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "graphs",
+      "method": "Conventional summary",
+      "budget": 1000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "graphs",
+      "method": "Vector",
+      "budget": 1000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "graphs",
+      "method": "BM25",
+      "budget": 1000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "graphs",
+      "method": "Hybrid compact",
+      "budget": 1000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "graphs",
+      "method": "Hybrid auditable",
+      "budget": 1000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "graphs",
+      "method": "Conventional summary",
+      "budget": 2000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "graphs",
+      "method": "Vector",
+      "budget": 2000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "graphs",
+      "method": "BM25",
+      "budget": 2000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "graphs",
+      "method": "Hybrid compact",
+      "budget": 2000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "graphs",
+      "method": "Hybrid auditable",
+      "budget": 2000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "graphs",
+      "method": "Conventional summary",
+      "budget": 4000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "graphs",
+      "method": "Vector",
+      "budget": 4000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "graphs",
+      "method": "BM25",
+      "budget": 4000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "graphs",
+      "method": "Hybrid compact",
+      "budget": 4000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "graphs",
+      "method": "Hybrid auditable",
+      "budget": 4000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "water",
+      "method": "Full conversation",
+      "budget": null,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "water",
+      "method": "Conventional summary",
+      "budget": 500,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "water",
+      "method": "Vector",
+      "budget": 500,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "water",
+      "method": "BM25",
+      "budget": 500,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "water",
+      "method": "Hybrid compact",
+      "budget": 500,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "water",
+      "method": "Hybrid auditable",
+      "budget": 500,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "water",
+      "method": "Conventional summary",
+      "budget": 1000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "water",
+      "method": "Vector",
+      "budget": 1000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "water",
+      "method": "BM25",
+      "budget": 1000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "water",
+      "method": "Hybrid compact",
+      "budget": 1000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "water",
+      "method": "Hybrid auditable",
+      "budget": 1000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "water",
+      "method": "Conventional summary",
+      "budget": 2000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "water",
+      "method": "Vector",
+      "budget": 2000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "water",
+      "method": "BM25",
+      "budget": 2000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "water",
+      "method": "Hybrid compact",
+      "budget": 2000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "water",
+      "method": "Hybrid auditable",
+      "budget": 2000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "water",
+      "method": "Conventional summary",
+      "budget": 4000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "water",
+      "method": "Vector",
+      "budget": 4000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "water",
+      "method": "BM25",
+      "budget": 4000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "water",
+      "method": "Hybrid compact",
+      "budget": 4000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "water",
+      "method": "Hybrid auditable",
+      "budget": 4000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "taxonomy",
+      "method": "Full conversation",
+      "budget": null,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "taxonomy",
+      "method": "Conventional summary",
+      "budget": 500,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "taxonomy",
+      "method": "Vector",
+      "budget": 500,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "taxonomy",
+      "method": "BM25",
+      "budget": 500,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "taxonomy",
+      "method": "Hybrid compact",
+      "budget": 500,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "taxonomy",
+      "method": "Hybrid auditable",
+      "budget": 500,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "taxonomy",
+      "method": "Conventional summary",
+      "budget": 1000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "taxonomy",
+      "method": "Vector",
+      "budget": 1000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "taxonomy",
+      "method": "BM25",
+      "budget": 1000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "taxonomy",
+      "method": "Hybrid compact",
+      "budget": 1000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "taxonomy",
+      "method": "Hybrid auditable",
+      "budget": 1000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "taxonomy",
+      "method": "Conventional summary",
+      "budget": 2000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "taxonomy",
+      "method": "Vector",
+      "budget": 2000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "taxonomy",
+      "method": "BM25",
+      "budget": 2000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "taxonomy",
+      "method": "Hybrid compact",
+      "budget": 2000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "taxonomy",
+      "method": "Hybrid auditable",
+      "budget": 2000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "taxonomy",
+      "method": "Conventional summary",
+      "budget": 4000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "taxonomy",
+      "method": "Vector",
+      "budget": 4000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "taxonomy",
+      "method": "BM25",
+      "budget": 4000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "taxonomy",
+      "method": "Hybrid compact",
+      "budget": 4000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "taxonomy",
+      "method": "Hybrid auditable",
+      "budget": 4000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "mobility",
+      "method": "Full conversation",
+      "budget": null,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "mobility",
+      "method": "Conventional summary",
+      "budget": 500,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "mobility",
+      "method": "Vector",
+      "budget": 500,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "mobility",
+      "method": "BM25",
+      "budget": 500,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "mobility",
+      "method": "Hybrid compact",
+      "budget": 500,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "mobility",
+      "method": "Hybrid auditable",
+      "budget": 500,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "mobility",
+      "method": "Conventional summary",
+      "budget": 1000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "mobility",
+      "method": "Vector",
+      "budget": 1000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "mobility",
+      "method": "BM25",
+      "budget": 1000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "mobility",
+      "method": "Hybrid compact",
+      "budget": 1000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "mobility",
+      "method": "Hybrid auditable",
+      "budget": 1000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "mobility",
+      "method": "Conventional summary",
+      "budget": 2000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "mobility",
+      "method": "Vector",
+      "budget": 2000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "mobility",
+      "method": "BM25",
+      "budget": 2000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "mobility",
+      "method": "Hybrid compact",
+      "budget": 2000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "mobility",
+      "method": "Hybrid auditable",
+      "budget": 2000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "mobility",
+      "method": "Conventional summary",
+      "budget": 4000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "mobility",
+      "method": "Vector",
+      "budget": 4000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "mobility",
+      "method": "BM25",
+      "budget": 4000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "mobility",
+      "method": "Hybrid compact",
+      "budget": 4000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "mobility",
+      "method": "Hybrid auditable",
+      "budget": 4000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "seeds",
+      "method": "Full conversation",
+      "budget": null,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "seeds",
+      "method": "Conventional summary",
+      "budget": 500,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "seeds",
+      "method": "Vector",
+      "budget": 500,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "seeds",
+      "method": "BM25",
+      "budget": 500,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "seeds",
+      "method": "Hybrid compact",
+      "budget": 500,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "seeds",
+      "method": "Hybrid auditable",
+      "budget": 500,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "seeds",
+      "method": "Conventional summary",
+      "budget": 1000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "seeds",
+      "method": "Vector",
+      "budget": 1000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "seeds",
+      "method": "BM25",
+      "budget": 1000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "seeds",
+      "method": "Hybrid compact",
+      "budget": 1000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "seeds",
+      "method": "Hybrid auditable",
+      "budget": 1000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "seeds",
+      "method": "Conventional summary",
+      "budget": 2000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "seeds",
+      "method": "Vector",
+      "budget": 2000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "seeds",
+      "method": "BM25",
+      "budget": 2000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "seeds",
+      "method": "Hybrid compact",
+      "budget": 2000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "seeds",
+      "method": "Hybrid auditable",
+      "budget": 2000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "seeds",
+      "method": "Conventional summary",
+      "budget": 4000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "seeds",
+      "method": "Vector",
+      "budget": 4000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "seeds",
+      "method": "BM25",
+      "budget": 4000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "seeds",
+      "method": "Hybrid compact",
+      "budget": 4000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "seeds",
+      "method": "Hybrid auditable",
+      "budget": 4000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "festival",
+      "method": "Full conversation",
+      "budget": null,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "festival",
+      "method": "Conventional summary",
+      "budget": 500,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "festival",
+      "method": "Vector",
+      "budget": 500,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "festival",
+      "method": "BM25",
+      "budget": 500,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "festival",
+      "method": "Hybrid compact",
+      "budget": 500,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "festival",
+      "method": "Hybrid auditable",
+      "budget": 500,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "festival",
+      "method": "Conventional summary",
+      "budget": 1000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "festival",
+      "method": "Vector",
+      "budget": 1000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "festival",
+      "method": "BM25",
+      "budget": 1000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "festival",
+      "method": "Hybrid compact",
+      "budget": 1000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "festival",
+      "method": "Hybrid auditable",
+      "budget": 1000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "festival",
+      "method": "Conventional summary",
+      "budget": 2000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "festival",
+      "method": "Vector",
+      "budget": 2000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "festival",
+      "method": "BM25",
+      "budget": 2000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "festival",
+      "method": "Hybrid compact",
+      "budget": 2000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "festival",
+      "method": "Hybrid auditable",
+      "budget": 2000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "festival",
+      "method": "Conventional summary",
+      "budget": 4000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "festival",
+      "method": "Vector",
+      "budget": 4000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "festival",
+      "method": "BM25",
+      "budget": 4000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "festival",
+      "method": "Hybrid compact",
+      "budget": 4000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "festival",
+      "method": "Hybrid auditable",
+      "budget": 4000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "museum",
+      "method": "Full conversation",
+      "budget": null,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "museum",
+      "method": "Conventional summary",
+      "budget": 500,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "museum",
+      "method": "Vector",
+      "budget": 500,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "museum",
+      "method": "BM25",
+      "budget": 500,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "museum",
+      "method": "Hybrid compact",
+      "budget": 500,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "museum",
+      "method": "Hybrid auditable",
+      "budget": 500,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "museum",
+      "method": "Conventional summary",
+      "budget": 1000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "museum",
+      "method": "Vector",
+      "budget": 1000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "museum",
+      "method": "BM25",
+      "budget": 1000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "museum",
+      "method": "Hybrid compact",
+      "budget": 1000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "museum",
+      "method": "Hybrid auditable",
+      "budget": 1000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "museum",
+      "method": "Conventional summary",
+      "budget": 2000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "museum",
+      "method": "Vector",
+      "budget": 2000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "museum",
+      "method": "BM25",
+      "budget": 2000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "museum",
+      "method": "Hybrid compact",
+      "budget": 2000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "museum",
+      "method": "Hybrid auditable",
+      "budget": 2000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "museum",
+      "method": "Conventional summary",
+      "budget": 4000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "museum",
+      "method": "Vector",
+      "budget": 4000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "museum",
+      "method": "BM25",
+      "budget": 4000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "museum",
+      "method": "Hybrid compact",
+      "budget": 4000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "museum",
+      "method": "Hybrid auditable",
+      "budget": 4000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "clinic",
+      "method": "Full conversation",
+      "budget": null,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "clinic",
+      "method": "Conventional summary",
+      "budget": 500,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "clinic",
+      "method": "Vector",
+      "budget": 500,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "clinic",
+      "method": "BM25",
+      "budget": 500,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "clinic",
+      "method": "Hybrid compact",
+      "budget": 500,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "clinic",
+      "method": "Hybrid auditable",
+      "budget": 500,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "clinic",
+      "method": "Conventional summary",
+      "budget": 1000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "clinic",
+      "method": "Vector",
+      "budget": 1000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "clinic",
+      "method": "BM25",
+      "budget": 1000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "clinic",
+      "method": "Hybrid compact",
+      "budget": 1000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "clinic",
+      "method": "Hybrid auditable",
+      "budget": 1000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "clinic",
+      "method": "Conventional summary",
+      "budget": 2000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "clinic",
+      "method": "Vector",
+      "budget": 2000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "clinic",
+      "method": "BM25",
+      "budget": 2000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "clinic",
+      "method": "Hybrid compact",
+      "budget": 2000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "clinic",
+      "method": "Hybrid auditable",
+      "budget": 2000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "clinic",
+      "method": "Conventional summary",
+      "budget": 4000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "clinic",
+      "method": "Vector",
+      "budget": 4000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "clinic",
+      "method": "BM25",
+      "budget": 4000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "clinic",
+      "method": "Hybrid compact",
+      "budget": 4000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "clinic",
+      "method": "Hybrid auditable",
+      "budget": 4000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "warehouse",
+      "method": "Full conversation",
+      "budget": null,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "warehouse",
+      "method": "Conventional summary",
+      "budget": 500,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "warehouse",
+      "method": "Vector",
+      "budget": 500,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "warehouse",
+      "method": "BM25",
+      "budget": 500,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "warehouse",
+      "method": "Hybrid compact",
+      "budget": 500,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "warehouse",
+      "method": "Hybrid auditable",
+      "budget": 500,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "warehouse",
+      "method": "Conventional summary",
+      "budget": 1000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "warehouse",
+      "method": "Vector",
+      "budget": 1000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "warehouse",
+      "method": "BM25",
+      "budget": 1000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "warehouse",
+      "method": "Hybrid compact",
+      "budget": 1000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "warehouse",
+      "method": "Hybrid auditable",
+      "budget": 1000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "warehouse",
+      "method": "Conventional summary",
+      "budget": 2000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "warehouse",
+      "method": "Vector",
+      "budget": 2000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "warehouse",
+      "method": "BM25",
+      "budget": 2000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "warehouse",
+      "method": "Hybrid compact",
+      "budget": 2000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "warehouse",
+      "method": "Hybrid auditable",
+      "budget": 2000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "warehouse",
+      "method": "Conventional summary",
+      "budget": 4000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "warehouse",
+      "method": "Vector",
+      "budget": 4000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "warehouse",
+      "method": "BM25",
+      "budget": 4000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "warehouse",
+      "method": "Hybrid compact",
+      "budget": 4000,
+      "reason": "Outside this run's case selection."
+    },
+    {
+      "case_id": "warehouse",
+      "method": "Hybrid auditable",
+      "budget": 4000,
+      "reason": "Outside this run's case selection."
+    }
+  ],
+  "consumption": {
+    "requests": 7,
+    "estimated_input_tokens": 8978,
+    "reported_tokens": {
+      "input_tokens": 5857,
+      "output_tokens": 4077,
+      "total_tokens": 9934
+    },
+    "budgeted_tokens": 14753
+  },
+  "cumulative_consumption": {
+    "requests": 14,
+    "estimated_input_tokens": 29159,
+    "reported_tokens": {
+      "input_tokens": 11595,
+      "output_tokens": 5633,
+      "total_tokens": 17228
+    }
+  },
+  "receiving_model_qa": true
+}

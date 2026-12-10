@@ -120,6 +120,42 @@ flowchart LR
 
 Read the [architecture](docs/ARCHITECTURE.md), [GenAI concepts](docs/GENAI_CONCEPTS.md), and [interview guide](docs/INTERVIEW_GUIDE.md).
 
+## Import a shared ChatGPT conversation
+
+In **Import conversation**, choose **Import link** and paste an accessible `https://chatgpt.com/share/<id>` URL. Choose whether to redact common credentials and email addresses, then select **Fetch Conversation**. Review the title, roles, messages and token count before importing. After saving, select **Generate context** and choose Groq and hybrid retrieval if configured.
+
+Anyone with a public share link may be able to view the conversation. ContextRelay reads the share anonymously over HTTPS. When HTTPX only receives a social preview, the optional Playwright fallback opens the same URL in an isolated Chromium context. It cross-checks structured frame IDs against the visible transcript and shows a warning if the result cannot be fully verified. Each save rechecks the preview, and shared snapshots with an existing link ID or identical transcript are rejected as duplicates. For an inaccessible share or an unsupported page format, use **Paste Text** for content you can already access. [OpenAI sharing guidance](https://help.openai.com/en/articles/7925741-sharing-conversations-and-scheduled-tasks-in-chatgpt)
+
+### Enable the browser fallback
+
+```bash
+cd backend
+.venv/bin/pip install -r requirements-browser.txt
+.venv/bin/python -m playwright install chromium
+```
+
+Set `RELAY_CHROMIUM_PATH` to use an installed Chromium or Chrome executable. Set `RELAY_SHARE_BROWSER=0` for HTTPX-only import. For Compose, use `INSTALL_SHARE_BROWSER=true docker compose up --build`. The browser connects only to the validated public share document. It blocks redirects, page scripts, and subresources, so a transcript requiring client-side loading can be incomplete. The preview reports the fetch and parse methods, role counts, latency, and any completeness warning. Attachment entries include available metadata and do not include file contents.
+
+## Extraction and export
+
+The pipeline uses adjacent messages to connect assistant proposals with later user approval or rejection. Explicit user instructions govern the current state, and version changes can supersede earlier decisions and stack references. Reported implementation and unresolved errors have separate sections. The compact export leaves out superseded records and keeps unresolved conflicts under open questions. Enable **Include source quotes and decision history in export** under advanced generation settings for detailed provenance.
+
+**Execution diagnostics** shows the requested and executed provider, returned model, fallback reason, cumulative LLM latency, any reported token usage, and the retrieval and embedding strategy. External extraction still requires consent. If the model is unavailable or returns invalid output after retries, generation uses local rules and reports the fallback.
+
+Run the synthetic regression offline, then opt in to a live Groq check with `RELAY_GROQ_KEY` and `RELAY_GROQ_MODEL` configured:
+
+```bash
+cd backend
+.venv/bin/python -m pytest -q tests/test_context_regression.py
+RELAY_TEST_GROQ=1 .venv/bin/python -m pytest -q tests/test_context_regression.py -k groq
+```
+
+## Long-context benchmark
+
+The Benchmark Lab displays measured results for the 20-case held-out suite at 500, 1,000, 2,000, and 4,000 tokens. Load the recorded offline report or the partial live Groq pilot, or run and resume the suite from the Lab. Reports include case-level misses, provider consumption and unverified runs. The offline results show an advantage for compact hybrid at 500 tokens against an extractive baseline. The one-case live comparison favored the conventional LLM summary.
+
+See the [methodology, results and failure analysis](docs/LONG_CONTEXT_EVALUATION.md) for reproducible commands. For an authenticated single-user deployment, see [public deployment setup](docs/PUBLIC_DEPLOYMENT.md).
+
 ## Tests and benchmarks
 
 ```bash
@@ -136,7 +172,7 @@ backend/.venv/bin/python scripts/benchmark.py --split development --output /tmp/
 
 Run the backend and frontend on ports 8000 and 3000 before Playwright. Set `RELAY_CHROMIUM_PATH` to use an installed Chromium executable. The neural test requires the model and neural dependencies. The CLI writes JSON and CSV results. Benchmark Lab offers the same comparisons and shows individual outputs.
 
-The offline reports use 20 held-out synthetic conversations from five domains. The conventional baseline takes first sentences up to the requested budget. Live mode uses a conventional LLM summary and one receiving model for the same questions across methods. Run live evaluations only after configuring a provider and understanding that the held-out synthetic transcripts are sent to it.
+The checked-in offline reports reflect the initial release and use 20 held-out synthetic conversations from five domains. The conventional baseline takes first sentences up to the requested budget. Live mode uses a conventional LLM summary and one receiving model for the same questions across methods. Run live evaluations only after configuring a provider and understanding that the held-out synthetic transcripts are sent to it.
 
 | Method | Recall | Precision | Constraints | Decisions | Stale rate | Mean Markdown tokens | Budget compliance |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
