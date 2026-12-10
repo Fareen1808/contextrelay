@@ -21,7 +21,8 @@ METHODS = ("Full conversation", "Conventional summary", *RETRIEVAL)
 METRICS = ("original_tokens", "tokens", "token_reduction", "context_recall", "context_precision",
            "constraint_retention", "decision_retention", "rejected_accuracy", "stale_rate",
            "unsupported_claim_rate", "retrieval_recall", "qa_accuracy", "latency_ms", "budget_compliance")
-VERSION = "long-v2"
+VERSION = "long-v2"  # Provider prompt cache.
+PIPELINE_VERSION = "quality-v1"
 
 
 def normalized(value):
@@ -130,7 +131,7 @@ def execute_long(split, provider, model, embedding, budgets, checkpoint, *, case
         key, model = provider_settings(provider, model)
         if not key or not model:
             raise ValueError("Configure the requested provider before running the live benchmark.")
-    signature = [VERSION, split, provider, model, embedding, digest(cases), qa]
+    signature = [VERSION, PIPELINE_VERSION, split, provider, model, embedding, digest(cases), qa]
     store = EvaluationStore(checkpoint, signature)
     consumption = Consumption(requests, tokens, store)
     rows, failures, remaining = [], [], []
@@ -187,9 +188,9 @@ def execute_long(split, provider, model, embedding, budgets, checkpoint, *, case
                     options = Options(provider=provider, model=model, external_consent=True, strategy=strategy, top_k=12)
                     retrieval[strategy] = rank_context(case["task"], messages, records, options,
                                                         checkpoint.parent / "indexes" / case["id"], embedding, "")
-                ranked, resolved, matches, _, index, positions = retrieval[strategy]
+                ranked, resolved, matches, _ = retrieval[strategy]
                 stage = "compression"
-                selected, warnings = select_context(case["task"], ranked, budget, detailed, index, positions)
+                selected, warnings = select_context(case["task"], ranked, budget, detailed)
                 output = render(case["task"], selected, "md", detailed)
             latency = (perf_counter() - start) * 1000
             stage = "scoring"

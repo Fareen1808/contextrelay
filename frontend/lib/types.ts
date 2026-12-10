@@ -31,6 +31,10 @@ export type ExecutionDiagnostics = {
   fallback_occurred: boolean; fallback_reason: string | null; llm_latency_ms: number;
   token_usage: Partial<Record<"input_tokens" | "output_tokens" | "total_tokens", number>> | null;
   retrieval_strategy: Strategy; embedding_backend: string | null; cache_hit: boolean; request_count?: number;
+  synthesis?: {
+    applied: boolean; reason: string | null; latency_ms: number; request_count: number;
+    token_usage: { total_tokens?: number } | null;
+  };
 };
 export type ContextPackage = PackageSummary & {
   diagnostics?: ExecutionDiagnostics;

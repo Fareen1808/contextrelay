@@ -189,8 +189,11 @@ def complete(provider, model, instructions, payload, json_mode=True, diagnostics
     data = json.dumps(payload, ensure_ascii=False)
     if provider == "gemini":
         body = {"systemInstruction": {"parts": [{"text": instructions}]}, "contents": [{"parts": [{"text": data}]}]}
-        if json_mode:
-            body["generationConfig"] = {"responseMimeType": "application/json"}
+        config = {"responseMimeType": "application/json"} if json_mode else {}
+        if diagnostics is not None and (limit := diagnostics.get("_output_limit")):
+            config["maxOutputTokens"] = limit
+        if config:
+            body["generationConfig"] = config
         result = provider_post(
             f"https://generativelanguage.googleapis.com/v1beta/models/{quote(model, safe='')}:generateContent",
             headers={"x-goog-api-key": key}, body=body, diagnostics=diagnostics,

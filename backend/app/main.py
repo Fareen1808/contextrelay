@@ -259,7 +259,7 @@ def run_pipeline(row, task, budget, options, db):
         raise HTTPException(422, "Set RELAY_RERANK_MODEL before using reranking")
     try:
         messages, records, diagnostics = get_records(row, options, db)
-        result = generate(task, messages, records, budget, options, DATA / "indexes" / row.id, EMBEDDING, RERANKER)
+        result = generate(task, messages, records, budget, options, DATA / "indexes" / row.id, EMBEDDING, RERANKER, diagnostics)
         return (*result, diagnostics)
     except (ImportError, OSError):
         raise HTTPException(503, "Neural model unavailable. Install requirements-neural.txt and cache the configured model, or select BM25.") from None
@@ -273,7 +273,7 @@ def run_pipeline(row, task, budget, options, db):
 def index_conversation(key: str, options: Options, db: Session = Depends(session)):
     with LOCK:
         row = found(db, Conversation, key)
-        _, records, _, matches, _, diagnostics = run_pipeline(row, "project context", 2000, options, db)
+        _, records, _, matches, _, diagnostics = run_pipeline(row, "project context", 2000, options.model_copy(update={"synthesis": False}), db)
     return {"records": records, "retrieved_chunks": len(matches), "strategy": options.strategy, "diagnostics": diagnostics}
 
 
@@ -427,7 +427,7 @@ def get_evaluation(key: str, db: Session = Depends(session)):
 
 
 def evaluation_data(db, key):
-    if key in {"long-offline", "long-groq"}:
+    if key in {"long-offline", "long-groq", "long-quality-offline", "long-quality-groq"}:
         report = ROOT / "datasets/reports" / (key + ".json")
         if report.exists():
             return {"id": key, **json.loads(report.read_text())}

@@ -13,6 +13,8 @@ from rank_bm25 import BM25Okapi
 from .ingest import Message
 from .tokens import count, encoder
 
+QUERY_STOP = set("a an the for of to and in is on with from please continue next current".split())
+
 
 @dataclass
 class Chunk:
@@ -33,11 +35,17 @@ def chunks(messages: list[Message], mode, size, overlap):
             current.append(message)
         if current:
             groups.append(current)
-        return [
-            Chunk(f"c{i}", text, [m.id for m in group], count(text))
-            for i, group in enumerate(groups, 1)
-            for text in ["\n".join(f"{m.role}: {m.content}" for m in group)]
-        ]
+        result = []
+        for group in groups:
+            text = "\n".join(f"{m.role}: {m.content}" for m in group)
+            if count(text) <= size:
+                result.append((text, [message.id for message in group]))
+                continue
+            # Long turns keep their ordering and source spans, with overlapping windows
+            # instead of one embedding that silently drops the latter part of the turn.
+            window_overlap = min(overlap, size // 4)
+            result.extend((chunk.text, chunk.sources) for chunk in chunks(group, "sliding", size, window_overlap))
+        return [Chunk(f"c{i}", text, ids, count(text)) for i, (text, ids) in enumerate(result, 1)]
 
     codec = encoder()
     stream = []
@@ -71,7 +79,9 @@ def keyword_scores(texts, query):
         if value <= 0:
             frequency = sum(term in document for document in model.doc_freqs)
             model.idf[term] = math.log1p((len(corpus) - frequency + 0.5) / (frequency + 0.5))
-    return model.get_scores(terms(query)).tolist()
+    words = list(dict.fromkeys(terms(query)))
+    informative = [word for word in words if word not in QUERY_STOP]
+    return model.get_scores(informative or words).tolist()
 
 
 @lru_cache(maxsize=2)
@@ -88,6 +98,39 @@ def cross_encoder(name):
     return CrossEncoder(name)
 
 
+def embedding_vectors(model, texts):
+    """Cover the entire text in the encoder's own token space, then pool by item."""
+    import numpy as np
+
+    tokenizer = model.tokenizer
+    width = max(1, model.max_seq_length - tokenizer.num_special_tokens_to_add(pair=False) - 8)
+    stride = max(1, width - min(24, width // 5))
+    starts = []
+    pieces = []
+    for text in texts:
+        if tokenizer.is_fast:
+            offsets = tokenizer(text, add_special_tokens=False, truncation=False, verbose=False,
+                                return_offsets_mapping=True)["offset_mapping"]
+            if len(offsets) <= width:
+                windows = [text]
+            else:
+                windows = [text[offsets[i][0]:offsets[min(i + width, len(offsets)) - 1][1]]
+                           for i in range(0, len(offsets), stride)]
+        else:
+            ids = tokenizer.encode(text, add_special_tokens=False, truncation=False, verbose=False)
+            windows = [text] if len(ids) <= width else [
+                tokenizer.decode(ids[i:i + width], skip_special_tokens=True) for i in range(0, len(ids), stride)
+            ]
+        starts.append(len(pieces))
+        pieces.extend(windows)
+    vectors = model.encode(pieces, normalize_embeddings=True)
+    ends = [*starts[1:], len(pieces)]
+    pooled = np.array([vectors[left:right].mean(axis=0) for left, right in zip(starts, ends, strict=True)],
+                      dtype=np.float32)
+    norms = np.linalg.norm(pooled, axis=1, keepdims=True)
+    return pooled / np.maximum(norms, 1e-12)
+
+
 def vector_search(texts, query, model_name, directory: Path, namespace, top_k):
     # Initialize PyTorch first to avoid a native OpenMP collision on macOS.
     model = embedding_model(model_name)
@@ -96,7 +139,7 @@ def vector_search(texts, query, model_name, directory: Path, namespace, top_k):
     if sys.platform == "darwin":
         faiss.omp_set_num_threads(1)
     directory.mkdir(parents=True, exist_ok=True)
-    identity = hashlib.sha256(json.dumps([model_name, texts]).encode()).hexdigest()
+    identity = hashlib.sha256(json.dumps(["windowed-v1", model_name, model.max_seq_length, texts]).encode()).hexdigest()
     filename = directory / f"{namespace}-{identity}.faiss"
     if filename.exists():
         index = faiss.read_index(str(filename))
@@ -104,7 +147,7 @@ def vector_search(texts, query, model_name, directory: Path, namespace, top_k):
         from langchain_core.documents import Document
 
         documents = [Document(page_content=text) for text in texts]
-        vectors = model.encode([d.page_content for d in documents], normalize_embeddings=True)
+        vectors = embedding_vectors(model, [document.page_content for document in documents])
         index = faiss.IndexFlatIP(vectors.shape[1])
         index.add(vectors)
         with NamedTemporaryFile(dir=directory, delete=False) as temporary:
@@ -114,7 +157,7 @@ def vector_search(texts, query, model_name, directory: Path, namespace, top_k):
             staged.replace(filename)
         finally:
             staged.unlink(missing_ok=True)
-    vector = model.encode([query], normalize_embeddings=True)
+    vector = embedding_vectors(model, [query])
     scores, ids = index.search(vector, min(top_k, len(texts)))
     return {int(i): float(score) for i, score in zip(ids[0], scores[0]) if i >= 0}, index
 

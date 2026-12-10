@@ -30,6 +30,7 @@ export function BenchmarkPage({ settings }: { settings?: BackendSettings }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [caseId, setCaseId] = useState("");
+  const [reportVersion, setReportVersion] = useState<"quality" | "baseline">("quality");
   const configured = provider === "offline" ||
     !!(settings?.providers[provider]?.key_configured && settings.providers[provider].model);
 
@@ -37,7 +38,7 @@ export function BenchmarkPage({ settings }: { settings?: BackendSettings }) {
     setBusy(true); setError("");
     try {
       const value = measured
-        ? await api<Benchmark>("/evaluation/long-" + provider)
+        ? await api<Benchmark>("/evaluation/long-" + (reportVersion === "quality" ? "quality-" : "") + provider)
         : await api<Benchmark>("/evaluation/run", body({ split, provider, external_consent: consent }));
       setResult(value);
       setCaseId(value.rows[0]?.case_id ?? value.failures?.[0]?.case_id ?? "");
@@ -62,8 +63,11 @@ export function BenchmarkPage({ settings }: { settings?: BackendSettings }) {
       <div className="filter-grid">
         <label>Dataset<select value={split} onChange={(event) => setSplit(event.target.value)}><option value="long-evaluation">Long held-out evaluation</option><option value="long-development">Long development fixtures</option></select></label>
         <label>Evaluation mode<select value={provider} onChange={(event) => { setProvider(event.target.value as Provider); setConsent(false); }}><option value="offline">Offline extractive</option>
-          <option value="gemini" disabled={!settings?.providers.gemini.key_configured || !settings?.providers.gemini.model}>Live Gemini</option>
-          <option value="groq" disabled={!settings?.providers.groq.key_configured || !settings?.providers.groq.model}>Live Groq</option></select></label>
+          <option value="gemini">Live Gemini</option><option value="groq">Live Groq</option></select></label>
+        {split === "long-evaluation" && provider !== "gemini" && <label>Measured report<select aria-label="Measured report" value={reportVersion}
+          onChange={(event) => setReportVersion(event.target.value as typeof reportVersion)}>
+          <option value="quality">Quality optimization</option><option value="baseline">Previous benchmark</option>
+        </select></label>}
       </div>
       {!configured && <small className="muted">Configure this provider to run a new live evaluation.</small>}
       {provider !== "offline" && configured && <label className="checkbox"><input type="checkbox" checked={consent} onChange={(event) => setConsent(event.target.checked)}/> Send synthetic benchmark data to {provider}</label>}

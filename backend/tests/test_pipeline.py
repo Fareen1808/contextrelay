@@ -156,14 +156,25 @@ def test_real_neural_and_hybrid(tmp_path):
     assert len(list(tmp_path.glob("*.faiss"))) == 1
 
 
-def test_semantic_deduplication_preserves_critical_records():
-    import numpy as np
-
-    class Index:
-        def reconstruct(self, position):
-            return np.array([1.0, 0.0])
-
-    messages, _, _ = parse("User: Use a traffic limiter.\nUser: Use an ingress limiter.\nUser: Never expose logs.", "text")
+def test_packing_deduplicates_repeats_but_keeps_distinct_technical_facts():
+    messages, _, _ = parse(
+        "User: Use a traffic limiter.\nUser: Use an ingress limiter.\n"
+        "User: Use a traffic limiter.\nUser: Never expose logs.", "text",
+    )
     records = build_records(messages, "offline", "")
-    selected, _ = allocate("Implement service limits", records, 1000, Index(), {r.id: i for i, r in enumerate(records)})
-    assert len(selected) == 2 and selected[1].mandatory
+    selected, _ = allocate("Implement service limits", records, 1000)
+    assert [record.statement for record in selected] == [
+        "Use a traffic limiter.", "Use an ingress limiter.", "Never expose logs."
+    ]
+
+
+def test_turn_windows_retain_late_content_and_source_ids():
+    messages, _, _ = parse(
+        "User: Check the network.\nAssistant: " + "Routine note about routing. " * 150
+        + "The failure is ERR_STREAM_CLOSED.", "text"
+    )
+    windows = chunks(messages, "turn", 128, 24)
+    assert len(windows) > 1
+    assert all(window.tokens <= 128 and window.sources for window in windows)
+    assert windows[-1].sources == ["m2"]
+    assert "ERR_STREAM_CLOSED" in windows[-1].text

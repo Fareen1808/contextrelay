@@ -31,6 +31,8 @@ export function GeneratePage({ initialConversation, conversations, preferences, 
   const selectedBudget = useWatch({ control, name: "budget" });
   const [config, setConfig] = useState(preferences);
   const [detailedProvenance, setDetailedProvenance] = useState(false);
+  const [synthesis, setSynthesis] = useState(false);
+  const canSynthesize = config.provider !== "offline" && !detailedProvenance;
   const [customBudget, setCustomBudget] = useState(![1000, 2000, 4000, 8000].includes(preferences.budget));
   const [messages, setMessages] = useState<Message[]>([]);
   const [result, setResult] = useState<ContextPackage>();
@@ -64,6 +66,7 @@ export function GeneratePage({ initialConversation, conversations, preferences, 
           provider: config.provider, model: config.model, strategy: config.strategy, chunking: config.chunking,
           chunk_size: config.chunk_size, overlap: config.overlap, top_k: config.top_k, redact: config.redact,
           external_consent: value.consent, weights: config.weights, detailed_provenance: detailedProvenance,
+          synthesis: canSynthesize && synthesis,
         },
       }));
       setResult(next); setSourceTab("matches"); notify("Context package generated"); await onDone();
@@ -97,6 +100,7 @@ export function GeneratePage({ initialConversation, conversations, preferences, 
               <RetrievalControls value={config} change={setConfig} rerank={settings?.rerank_model}/><ProviderControls value={config} change={setConfig} settings={settings}/>
               <label className="checkbox"><input type="checkbox" checked={config.redact} onChange={(event) => setConfig({ ...config, redact: event.target.checked })}/> Redact detected sensitive text</label>
               <label className="checkbox"><input type="checkbox" checked={detailedProvenance} onChange={(event) => setDetailedProvenance(event.target.checked)}/> Include source quotes and decision history in export</label>
+              {canSynthesize && <label className="checkbox"><input type="checkbox" checked={synthesis} onChange={(event) => setSynthesis(event.target.checked)}/> Reorder optional records with one additional LLM pass</label>}
             </div></details>
             {displaysExternalConsent(config.provider) && <label className="checkbox"><input type="checkbox" {...register("consent")}/> Send all readable messages in the selected branch to {config.provider} in chunks for this extraction.</label>}
             <button className="button primary" disabled={busy}><Sparkles size={16}/>{busy ? "Generating…" : "Generate context"}</button>
@@ -149,6 +153,12 @@ function RunDiagnostics({ diagnostics }: { diagnostics: NonNullable<ContextPacka
         <dt>Retrieval strategy</dt><dd>{diagnostics.retrieval_strategy.toUpperCase()}</dd>
         <dt>Embedding backend</dt><dd>{diagnostics.embedding_backend ?? "None"}</dd>
         <dt>Extraction cache</dt><dd>{diagnostics.cache_hit ? "Hit" : "Miss"}</dd>
+        {diagnostics.synthesis && <>
+          <dt>Optional synthesis</dt><dd>{diagnostics.synthesis.applied ? "Applied" : diagnostics.synthesis.reason}</dd>
+          <dt>Synthesis latency</dt><dd>{diagnostics.synthesis.latency_ms} ms</dd>
+          <dt>Synthesis requests</dt><dd>{diagnostics.synthesis.request_count}</dd>
+          <dt>Synthesis provider tokens</dt><dd>{diagnostics.synthesis.token_usage?.total_tokens ?? "Unavailable"}</dd>
+        </>}
         {diagnostics.request_count !== undefined && <><dt>Provider requests</dt><dd>{diagnostics.request_count}</dd></>}
       </dl>
     </details>

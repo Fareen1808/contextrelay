@@ -3,7 +3,7 @@ import os
 import pytest
 from fastapi.testclient import TestClient
 
-from app.context import Options, generate, prepare, render, resolve
+from app.context import Options, export_counts, generate, prepare, render, resolve
 from app.extract import build_records, provider_settings
 from app.ingest import parse
 from app.main import app
@@ -187,3 +187,38 @@ def test_prohibitions_are_confirmed_constraints(instruction):
     messages, *_ = parse("User: " + instruction, "text")
     record, = build_records(messages, "offline", "")
     assert (record.category, record.status, record.mandatory) == ("constraint", "confirmed", True)
+
+
+def test_rank_and_budget_preserve_late_authoritative_facts(tmp_path):
+    transcript = (
+        "User: Never log account IDs.\nAssistant: Let's draft the migration notes.\n"
+        + "\n".join(f"User: During migration review the operator asked about draft note {i}." for i in range(30))
+        + "\nUser: Use Python 3.12. The retry path is implemented. "
+          "Uploads still fail with ERR_STREAM_CLOSED. The previous incident was fixed using retry_manifest.json."
+    )
+    messages, *_ = parse(transcript, "text")
+    options = Options()
+    safe, records = prepare(messages, options)
+    selected, _, _, _, _ = generate("Continue migration", safe, records, 500, options, tmp_path, "", "")
+    output = render("Continue migration", selected, "md")
+    assert all(fact in output for fact in ("Never log account IDs", "Python 3.12", "retry path is implemented",
+                                           "ERR_STREAM_CLOSED", "retry_manifest.json"))
+    assert max(export_counts("Continue migration", selected).values()) <= 500
+
+
+def test_synthesis_rejects_unknown_references_and_preserves_controls(monkeypatch):
+    from app.context import priority
+    from app.synthesis import synthesize_order
+
+    monkeypatch.setenv("RELAY_GROQ_KEY", "fixture-key")
+    messages, *_ = parse("User: Never publish customer names.\nUser: Use Python 3.12.\n"
+                         "User: Require OAuth.\nUser: I prefer plain logs.\nUser: The project goal is a simpler workflow.", "text")
+    records = build_records(messages, "offline", "")
+    monkeypatch.setattr("app.synthesis.complete", lambda *args, **kwargs: '{"ordered_ids":["fake"]}')
+    unchanged, report = synthesize_order("Improve workflow", records, "groq", "fixture", priority)
+    assert unchanged == records and not report["applied"]
+    monkeypatch.setattr("app.synthesis.complete", lambda *args, **kwargs: '{"ordered_ids":["r5","r4"]}')
+    ordered, report = synthesize_order("Improve workflow", records, "groq", "fixture", priority)
+    assert report["applied"]
+    assert [record.id for record in ordered if priority(record) <= 1] == ["r1", "r3", "r2"]
+    assert {record.id: record.statement for record in ordered} == {record.id: record.statement for record in records}
