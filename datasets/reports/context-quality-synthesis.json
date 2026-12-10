@@ -1,0 +1,89 @@
+{
+  "case_id": "archive-dev",
+  "budget": 500,
+  "extraction": "offline deterministic",
+  "baseline": {
+    "context_recall": 1.0,
+    "constraint_retention": 1.0,
+    "tokens": 371,
+    "selected_ids": [
+      "r111",
+      "r74",
+      "r109",
+      "r43",
+      "r5",
+      "r68",
+      "r97",
+      "r98",
+      "r30",
+      "r82",
+      "r69",
+      "r72",
+      "r96",
+      "r86",
+      "r101",
+      "r8",
+      "r46",
+      "r58",
+      "r33",
+      "r20",
+      "r70",
+      "r75",
+      "r1"
+    ]
+  },
+  "optional_ordering": {
+    "context_recall": 1.0,
+    "constraint_retention": 1.0,
+    "tokens": 373,
+    "selected_ids": [
+      "r111",
+      "r74",
+      "r109",
+      "r43",
+      "r5",
+      "r68",
+      "r97",
+      "r98",
+      "r30",
+      "r82",
+      "r69",
+      "r72",
+      "r96",
+      "r86",
+      "r101",
+      "r8",
+      "r46",
+      "r58",
+      "r33",
+      "r20",
+      "r76",
+      "r75",
+      "r108"
+    ]
+  },
+  "diagnostics": {
+    "requested": true,
+    "applied": true,
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "reason": null,
+    "latency_ms": 1804.13,
+    "request_count": 1,
+    "token_usage": {
+      "input_tokens": 625,
+      "output_tokens": 626,
+      "total_tokens": 1251
+    }
+  },
+  "initial_attempt": {
+    "requested": true,
+    "applied": false,
+    "provider": "groq",
+    "model": null,
+    "reason": "provider returned HTTP 400 (json_validate_failed)",
+    "latency_ms": 1350.94,
+    "request_count": 1,
+    "token_usage": null
+  }
+}

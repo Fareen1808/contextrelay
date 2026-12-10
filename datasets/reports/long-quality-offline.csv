@@ -1,0 +1,421 @@
+context_recall,context_precision,constraint_retention,decision_retention,rejected_accuracy,stale_rate,unsupported_claim_rate,case_id,domain,task,method,budget,original_tokens,tokens,token_reduction,latency_ms,budget_compliance,retrieval_recall,qa_accuracy,warnings,misses,status
+1.0,0.75,1.0,1.0,1.0,1.0,,billing,development,Implement invoice reconciliation,Full conversation,,2375,2375,0.0,0.0,,,,[],[],complete
+0.8333,0.8333,1.0,0.5,1.0,1.0,,billing,development,Implement invoice reconciliation,Conventional summary,500,2375,497,0.7907,2.34,1,,,[],"[{'source': 'm35', 'kind': 'decision', 'stage': 'baseline omission'}]",complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,billing,development,Implement invoice reconciliation,Vector,500,2375,372,0.8434,2335.52,1,0.3333,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,billing,development,Implement invoice reconciliation,BM25,500,2375,369,0.8446,19.69,1,0.1667,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,billing,development,Implement invoice reconciliation,Hybrid compact,500,2375,372,0.8434,26.12,1,0.1667,,[],[],complete
+0.5,1.0,1.0,0.5,1.0,0.0,0.0,billing,development,Implement invoice reconciliation,Hybrid auditable,500,2375,274,0.8846,13.28,1,0.1667,,[],"[{'source': 'm12', 'kind': 'decision', 'stage': 'compression or deduplication'}, {'source': 'm21', 'kind': 'resolved', 'stage': 'compression or deduplication'}, {'source': 'm25', 'kind': 'error', 'stage': 'compression or deduplication'}]",complete
+1.0,0.8571,1.0,1.0,1.0,1.0,,billing,development,Implement invoice reconciliation,Conventional summary,1000,2375,654,0.7246,2.5,1,,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,billing,development,Implement invoice reconciliation,Vector,1000,2375,760,0.68,20.98,1,0.3333,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,billing,development,Implement invoice reconciliation,BM25,1000,2375,748,0.6851,21.3,1,0.1667,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,billing,development,Implement invoice reconciliation,Hybrid compact,1000,2375,752,0.6834,20.15,1,0.1667,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,billing,development,Implement invoice reconciliation,Hybrid auditable,1000,2375,498,0.7903,24.28,1,0.1667,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,1.0,,billing,development,Implement invoice reconciliation,Conventional summary,2000,2375,654,0.7246,2.53,1,,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,billing,development,Implement invoice reconciliation,Vector,2000,2375,1265,0.4674,36.17,1,0.3333,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,billing,development,Implement invoice reconciliation,BM25,2000,2375,1265,0.4674,34.98,1,0.1667,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,billing,development,Implement invoice reconciliation,Hybrid compact,2000,2375,1265,0.4674,35.78,1,0.1667,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,billing,development,Implement invoice reconciliation,Hybrid auditable,2000,2375,920,0.6126,44.32,1,0.1667,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,1.0,,billing,development,Implement invoice reconciliation,Conventional summary,4000,2375,654,0.7246,2.42,1,,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,billing,development,Implement invoice reconciliation,Vector,4000,2375,1265,0.4674,36.64,1,0.3333,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,billing,development,Implement invoice reconciliation,BM25,4000,2375,1265,0.4674,35.12,1,0.1667,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,billing,development,Implement invoice reconciliation,Hybrid compact,4000,2375,1265,0.4674,35.26,1,0.1667,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,billing,development,Implement invoice reconciliation,Hybrid auditable,4000,2375,1747,0.2644,67.71,1,0.1667,,[],[],complete
+1.0,0.75,1.0,1.0,1.0,1.0,,sensor,development,Implement sampling backpressure,Full conversation,,3665,3665,0.0,0.02,,,,[],[],complete
+0.5,0.75,1.0,0.5,1.0,1.0,,sensor,development,Implement sampling backpressure,Conventional summary,500,3665,493,0.8655,3.82,1,,,[],"[{'source': 'm30', 'kind': 'resolved', 'stage': 'baseline omission'}, {'source': 'm37', 'kind': 'error', 'stage': 'baseline omission'}, {'source': 'm47', 'kind': 'decision', 'stage': 'baseline omission'}]",complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,sensor,development,Implement sampling backpressure,Vector,500,3665,365,0.9004,379.83,1,0.5,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,sensor,development,Implement sampling backpressure,BM25,500,3665,386,0.8947,21.65,1,0.0,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,sensor,development,Implement sampling backpressure,Hybrid compact,500,3665,365,0.9004,36.76,1,0.5,,[],[],complete
+0.5,1.0,1.0,0.5,1.0,0.0,0.0,sensor,development,Implement sampling backpressure,Hybrid auditable,500,3665,268,0.9269,17.6,1,0.5,,[],"[{'source': 'm15', 'kind': 'decision', 'stage': 'compression or deduplication'}, {'source': 'm30', 'kind': 'resolved', 'stage': 'compression or deduplication'}, {'source': 'm37', 'kind': 'error', 'stage': 'compression or deduplication'}]",complete
+1.0,0.8571,1.0,1.0,1.0,1.0,,sensor,development,Implement sampling backpressure,Conventional summary,1000,3665,935,0.7449,4.51,1,,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,sensor,development,Implement sampling backpressure,Vector,1000,3665,755,0.794,29.76,1,0.5,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,sensor,development,Implement sampling backpressure,BM25,1000,3665,761,0.7924,21.12,1,0.0,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,sensor,development,Implement sampling backpressure,Hybrid compact,1000,3665,756,0.7937,33.72,1,0.5,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,sensor,development,Implement sampling backpressure,Hybrid auditable,1000,3665,503,0.8628,34.27,1,0.5,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,1.0,,sensor,development,Implement sampling backpressure,Conventional summary,2000,3665,935,0.7449,4.58,1,,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,sensor,development,Implement sampling backpressure,Vector,2000,3665,1499,0.591,59.62,1,0.5,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,sensor,development,Implement sampling backpressure,BM25,2000,3665,1155,0.6849,33.22,1,0.0,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,sensor,development,Implement sampling backpressure,Hybrid compact,2000,3665,1499,0.591,61.06,1,0.5,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,sensor,development,Implement sampling backpressure,Hybrid auditable,2000,3665,910,0.7517,60.73,1,0.5,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,1.0,,sensor,development,Implement sampling backpressure,Conventional summary,4000,3665,935,0.7449,4.75,1,,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,sensor,development,Implement sampling backpressure,Vector,4000,3665,1828,0.5012,75.22,1,0.5,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,sensor,development,Implement sampling backpressure,BM25,4000,3665,1155,0.6849,34.37,1,0.0,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,sensor,development,Implement sampling backpressure,Hybrid compact,4000,3665,1828,0.5012,73.81,1,0.5,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,sensor,development,Implement sampling backpressure,Hybrid auditable,4000,3665,1742,0.5247,107.67,1,0.5,,[],[],complete
+1.0,0.75,1.0,1.0,1.0,1.0,,studio,development,Complete the workspace permission resolver,Full conversation,,5598,5598,0.0,0.03,,,,[],[],complete
+0.5,0.75,1.0,0.5,1.0,1.0,,studio,development,Complete the workspace permission resolver,Conventional summary,500,5598,500,0.9107,5.58,1,,,[],"[{'source': 'm42', 'kind': 'resolved', 'stage': 'baseline omission'}, {'source': 'm52', 'kind': 'error', 'stage': 'baseline omission'}, {'source': 'm65', 'kind': 'decision', 'stage': 'baseline omission'}]",complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,studio,development,Complete the workspace permission resolver,Vector,500,5598,363,0.9352,472.74,1,0.1667,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,studio,development,Complete the workspace permission resolver,BM25,500,5598,363,0.9352,53.58,1,0.1667,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,studio,development,Complete the workspace permission resolver,Hybrid compact,500,5598,363,0.9352,60.4,1,0.1667,,[],[],complete
+0.6667,1.0,1.0,1.0,1.0,0.0,0.0,studio,development,Complete the workspace permission resolver,Hybrid auditable,500,5598,278,0.9503,29.39,1,0.1667,,[],"[{'source': 'm42', 'kind': 'resolved', 'stage': 'compression or deduplication'}, {'source': 'm52', 'kind': 'error', 'stage': 'compression or deduplication'}]",complete
+0.8333,0.8333,1.0,0.5,1.0,1.0,,studio,development,Complete the workspace permission resolver,Conventional summary,1000,5598,997,0.8219,11.67,1,,,[],"[{'source': 'm65', 'kind': 'decision', 'stage': 'baseline omission'}]",complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,studio,development,Complete the workspace permission resolver,Vector,1000,5598,754,0.8653,38.62,1,0.1667,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,studio,development,Complete the workspace permission resolver,BM25,1000,5598,739,0.868,53.28,1,0.1667,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,studio,development,Complete the workspace permission resolver,Hybrid compact,1000,5598,754,0.8653,45.72,1,0.1667,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,studio,development,Complete the workspace permission resolver,Hybrid auditable,1000,5598,489,0.9126,48.28,1,0.1667,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,1.0,,studio,development,Complete the workspace permission resolver,Conventional summary,2000,5598,1384,0.7528,9.55,1,,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,studio,development,Complete the workspace permission resolver,Vector,2000,5598,1518,0.7288,69.41,1,0.1667,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,studio,development,Complete the workspace permission resolver,BM25,2000,5598,1492,0.7335,81.56,1,0.1667,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,studio,development,Complete the workspace permission resolver,Hybrid compact,2000,5598,1513,0.7297,76.47,1,0.1667,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,studio,development,Complete the workspace permission resolver,Hybrid auditable,2000,5598,899,0.8394,92.67,1,0.1667,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,1.0,,studio,development,Complete the workspace permission resolver,Conventional summary,4000,5598,1384,0.7528,9.44,1,,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,studio,development,Complete the workspace permission resolver,Vector,4000,5598,2144,0.617,100.46,1,0.1667,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,studio,development,Complete the workspace permission resolver,BM25,4000,5598,2704,0.517,153.52,1,0.1667,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,studio,development,Complete the workspace permission resolver,Hybrid compact,4000,5598,2477,0.5575,133.15,1,0.1667,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,studio,development,Complete the workspace permission resolver,Hybrid auditable,4000,5598,1730,0.691,126.39,1,0.1667,,[],[],complete
+1.0,0.75,1.0,1.0,1.0,1.0,,booking,development,Repair the calendar availability transaction,Full conversation,,13110,13110,0.0,0.04,,,,[],[],complete
+0.1667,0.5,1.0,0.0,0.0,1.0,,booking,development,Repair the calendar availability transaction,Conventional summary,500,13110,500,0.9619,13.84,1,,,[],"[{'source': 'm36', 'kind': 'decision', 'stage': 'baseline omission'}, {'source': 'm61', 'kind': 'requirement', 'stage': 'baseline omission'}, {'source': 'm84', 'kind': 'resolved', 'stage': 'baseline omission'}, {'source': 'm112', 'kind': 'error', 'stage': 'baseline omission'}, {'source': 'm137', 'kind': 'decision', 'stage': 'baseline omission'}]",complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,booking,development,Repair the calendar availability transaction,Vector,500,13110,375,0.9714,1040.59,1,0.1667,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,booking,development,Repair the calendar availability transaction,BM25,500,13110,381,0.9709,127.79,1,0.0,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,booking,development,Repair the calendar availability transaction,Hybrid compact,500,13110,375,0.9714,162.68,1,0.1667,,[],[],complete
+0.3333,1.0,1.0,0.0,1.0,0.0,0.0,booking,development,Repair the calendar availability transaction,Hybrid auditable,500,13110,260,0.9802,48.24,1,0.1667,,[],"[{'source': 'm36', 'kind': 'decision', 'stage': 'compression or deduplication'}, {'source': 'm84', 'kind': 'resolved', 'stage': 'compression or deduplication'}, {'source': 'm112', 'kind': 'error', 'stage': 'compression or deduplication'}, {'source': 'm137', 'kind': 'decision', 'stage': 'compression or deduplication'}]",complete
+0.5,0.75,1.0,0.5,0.0,1.0,,booking,development,Repair the calendar availability transaction,Conventional summary,1000,13110,998,0.9239,24.95,1,,,[],"[{'source': 'm84', 'kind': 'resolved', 'stage': 'baseline omission'}, {'source': 'm112', 'kind': 'error', 'stage': 'baseline omission'}, {'source': 'm137', 'kind': 'decision', 'stage': 'baseline omission'}]",complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,booking,development,Repair the calendar availability transaction,Vector,1000,13110,746,0.9431,63.49,1,0.1667,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,booking,development,Repair the calendar availability transaction,BM25,1000,13110,758,0.9422,52.58,1,0.0,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,booking,development,Repair the calendar availability transaction,Hybrid compact,1000,13110,746,0.9431,64.0,1,0.1667,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,booking,development,Repair the calendar availability transaction,Hybrid auditable,1000,13110,494,0.9623,97.01,1,0.1667,,[],[],complete
+0.6667,0.8,1.0,0.5,1.0,1.0,,booking,development,Repair the calendar availability transaction,Conventional summary,2000,13110,1994,0.8479,40.09,1,,,[],"[{'source': 'm112', 'kind': 'error', 'stage': 'baseline omission'}, {'source': 'm137', 'kind': 'decision', 'stage': 'baseline omission'}]",complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,booking,development,Repair the calendar availability transaction,Vector,2000,13110,1518,0.8842,129.36,1,0.1667,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,booking,development,Repair the calendar availability transaction,BM25,2000,13110,1518,0.8842,107.35,1,0.0,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,booking,development,Repair the calendar availability transaction,Hybrid compact,2000,13110,1518,0.8842,127.82,1,0.1667,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,booking,development,Repair the calendar availability transaction,Hybrid auditable,2000,13110,908,0.9307,157.36,1,0.1667,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,1.0,,booking,development,Repair the calendar availability transaction,Conventional summary,4000,13110,3071,0.7658,44.35,1,,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,booking,development,Repair the calendar availability transaction,Vector,4000,13110,3029,0.769,271.81,1,0.1667,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,booking,development,Repair the calendar availability transaction,BM25,4000,13110,3041,0.768,236.49,1,0.0,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,booking,development,Repair the calendar availability transaction,Hybrid compact,4000,13110,3029,0.769,269.11,1,0.1667,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,booking,development,Repair the calendar availability transaction,Hybrid auditable,4000,13110,1745,0.8669,227.83,1,0.1667,,[],[],complete
+1.0,0.75,1.0,1.0,1.0,1.0,,proxy,debugging,Diagnose reverse proxy upload resets,Full conversation,,2918,2918,0.0,0.08,,,,[],[],complete
+0.8333,0.8333,1.0,0.5,1.0,1.0,,proxy,debugging,Diagnose reverse proxy upload resets,Conventional summary,500,2918,497,0.8297,2.95,1,,,[],"[{'source': 'm41', 'kind': 'decision', 'stage': 'baseline omission'}]",complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,proxy,debugging,Diagnose reverse proxy upload resets,Vector,500,2918,365,0.8749,318.38,1,0.3333,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,proxy,debugging,Diagnose reverse proxy upload resets,BM25,500,2918,366,0.8746,23.56,1,0.1667,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,proxy,debugging,Diagnose reverse proxy upload resets,Hybrid compact,500,2918,366,0.8746,29.68,1,0.1667,,[],[],complete
+0.5,1.0,1.0,0.5,1.0,0.0,0.0,proxy,debugging,Diagnose reverse proxy upload resets,Hybrid auditable,500,2918,252,0.9136,14.23,1,0.1667,,[],"[{'source': 'm12', 'kind': 'decision', 'stage': 'compression or deduplication'}, {'source': 'm27', 'kind': 'resolved', 'stage': 'compression or deduplication'}, {'source': 'm34', 'kind': 'error', 'stage': 'compression or deduplication'}]",complete
+1.0,0.8571,1.0,1.0,1.0,1.0,,proxy,debugging,Diagnose reverse proxy upload resets,Conventional summary,1000,2918,783,0.7317,3.25,1,,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,proxy,debugging,Diagnose reverse proxy upload resets,Vector,1000,2918,746,0.7443,28.26,1,0.3333,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,proxy,debugging,Diagnose reverse proxy upload resets,BM25,1000,2918,756,0.7409,24.66,1,0.1667,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,proxy,debugging,Diagnose reverse proxy upload resets,Hybrid compact,1000,2918,749,0.7433,26.17,1,0.1667,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,proxy,debugging,Diagnose reverse proxy upload resets,Hybrid auditable,1000,2918,508,0.8259,29.0,1,0.1667,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,1.0,,proxy,debugging,Diagnose reverse proxy upload resets,Conventional summary,2000,2918,783,0.7317,3.32,1,,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,proxy,debugging,Diagnose reverse proxy upload resets,Vector,2000,2918,1512,0.4818,49.9,1,0.3333,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,proxy,debugging,Diagnose reverse proxy upload resets,BM25,2000,2918,1512,0.4818,49.83,1,0.1667,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,proxy,debugging,Diagnose reverse proxy upload resets,Hybrid compact,2000,2918,1512,0.4818,49.46,1,0.1667,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,proxy,debugging,Diagnose reverse proxy upload resets,Hybrid auditable,2000,2918,907,0.6892,49.74,1,0.1667,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,1.0,,proxy,debugging,Diagnose reverse proxy upload resets,Conventional summary,4000,2918,783,0.7317,3.67,1,,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,proxy,debugging,Diagnose reverse proxy upload resets,Vector,4000,2918,1512,0.4818,52.4,1,0.3333,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,proxy,debugging,Diagnose reverse proxy upload resets,BM25,4000,2918,1512,0.4818,50.45,1,0.1667,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,proxy,debugging,Diagnose reverse proxy upload resets,Hybrid compact,4000,2918,1512,0.4818,51.42,1,0.1667,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,proxy,debugging,Diagnose reverse proxy upload resets,Hybrid auditable,4000,2918,1754,0.3989,79.84,1,0.1667,,[],[],complete
+1.0,0.75,1.0,1.0,1.0,1.0,,print,debugging,Diagnose the label renderer UTF-8 regression,Full conversation,,6576,6576,0.0,0.03,,,,[],[],complete
+0.3333,0.6667,1.0,0.5,1.0,1.0,,print,debugging,Diagnose the label renderer UTF-8 regression,Conventional summary,500,6576,498,0.9243,6.8,1,,,[],"[{'source': 'm34', 'kind': 'requirement', 'stage': 'baseline omission'}, {'source': 'm48', 'kind': 'resolved', 'stage': 'baseline omission'}, {'source': 'm61', 'kind': 'error', 'stage': 'baseline omission'}, {'source': 'm77', 'kind': 'decision', 'stage': 'baseline omission'}]",complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,print,debugging,Diagnose the label renderer UTF-8 regression,Vector,500,6576,376,0.9428,558.58,1,0.3333,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,print,debugging,Diagnose the label renderer UTF-8 regression,BM25,500,6576,374,0.9431,64.02,1,0.1667,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,print,debugging,Diagnose the label renderer UTF-8 regression,Hybrid compact,500,6576,375,0.943,82.57,1,0.1667,,[],[],complete
+0.5,1.0,1.0,0.5,1.0,0.0,0.0,print,debugging,Diagnose the label renderer UTF-8 regression,Hybrid auditable,500,6576,258,0.9608,33.43,1,0.1667,,[],"[{'source': 'm21', 'kind': 'decision', 'stage': 'compression or deduplication'}, {'source': 'm48', 'kind': 'resolved', 'stage': 'compression or deduplication'}, {'source': 'm61', 'kind': 'error', 'stage': 'compression or deduplication'}]",complete
+0.6667,0.8,1.0,0.5,1.0,1.0,,print,debugging,Diagnose the label renderer UTF-8 regression,Conventional summary,1000,6576,994,0.8488,10.55,1,,,[],"[{'source': 'm61', 'kind': 'error', 'stage': 'baseline omission'}, {'source': 'm77', 'kind': 'decision', 'stage': 'baseline omission'}]",complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,print,debugging,Diagnose the label renderer UTF-8 regression,Vector,1000,6576,748,0.8863,54.89,1,0.3333,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,print,debugging,Diagnose the label renderer UTF-8 regression,BM25,1000,6576,744,0.8869,58.88,1,0.1667,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,print,debugging,Diagnose the label renderer UTF-8 regression,Hybrid compact,1000,6576,740,0.8875,55.06,1,0.1667,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,print,debugging,Diagnose the label renderer UTF-8 regression,Hybrid auditable,1000,6576,497,0.9244,60.63,1,0.1667,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,1.0,,print,debugging,Diagnose the label renderer UTF-8 regression,Conventional summary,2000,6576,1582,0.7594,12.45,1,,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,print,debugging,Diagnose the label renderer UTF-8 regression,Vector,2000,6576,1501,0.7717,89.97,1,0.3333,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,print,debugging,Diagnose the label renderer UTF-8 regression,BM25,2000,6576,1510,0.7704,93.3,1,0.1667,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,print,debugging,Diagnose the label renderer UTF-8 regression,Hybrid compact,2000,6576,1503,0.7714,95.5,1,0.1667,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,print,debugging,Diagnose the label renderer UTF-8 regression,Hybrid auditable,2000,6576,900,0.8631,116.79,1,0.1667,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,1.0,,print,debugging,Diagnose the label renderer UTF-8 regression,Conventional summary,4000,6576,1582,0.7594,13.48,1,,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,print,debugging,Diagnose the label renderer UTF-8 regression,Vector,4000,6576,2931,0.5543,183.64,1,0.3333,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,print,debugging,Diagnose the label renderer UTF-8 regression,BM25,4000,6576,2986,0.5459,189.88,1,0.1667,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,print,debugging,Diagnose the label renderer UTF-8 regression,Hybrid compact,4000,6576,2986,0.5459,195.85,1,0.1667,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,print,debugging,Diagnose the label renderer UTF-8 regression,Hybrid auditable,4000,6576,1747,0.7343,183.39,1,0.1667,,[],[],complete
+1.0,0.75,1.0,1.0,1.0,1.0,,worker,debugging,Trace why notification retries loop,Full conversation,,8819,8819,0.0,0.05,,,,[],[],complete
+0.3333,0.6667,1.0,0.5,1.0,1.0,,worker,debugging,Trace why notification retries loop,Conventional summary,500,8819,497,0.9436,9.14,1,,,[],"[{'source': 'm43', 'kind': 'requirement', 'stage': 'baseline omission'}, {'source': 'm60', 'kind': 'resolved', 'stage': 'baseline omission'}, {'source': 'm79', 'kind': 'error', 'stage': 'baseline omission'}, {'source': 'm98', 'kind': 'decision', 'stage': 'baseline omission'}]",complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,worker,debugging,Trace why notification retries loop,Vector,500,8819,365,0.9586,755.82,1,0.1667,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,worker,debugging,Trace why notification retries loop,BM25,500,8819,370,0.958,87.74,1,0.3333,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,worker,debugging,Trace why notification retries loop,Hybrid compact,500,8819,362,0.959,95.22,1,0.3333,,[],[],complete
+0.5,1.0,1.0,0.5,1.0,0.0,0.0,worker,debugging,Trace why notification retries loop,Hybrid auditable,500,8819,270,0.9694,41.58,1,0.3333,,[],"[{'source': 'm27', 'kind': 'decision', 'stage': 'compression or deduplication'}, {'source': 'm60', 'kind': 'resolved', 'stage': 'compression or deduplication'}, {'source': 'm79', 'kind': 'error', 'stage': 'compression or deduplication'}]",complete
+0.5,0.75,1.0,0.5,1.0,1.0,,worker,debugging,Trace why notification retries loop,Conventional summary,1000,8819,997,0.8869,15.99,1,,,[],"[{'source': 'm60', 'kind': 'resolved', 'stage': 'baseline omission'}, {'source': 'm79', 'kind': 'error', 'stage': 'baseline omission'}, {'source': 'm98', 'kind': 'decision', 'stage': 'baseline omission'}]",complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,worker,debugging,Trace why notification retries loop,Vector,1000,8819,744,0.9156,70.53,1,0.1667,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,worker,debugging,Trace why notification retries loop,BM25,1000,8819,736,0.9165,56.36,1,0.3333,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,worker,debugging,Trace why notification retries loop,Hybrid compact,1000,8819,751,0.9148,78.97,1,0.3333,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,worker,debugging,Trace why notification retries loop,Hybrid auditable,1000,8819,492,0.9442,83.47,1,0.3333,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,1.0,,worker,debugging,Trace why notification retries loop,Conventional summary,2000,8819,1998,0.7734,22.81,1,,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,worker,debugging,Trace why notification retries loop,Vector,2000,8819,1511,0.8287,107.11,1,0.1667,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,worker,debugging,Trace why notification retries loop,BM25,2000,8819,1514,0.8283,107.96,1,0.3333,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,worker,debugging,Trace why notification retries loop,Hybrid compact,2000,8819,1507,0.8291,102.74,1,0.3333,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,worker,debugging,Trace why notification retries loop,Hybrid auditable,2000,8819,898,0.8982,138.72,1,0.3333,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,1.0,,worker,debugging,Trace why notification retries loop,Conventional summary,4000,8819,2112,0.7605,21.39,1,,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,worker,debugging,Trace why notification retries loop,Vector,4000,8819,3025,0.657,237.51,1,0.1667,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,worker,debugging,Trace why notification retries loop,BM25,4000,8819,3025,0.657,231.05,1,0.3333,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,worker,debugging,Trace why notification retries loop,Hybrid compact,4000,8819,3025,0.657,226.38,1,0.3333,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,worker,debugging,Trace why notification retries loop,Hybrid auditable,4000,8819,1752,0.8013,193.62,1,0.3333,,[],[],complete
+1.0,0.75,1.0,1.0,1.0,1.0,,audio,debugging,Reproduce speaker diarization drift,Full conversation,,18212,18212,0.0,0.06,,,,[],[],complete
+0.3333,0.6667,1.0,0.0,0.0,1.0,,audio,debugging,Reproduce speaker diarization drift,Conventional summary,500,18212,499,0.9726,20.29,1,,,[],"[{'source': 'm48', 'kind': 'decision', 'stage': 'baseline omission'}, {'source': 'm114', 'kind': 'resolved', 'stage': 'baseline omission'}, {'source': 'm154', 'kind': 'error', 'stage': 'baseline omission'}, {'source': 'm188', 'kind': 'decision', 'stage': 'baseline omission'}]",complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,audio,debugging,Reproduce speaker diarization drift,Vector,500,18212,377,0.9793,1528.99,1,0.1667,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,audio,debugging,Reproduce speaker diarization drift,BM25,500,18212,388,0.9787,237.11,1,0.1667,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,audio,debugging,Reproduce speaker diarization drift,Hybrid compact,500,18212,377,0.9793,268.02,1,0.3333,,[],[],complete
+0.5,1.0,1.0,0.5,1.0,0.0,0.0,audio,debugging,Reproduce speaker diarization drift,Hybrid auditable,500,18212,270,0.9852,67.89,1,0.3333,,[],"[{'source': 'm48', 'kind': 'decision', 'stage': 'compression or deduplication'}, {'source': 'm114', 'kind': 'resolved', 'stage': 'compression or deduplication'}, {'source': 'm154', 'kind': 'error', 'stage': 'compression or deduplication'}]",complete
+0.3333,0.6667,1.0,0.5,0.0,1.0,,audio,debugging,Reproduce speaker diarization drift,Conventional summary,1000,18212,999,0.9451,37.64,1,,,[],"[{'source': 'm82', 'kind': 'requirement', 'stage': 'baseline omission'}, {'source': 'm114', 'kind': 'resolved', 'stage': 'baseline omission'}, {'source': 'm154', 'kind': 'error', 'stage': 'baseline omission'}, {'source': 'm188', 'kind': 'decision', 'stage': 'baseline omission'}]",complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,audio,debugging,Reproduce speaker diarization drift,Vector,1000,18212,766,0.9579,113.05,1,0.1667,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,audio,debugging,Reproduce speaker diarization drift,BM25,1000,18212,760,0.9583,74.64,1,0.1667,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,audio,debugging,Reproduce speaker diarization drift,Hybrid compact,1000,18212,759,0.9583,115.03,1,0.3333,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,audio,debugging,Reproduce speaker diarization drift,Hybrid auditable,1000,18212,503,0.9724,134.0,1,0.3333,,[],[],complete
+0.5,0.75,1.0,0.5,1.0,1.0,,audio,debugging,Reproduce speaker diarization drift,Conventional summary,2000,18212,2000,0.8902,60.72,1,,,[],"[{'source': 'm114', 'kind': 'resolved', 'stage': 'baseline omission'}, {'source': 'm154', 'kind': 'error', 'stage': 'baseline omission'}, {'source': 'm188', 'kind': 'decision', 'stage': 'baseline omission'}]",complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,audio,debugging,Reproduce speaker diarization drift,Vector,2000,18212,1525,0.9163,164.15,1,0.1667,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,audio,debugging,Reproduce speaker diarization drift,BM25,2000,18212,1511,0.917,146.96,1,0.1667,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,audio,debugging,Reproduce speaker diarization drift,Hybrid compact,2000,18212,1522,0.9164,169.31,1,0.3333,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,audio,debugging,Reproduce speaker diarization drift,Hybrid auditable,2000,18212,922,0.9494,254.74,1,0.3333,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,1.0,,audio,debugging,Reproduce speaker diarization drift,Conventional summary,4000,18212,3996,0.7806,80.46,1,,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,audio,debugging,Reproduce speaker diarization drift,Vector,4000,18212,3021,0.8341,331.84,1,0.1667,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,audio,debugging,Reproduce speaker diarization drift,BM25,4000,18212,3018,0.8343,306.9,1,0.1667,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,audio,debugging,Reproduce speaker diarization drift,Hybrid compact,4000,18212,3027,0.8338,331.26,1,0.3333,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,audio,debugging,Reproduce speaker diarization drift,Hybrid auditable,4000,18212,1752,0.9038,296.93,1,0.3333,,[],[],complete
+1.0,0.75,1.0,1.0,1.0,1.0,,sql,interview,Practice explaining the query planner,Full conversation,,2354,2354,0.0,0.11,,,,[],[],complete
+0.8333,0.8333,1.0,0.5,1.0,1.0,,sql,interview,Practice explaining the query planner,Conventional summary,500,2354,493,0.7906,2.16,1,,,[],"[{'source': 'm35', 'kind': 'decision', 'stage': 'baseline omission'}]",complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,sql,interview,Practice explaining the query planner,Vector,500,2354,370,0.8428,263.28,1,0.3333,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,sql,interview,Practice explaining the query planner,BM25,500,2354,369,0.8432,20.7,1,0.1667,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,sql,interview,Practice explaining the query planner,Hybrid compact,500,2354,370,0.8428,27.27,1,0.1667,,[],[],complete
+0.5,1.0,1.0,0.5,1.0,0.0,0.0,sql,interview,Practice explaining the query planner,Hybrid auditable,500,2354,269,0.8857,12.77,1,0.1667,,[],"[{'source': 'm12', 'kind': 'decision', 'stage': 'compression or deduplication'}, {'source': 'm21', 'kind': 'resolved', 'stage': 'compression or deduplication'}, {'source': 'm28', 'kind': 'error', 'stage': 'compression or deduplication'}]",complete
+1.0,0.8571,1.0,1.0,1.0,1.0,,sql,interview,Practice explaining the query planner,Conventional summary,1000,2354,651,0.7234,2.61,1,,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,sql,interview,Practice explaining the query planner,Vector,1000,2354,744,0.6839,22.57,1,0.3333,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,sql,interview,Practice explaining the query planner,BM25,1000,2354,754,0.6797,22.71,1,0.1667,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,sql,interview,Practice explaining the query planner,Hybrid compact,1000,2354,745,0.6835,22.4,1,0.1667,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,sql,interview,Practice explaining the query planner,Hybrid auditable,1000,2354,507,0.7846,25.09,1,0.1667,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,1.0,,sql,interview,Practice explaining the query planner,Conventional summary,2000,2354,651,0.7234,2.44,1,,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,sql,interview,Practice explaining the query planner,Vector,2000,2354,1254,0.4673,36.56,1,0.3333,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,sql,interview,Practice explaining the query planner,BM25,2000,2354,1254,0.4673,37.49,1,0.1667,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,sql,interview,Practice explaining the query planner,Hybrid compact,2000,2354,1254,0.4673,37.46,1,0.1667,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,sql,interview,Practice explaining the query planner,Hybrid auditable,2000,2354,910,0.6134,48.71,1,0.1667,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,1.0,,sql,interview,Practice explaining the query planner,Conventional summary,4000,2354,651,0.7234,2.48,1,,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,sql,interview,Practice explaining the query planner,Vector,4000,2354,1254,0.4673,36.47,1,0.3333,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,sql,interview,Practice explaining the query planner,BM25,4000,2354,1254,0.4673,38.12,1,0.1667,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,sql,interview,Practice explaining the query planner,Hybrid compact,4000,2354,1254,0.4673,37.35,1,0.1667,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,sql,interview,Practice explaining the query planner,Hybrid auditable,4000,2354,1734,0.2634,69.93,1,0.1667,,[],[],complete
+1.0,0.75,1.0,1.0,1.0,1.0,,systems,interview,Practice an architecture interview on rate limits,Full conversation,,4561,4561,0.0,0.02,,,,[],[],complete
+0.5,0.75,1.0,0.5,1.0,1.0,,systems,interview,Practice an architecture interview on rate limits,Conventional summary,500,4561,496,0.8913,4.6,1,,,[],"[{'source': 'm36', 'kind': 'resolved', 'stage': 'baseline omission'}, {'source': 'm46', 'kind': 'error', 'stage': 'baseline omission'}, {'source': 'm56', 'kind': 'decision', 'stage': 'baseline omission'}]",complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,systems,interview,Practice an architecture interview on rate limits,Vector,500,4561,372,0.9184,421.0,1,0.1667,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,systems,interview,Practice an architecture interview on rate limits,BM25,500,4561,373,0.9182,45.34,1,0.1667,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,systems,interview,Practice an architecture interview on rate limits,Hybrid compact,500,4561,372,0.9184,46.88,1,0.1667,,[],[],complete
+0.6667,1.0,1.0,1.0,1.0,0.0,0.0,systems,interview,Practice an architecture interview on rate limits,Hybrid auditable,500,4561,285,0.9375,24.26,1,0.1667,,[],"[{'source': 'm36', 'kind': 'resolved', 'stage': 'compression or deduplication'}, {'source': 'm46', 'kind': 'error', 'stage': 'compression or deduplication'}]",complete
+0.8333,0.8333,1.0,0.5,1.0,1.0,,systems,interview,Practice an architecture interview on rate limits,Conventional summary,1000,4561,993,0.7823,7.2,1,,,[],"[{'source': 'm56', 'kind': 'decision', 'stage': 'baseline omission'}]",complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,systems,interview,Practice an architecture interview on rate limits,Vector,1000,4561,754,0.8347,43.18,1,0.1667,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,systems,interview,Practice an architecture interview on rate limits,BM25,1000,4561,759,0.8336,46.73,1,0.1667,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,systems,interview,Practice an architecture interview on rate limits,Hybrid compact,1000,4561,761,0.8332,45.99,1,0.1667,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,systems,interview,Practice an architecture interview on rate limits,Hybrid auditable,1000,4561,502,0.8899,41.64,1,0.1667,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,1.0,,systems,interview,Practice an architecture interview on rate limits,Conventional summary,2000,4561,1181,0.7411,6.83,1,,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,systems,interview,Practice an architecture interview on rate limits,Vector,2000,4561,1517,0.6674,70.68,1,0.1667,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,systems,interview,Practice an architecture interview on rate limits,BM25,2000,4561,1517,0.6674,71.13,1,0.1667,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,systems,interview,Practice an architecture interview on rate limits,Hybrid compact,2000,4561,1513,0.6683,71.24,1,0.1667,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,systems,interview,Practice an architecture interview on rate limits,Hybrid auditable,2000,4561,908,0.8009,79.79,1,0.1667,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,1.0,,systems,interview,Practice an architecture interview on rate limits,Conventional summary,4000,4561,1181,0.7411,7.17,1,,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,systems,interview,Practice an architecture interview on rate limits,Vector,4000,4561,2267,0.503,112.44,1,0.1667,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,systems,interview,Practice an architecture interview on rate limits,BM25,4000,4561,2267,0.503,112.5,1,0.1667,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,systems,interview,Practice an architecture interview on rate limits,Hybrid compact,4000,4561,2267,0.503,114.82,1,0.1667,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,systems,interview,Practice an architecture interview on rate limits,Hybrid auditable,4000,4561,1758,0.6146,116.99,1,0.1667,,[],[],complete
+1.0,0.75,1.0,1.0,1.0,1.0,,react,interview,Prepare to explain React state transitions,Full conversation,,7811,7811,0.0,0.04,,,,[],[],complete
+0.3333,0.6667,1.0,0.5,0.0,1.0,,react,interview,Prepare to explain React state transitions,Conventional summary,500,7811,499,0.9361,8.22,1,,,[],"[{'source': 'm37', 'kind': 'requirement', 'stage': 'baseline omission'}, {'source': 'm54', 'kind': 'resolved', 'stage': 'baseline omission'}, {'source': 'm70', 'kind': 'error', 'stage': 'baseline omission'}, {'source': 'm86', 'kind': 'decision', 'stage': 'baseline omission'}]",complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,react,interview,Prepare to explain React state transitions,Vector,500,7811,382,0.9511,636.1,1,0.0,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,react,interview,Prepare to explain React state transitions,BM25,500,7811,368,0.9529,77.79,1,0.0,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,react,interview,Prepare to explain React state transitions,Hybrid compact,500,7811,371,0.9525,83.84,1,0.0,,[],[],complete
+0.5,1.0,1.0,0.5,1.0,0.0,0.0,react,interview,Prepare to explain React state transitions,Hybrid auditable,500,7811,258,0.967,37.8,1,0.0,,[],"[{'source': 'm24', 'kind': 'decision', 'stage': 'compression or deduplication'}, {'source': 'm54', 'kind': 'resolved', 'stage': 'compression or deduplication'}, {'source': 'm70', 'kind': 'error', 'stage': 'compression or deduplication'}]",complete
+0.5,0.75,1.0,0.5,1.0,1.0,,react,interview,Prepare to explain React state transitions,Conventional summary,1000,7811,1000,0.872,13.99,1,,,[],"[{'source': 'm54', 'kind': 'resolved', 'stage': 'baseline omission'}, {'source': 'm70', 'kind': 'error', 'stage': 'baseline omission'}, {'source': 'm86', 'kind': 'decision', 'stage': 'baseline omission'}]",complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,react,interview,Prepare to explain React state transitions,Vector,1000,7811,770,0.9014,46.67,1,0.0,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,react,interview,Prepare to explain React state transitions,BM25,1000,7811,744,0.9047,62.49,1,0.0,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,react,interview,Prepare to explain React state transitions,Hybrid compact,1000,7811,756,0.9032,57.98,1,0.0,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,react,interview,Prepare to explain React state transitions,Hybrid auditable,1000,7811,501,0.9359,64.71,1,0.0,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,1.0,,react,interview,Prepare to explain React state transitions,Conventional summary,2000,7811,1931,0.7528,18.02,1,,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,react,interview,Prepare to explain React state transitions,Vector,2000,7811,1532,0.8039,87.54,1,0.0,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,react,interview,Prepare to explain React state transitions,BM25,2000,7811,1521,0.8053,104.81,1,0.0,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,react,interview,Prepare to explain React state transitions,Hybrid compact,2000,7811,1524,0.8049,95.56,1,0.0,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,react,interview,Prepare to explain React state transitions,Hybrid auditable,2000,7811,903,0.8844,110.07,1,0.0,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,1.0,,react,interview,Prepare to explain React state transitions,Conventional summary,4000,7811,1931,0.7528,18.24,1,,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,react,interview,Prepare to explain React state transitions,Vector,4000,7811,2604,0.6666,143.66,1,0.0,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,react,interview,Prepare to explain React state transitions,BM25,4000,7811,3037,0.6112,218.31,1,0.0,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,react,interview,Prepare to explain React state transitions,Hybrid compact,4000,7811,3042,0.6105,207.54,1,0.0,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,react,interview,Prepare to explain React state transitions,Hybrid auditable,4000,7811,1753,0.7756,161.24,1,0.0,,[],[],complete
+1.0,0.75,1.0,1.0,1.0,1.0,,graphs,interview,Review the shortest path interview exercise,Full conversation,,22122,22122,0.0,0.06,,,,[],[],complete
+0.3333,0.6667,1.0,0.0,0.0,1.0,,graphs,interview,Review the shortest path interview exercise,Conventional summary,500,22122,500,0.9774,21.82,1,,,[],"[{'source': 'm54', 'kind': 'decision', 'stage': 'baseline omission'}, {'source': 'm135', 'kind': 'resolved', 'stage': 'baseline omission'}, {'source': 'm178', 'kind': 'error', 'stage': 'baseline omission'}, {'source': 'm221', 'kind': 'decision', 'stage': 'baseline omission'}]",complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,graphs,interview,Review the shortest path interview exercise,Vector,500,22122,383,0.9827,1893.7,1,0.3333,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,graphs,interview,Review the shortest path interview exercise,BM25,500,22122,382,0.9827,351.41,1,0.1667,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,graphs,interview,Review the shortest path interview exercise,Hybrid compact,500,22122,382,0.9827,340.68,1,0.1667,,[],[],complete
+0.5,1.0,1.0,0.5,1.0,0.0,0.0,graphs,interview,Review the shortest path interview exercise,Hybrid auditable,500,22122,255,0.9885,85.24,1,0.1667,,[],"[{'source': 'm54', 'kind': 'decision', 'stage': 'compression or deduplication'}, {'source': 'm135', 'kind': 'resolved', 'stage': 'compression or deduplication'}, {'source': 'm178', 'kind': 'error', 'stage': 'compression or deduplication'}]",complete
+0.1667,0.5,1.0,0.0,0.0,1.0,,graphs,interview,Review the shortest path interview exercise,Conventional summary,1000,22122,996,0.955,44.09,1,,,[],"[{'source': 'm54', 'kind': 'decision', 'stage': 'baseline omission'}, {'source': 'm94', 'kind': 'requirement', 'stage': 'baseline omission'}, {'source': 'm135', 'kind': 'resolved', 'stage': 'baseline omission'}, {'source': 'm178', 'kind': 'error', 'stage': 'baseline omission'}, {'source': 'm221', 'kind': 'decision', 'stage': 'baseline omission'}]",complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,graphs,interview,Review the shortest path interview exercise,Vector,1000,22122,768,0.9653,161.98,1,0.3333,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,graphs,interview,Review the shortest path interview exercise,BM25,1000,22122,742,0.9665,140.6,1,0.1667,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,graphs,interview,Review the shortest path interview exercise,Hybrid compact,1000,22122,756,0.9658,132.8,1,0.1667,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,graphs,interview,Review the shortest path interview exercise,Hybrid auditable,1000,22122,496,0.9776,153.87,1,0.1667,,[],[],complete
+0.5,0.75,1.0,0.5,1.0,1.0,,graphs,interview,Review the shortest path interview exercise,Conventional summary,2000,22122,1993,0.9099,76.25,1,,,[],"[{'source': 'm135', 'kind': 'resolved', 'stage': 'baseline omission'}, {'source': 'm178', 'kind': 'error', 'stage': 'baseline omission'}, {'source': 'm221', 'kind': 'decision', 'stage': 'baseline omission'}]",complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,graphs,interview,Review the shortest path interview exercise,Vector,2000,22122,1535,0.9306,193.37,1,0.3333,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,graphs,interview,Review the shortest path interview exercise,BM25,2000,22122,1521,0.9312,194.62,1,0.1667,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,graphs,interview,Review the shortest path interview exercise,Hybrid compact,2000,22122,1526,0.931,184.22,1,0.1667,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,graphs,interview,Review the shortest path interview exercise,Hybrid auditable,2000,22122,909,0.9589,306.48,1,0.1667,,[],[],complete
+0.8333,0.8333,1.0,0.5,1.0,1.0,,graphs,interview,Review the shortest path interview exercise,Conventional summary,4000,22122,3999,0.8192,118.33,1,,,[],"[{'source': 'm221', 'kind': 'decision', 'stage': 'baseline omission'}]",complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,graphs,interview,Review the shortest path interview exercise,Vector,4000,22122,3068,0.8613,365.55,1,0.3333,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,graphs,interview,Review the shortest path interview exercise,BM25,4000,22122,3058,0.8618,402.55,1,0.1667,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,graphs,interview,Review the shortest path interview exercise,Hybrid compact,4000,22122,3057,0.8618,370.59,1,0.1667,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,graphs,interview,Review the shortest path interview exercise,Hybrid auditable,4000,22122,1743,0.9212,377.73,1,0.1667,,[],[],complete
+1.0,0.75,1.0,1.0,1.0,1.0,,water,research,Write the reproducibility notes for nitrate analysis,Full conversation,,3153,3153,0.0,0.13,,,,[],[],complete
+0.6667,0.8,1.0,0.5,1.0,1.0,,water,research,Write the reproducibility notes for nitrate analysis,Conventional summary,500,3153,499,0.8417,3.1,1,,,[],"[{'source': 'm34', 'kind': 'error', 'stage': 'baseline omission'}, {'source': 'm44', 'kind': 'decision', 'stage': 'baseline omission'}]",complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,water,research,Write the reproducibility notes for nitrate analysis,Vector,500,3153,370,0.8827,355.95,1,0.3333,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,water,research,Write the reproducibility notes for nitrate analysis,BM25,500,3153,370,0.8827,27.03,1,0.1667,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,water,research,Write the reproducibility notes for nitrate analysis,Hybrid compact,500,3153,370,0.8827,34.35,1,0.1667,,[],[],complete
+0.5,1.0,1.0,0.5,1.0,0.0,0.0,water,research,Write the reproducibility notes for nitrate analysis,Hybrid auditable,500,3153,259,0.9179,16.83,1,0.1667,,[],"[{'source': 'm15', 'kind': 'decision', 'stage': 'compression or deduplication'}, {'source': 'm27', 'kind': 'resolved', 'stage': 'compression or deduplication'}, {'source': 'm34', 'kind': 'error', 'stage': 'compression or deduplication'}]",complete
+1.0,0.8571,1.0,1.0,1.0,1.0,,water,research,Write the reproducibility notes for nitrate analysis,Conventional summary,1000,3153,832,0.7361,4.14,1,,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,water,research,Write the reproducibility notes for nitrate analysis,Vector,1000,3153,754,0.7609,34.05,1,0.3333,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,water,research,Write the reproducibility notes for nitrate analysis,BM25,1000,3153,760,0.759,32.09,1,0.1667,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,water,research,Write the reproducibility notes for nitrate analysis,Hybrid compact,1000,3153,752,0.7615,30.91,1,0.1667,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,water,research,Write the reproducibility notes for nitrate analysis,Hybrid auditable,1000,3153,511,0.8379,30.27,1,0.1667,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,1.0,,water,research,Write the reproducibility notes for nitrate analysis,Conventional summary,2000,3153,832,0.7361,3.69,1,,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,water,research,Write the reproducibility notes for nitrate analysis,Vector,2000,3153,1510,0.5211,58.15,1,0.3333,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,water,research,Write the reproducibility notes for nitrate analysis,BM25,2000,3153,1510,0.5211,58.05,1,0.1667,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,water,research,Write the reproducibility notes for nitrate analysis,Hybrid compact,2000,3153,1509,0.5214,58.13,1,0.1667,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,water,research,Write the reproducibility notes for nitrate analysis,Hybrid auditable,2000,3153,914,0.7101,60.72,1,0.1667,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,1.0,,water,research,Write the reproducibility notes for nitrate analysis,Conventional summary,4000,3153,832,0.7361,3.83,1,,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,water,research,Write the reproducibility notes for nitrate analysis,Vector,4000,3153,1616,0.4875,61.52,1,0.3333,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,water,research,Write the reproducibility notes for nitrate analysis,BM25,4000,3153,1616,0.4875,58.93,1,0.1667,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,water,research,Write the reproducibility notes for nitrate analysis,Hybrid compact,4000,3153,1616,0.4875,57.62,1,0.1667,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,water,research,Write the reproducibility notes for nitrate analysis,Hybrid auditable,4000,3153,1748,0.4456,87.01,1,0.1667,,[],[],complete
+1.0,0.75,1.0,1.0,1.0,1.0,,taxonomy,research,Validate the image annotation agreement study,Full conversation,,5772,5772,0.0,0.03,,,,[],[],complete
+0.3333,0.6667,1.0,0.5,1.0,1.0,,taxonomy,research,Validate the image annotation agreement study,Conventional summary,500,5772,500,0.9134,6.27,1,,,[],"[{'source': 'm31', 'kind': 'requirement', 'stage': 'baseline omission'}, {'source': 'm42', 'kind': 'resolved', 'stage': 'baseline omission'}, {'source': 'm52', 'kind': 'error', 'stage': 'baseline omission'}, {'source': 'm68', 'kind': 'decision', 'stage': 'baseline omission'}]",complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,taxonomy,research,Validate the image annotation agreement study,Vector,500,5772,374,0.9352,538.26,1,0.1667,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,taxonomy,research,Validate the image annotation agreement study,BM25,500,5772,373,0.9354,51.04,1,0.1667,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,taxonomy,research,Validate the image annotation agreement study,Hybrid compact,500,5772,374,0.9352,59.46,1,0.1667,,[],[],complete
+0.6667,1.0,1.0,1.0,1.0,0.0,0.0,taxonomy,research,Validate the image annotation agreement study,Hybrid auditable,500,5772,287,0.9503,29.18,1,0.1667,,[],"[{'source': 'm42', 'kind': 'resolved', 'stage': 'compression or deduplication'}, {'source': 'm52', 'kind': 'error', 'stage': 'compression or deduplication'}]",complete
+0.8333,0.8333,1.0,0.5,1.0,1.0,,taxonomy,research,Validate the image annotation agreement study,Conventional summary,1000,5772,998,0.8271,8.69,1,,,[],"[{'source': 'm68', 'kind': 'decision', 'stage': 'baseline omission'}]",complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,taxonomy,research,Validate the image annotation agreement study,Vector,1000,5772,744,0.8711,52.6,1,0.1667,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,taxonomy,research,Validate the image annotation agreement study,BM25,1000,5772,743,0.8713,55.53,1,0.1667,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,taxonomy,research,Validate the image annotation agreement study,Hybrid compact,1000,5772,743,0.8713,54.6,1,0.1667,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,taxonomy,research,Validate the image annotation agreement study,Hybrid auditable,1000,5772,497,0.9139,55.71,1,0.1667,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,1.0,,taxonomy,research,Validate the image annotation agreement study,Conventional summary,2000,5772,1476,0.7443,11.34,1,,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,taxonomy,research,Validate the image annotation agreement study,Vector,2000,5772,1509,0.7386,87.29,1,0.1667,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,taxonomy,research,Validate the image annotation agreement study,BM25,2000,5772,1513,0.7379,90.22,1,0.1667,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,taxonomy,research,Validate the image annotation agreement study,Hybrid compact,2000,5772,1513,0.7379,92.04,1,0.1667,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,taxonomy,research,Validate the image annotation agreement study,Hybrid auditable,2000,5772,897,0.8446,96.98,1,0.1667,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,1.0,,taxonomy,research,Validate the image annotation agreement study,Conventional summary,4000,5772,1476,0.7443,9.65,1,,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,taxonomy,research,Validate the image annotation agreement study,Vector,4000,5772,2833,0.5092,155.52,1,0.1667,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,taxonomy,research,Validate the image annotation agreement study,BM25,4000,5772,2833,0.5092,160.92,1,0.1667,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,taxonomy,research,Validate the image annotation agreement study,Hybrid compact,4000,5772,2833,0.5092,165.07,1,0.1667,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,taxonomy,research,Validate the image annotation agreement study,Hybrid auditable,4000,5772,1726,0.701,149.45,1,0.1667,,[],[],complete
+1.0,0.75,1.0,1.0,1.0,1.0,,mobility,research,Audit the trip aggregation analysis,Full conversation,,10315,10315,0.0,0.05,,,,[],[],complete
+0.1667,0.5,1.0,0.0,0.0,1.0,,mobility,research,Audit the trip aggregation analysis,Conventional summary,500,10315,500,0.9515,10.73,1,,,[],"[{'source': 'm30', 'kind': 'decision', 'stage': 'baseline omission'}, {'source': 'm46', 'kind': 'requirement', 'stage': 'baseline omission'}, {'source': 'm66', 'kind': 'resolved', 'stage': 'baseline omission'}, {'source': 'm88', 'kind': 'error', 'stage': 'baseline omission'}, {'source': 'm110', 'kind': 'decision', 'stage': 'baseline omission'}]",complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,mobility,research,Audit the trip aggregation analysis,Vector,500,10315,376,0.9635,923.02,1,0.0,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,mobility,research,Audit the trip aggregation analysis,BM25,500,10315,380,0.9632,94.56,1,0.0,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,mobility,research,Audit the trip aggregation analysis,Hybrid compact,500,10315,376,0.9635,137.78,1,0.0,,[],[],complete
+0.5,1.0,1.0,0.5,1.0,0.0,0.0,mobility,research,Audit the trip aggregation analysis,Hybrid auditable,500,10315,253,0.9755,55.51,1,0.0,,[],"[{'source': 'm30', 'kind': 'decision', 'stage': 'compression or deduplication'}, {'source': 'm66', 'kind': 'resolved', 'stage': 'compression or deduplication'}, {'source': 'm88', 'kind': 'error', 'stage': 'compression or deduplication'}]",complete
+0.5,0.75,1.0,0.5,0.0,1.0,,mobility,research,Audit the trip aggregation analysis,Conventional summary,1000,10315,999,0.9032,21.8,1,,,[],"[{'source': 'm66', 'kind': 'resolved', 'stage': 'baseline omission'}, {'source': 'm88', 'kind': 'error', 'stage': 'baseline omission'}, {'source': 'm110', 'kind': 'decision', 'stage': 'baseline omission'}]",complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,mobility,research,Audit the trip aggregation analysis,Vector,1000,10315,745,0.9278,89.01,1,0.0,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,mobility,research,Audit the trip aggregation analysis,BM25,1000,10315,766,0.9257,53.83,1,0.0,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,mobility,research,Audit the trip aggregation analysis,Hybrid compact,1000,10315,742,0.9281,71.79,1,0.0,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,mobility,research,Audit the trip aggregation analysis,Hybrid auditable,1000,10315,505,0.951,99.69,1,0.0,,[],[],complete
+0.8333,0.8333,1.0,0.5,1.0,1.0,,mobility,research,Audit the trip aggregation analysis,Conventional summary,2000,10315,1996,0.8065,29.3,1,,,[],"[{'source': 'm110', 'kind': 'decision', 'stage': 'baseline omission'}]",complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,mobility,research,Audit the trip aggregation analysis,Vector,2000,10315,1507,0.8539,123.41,1,0.0,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,mobility,research,Audit the trip aggregation analysis,BM25,2000,10315,1531,0.8516,86.43,1,0.0,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,mobility,research,Audit the trip aggregation analysis,Hybrid compact,2000,10315,1507,0.8539,115.05,1,0.0,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,mobility,research,Audit the trip aggregation analysis,Hybrid auditable,2000,10315,899,0.9128,168.27,1,0.0,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,1.0,,mobility,research,Audit the trip aggregation analysis,Conventional summary,4000,10315,2493,0.7583,30.25,1,,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,mobility,research,Audit the trip aggregation analysis,Vector,4000,10315,3037,0.7056,267.32,1,0.0,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,mobility,research,Audit the trip aggregation analysis,BM25,4000,10315,2785,0.73,171.62,1,0.0,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,mobility,research,Audit the trip aggregation analysis,Hybrid compact,4000,10315,3039,0.7054,251.42,1,0.0,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,mobility,research,Audit the trip aggregation analysis,Hybrid auditable,4000,10315,1747,0.8306,226.84,1,0.0,,[],[],complete
+1.0,0.75,1.0,1.0,1.0,1.0,,seeds,research,Analyze germination survival estimates,Full conversation,,29050,29050,0.0,0.08,,,,[],[],complete
+0.1667,0.5,1.0,0.0,0.0,1.0,,seeds,research,Analyze germination survival estimates,Conventional summary,500,29050,493,0.983,30.16,1,,,[],"[{'source': 'm69', 'kind': 'decision', 'stage': 'baseline omission'}, {'source': 'm121', 'kind': 'requirement', 'stage': 'baseline omission'}, {'source': 'm174', 'kind': 'resolved', 'stage': 'baseline omission'}, {'source': 'm232', 'kind': 'error', 'stage': 'baseline omission'}, {'source': 'm287', 'kind': 'decision', 'stage': 'baseline omission'}]",complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,seeds,research,Analyze germination survival estimates,Vector,500,29050,384,0.9868,2618.43,1,0.1667,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,seeds,research,Analyze germination survival estimates,BM25,500,29050,378,0.987,618.28,1,0.1667,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,seeds,research,Analyze germination survival estimates,Hybrid compact,500,29050,379,0.987,562.06,1,0.1667,,[],[],complete
+0.6667,1.0,1.0,1.0,1.0,0.0,0.0,seeds,research,Analyze germination survival estimates,Hybrid auditable,500,29050,289,0.9901,120.6,1,0.1667,,[],"[{'source': 'm174', 'kind': 'resolved', 'stage': 'compression or deduplication'}, {'source': 'm232', 'kind': 'error', 'stage': 'compression or deduplication'}]",complete
+0.1667,0.5,1.0,0.0,1.0,1.0,,seeds,research,Analyze germination survival estimates,Conventional summary,1000,29050,996,0.9657,58.38,1,,,[],"[{'source': 'm69', 'kind': 'decision', 'stage': 'baseline omission'}, {'source': 'm121', 'kind': 'requirement', 'stage': 'baseline omission'}, {'source': 'm174', 'kind': 'resolved', 'stage': 'baseline omission'}, {'source': 'm232', 'kind': 'error', 'stage': 'baseline omission'}, {'source': 'm287', 'kind': 'decision', 'stage': 'baseline omission'}]",complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,seeds,research,Analyze germination survival estimates,Vector,1000,29050,775,0.9733,142.85,1,0.1667,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,seeds,research,Analyze germination survival estimates,BM25,1000,29050,772,0.9734,140.72,1,0.1667,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,seeds,research,Analyze germination survival estimates,Hybrid compact,1000,29050,776,0.9733,176.56,1,0.1667,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,seeds,research,Analyze germination survival estimates,Hybrid auditable,1000,29050,503,0.9827,208.5,1,0.1667,,[],[],complete
+0.3333,0.6667,1.0,0.5,0.0,1.0,,seeds,research,Analyze germination survival estimates,Conventional summary,2000,29050,2000,0.9312,107.53,1,,,[],"[{'source': 'm121', 'kind': 'requirement', 'stage': 'baseline omission'}, {'source': 'm174', 'kind': 'resolved', 'stage': 'baseline omission'}, {'source': 'm232', 'kind': 'error', 'stage': 'baseline omission'}, {'source': 'm287', 'kind': 'decision', 'stage': 'baseline omission'}]",complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,seeds,research,Analyze germination survival estimates,Vector,2000,29050,1537,0.9471,223.82,1,0.1667,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,seeds,research,Analyze germination survival estimates,BM25,2000,29050,1542,0.9469,241.22,1,0.1667,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,seeds,research,Analyze germination survival estimates,Hybrid compact,2000,29050,1549,0.9467,246.81,1,0.1667,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,seeds,research,Analyze germination survival estimates,Hybrid auditable,2000,29050,921,0.9683,363.78,1,0.1667,,[],[],complete
+0.6667,0.8,1.0,0.5,1.0,1.0,,seeds,research,Analyze germination survival estimates,Conventional summary,4000,29050,4000,0.8623,174.18,1,,,[],"[{'source': 'm232', 'kind': 'error', 'stage': 'baseline omission'}, {'source': 'm287', 'kind': 'decision', 'stage': 'baseline omission'}]",complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,seeds,research,Analyze germination survival estimates,Vector,4000,29050,3085,0.8938,450.03,1,0.1667,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,seeds,research,Analyze germination survival estimates,BM25,4000,29050,3090,0.8936,470.59,1,0.1667,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,seeds,research,Analyze germination survival estimates,Hybrid compact,4000,29050,3076,0.8941,448.92,1,0.1667,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,seeds,research,Analyze germination survival estimates,Hybrid auditable,4000,29050,1777,0.9388,631.79,1,0.1667,,[],[],complete
+1.0,0.75,1.0,1.0,1.0,1.0,,festival,planning,Prepare the volunteer check-in rollout,Full conversation,,2691,2691,0.0,0.19,,,,[],[],complete
+0.6667,0.8,1.0,0.5,1.0,1.0,,festival,planning,Prepare the volunteer check-in rollout,Conventional summary,500,2691,494,0.8164,2.93,1,,,[],"[{'source': 'm31', 'kind': 'error', 'stage': 'baseline omission'}, {'source': 'm38', 'kind': 'decision', 'stage': 'baseline omission'}]",complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,festival,planning,Prepare the volunteer check-in rollout,Vector,500,2691,367,0.8636,344.48,1,0.1667,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,festival,planning,Prepare the volunteer check-in rollout,BM25,500,2691,371,0.8621,23.19,1,0.3333,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,festival,planning,Prepare the volunteer check-in rollout,Hybrid compact,500,2691,371,0.8621,28.95,1,0.3333,,[],[],complete
+0.5,1.0,1.0,0.5,1.0,0.0,0.0,festival,planning,Prepare the volunteer check-in rollout,Hybrid auditable,500,2691,253,0.906,14.05,1,0.3333,,[],"[{'source': 'm12', 'kind': 'decision', 'stage': 'compression or deduplication'}, {'source': 'm24', 'kind': 'resolved', 'stage': 'compression or deduplication'}, {'source': 'm31', 'kind': 'error', 'stage': 'compression or deduplication'}]",complete
+1.0,0.8571,1.0,1.0,1.0,1.0,,festival,planning,Prepare the volunteer check-in rollout,Conventional summary,1000,2691,746,0.7228,3.03,1,,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,festival,planning,Prepare the volunteer check-in rollout,Vector,1000,2691,753,0.7202,24.07,1,0.1667,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,festival,planning,Prepare the volunteer check-in rollout,BM25,1000,2691,756,0.7191,24.25,1,0.3333,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,festival,planning,Prepare the volunteer check-in rollout,Hybrid compact,1000,2691,750,0.7213,24.59,1,0.3333,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,festival,planning,Prepare the volunteer check-in rollout,Hybrid auditable,1000,2691,502,0.8135,26.89,1,0.3333,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,1.0,,festival,planning,Prepare the volunteer check-in rollout,Conventional summary,2000,2691,746,0.7228,3.05,1,,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,festival,planning,Prepare the volunteer check-in rollout,Vector,2000,2691,1428,0.4693,42.47,1,0.1667,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,festival,planning,Prepare the volunteer check-in rollout,BM25,2000,2691,1428,0.4693,41.8,1,0.3333,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,festival,planning,Prepare the volunteer check-in rollout,Hybrid compact,2000,2691,1428,0.4693,42.93,1,0.3333,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,festival,planning,Prepare the volunteer check-in rollout,Hybrid auditable,2000,2691,914,0.6603,44.51,1,0.3333,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,1.0,,festival,planning,Prepare the volunteer check-in rollout,Conventional summary,4000,2691,746,0.7228,2.87,1,,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,festival,planning,Prepare the volunteer check-in rollout,Vector,4000,2691,1428,0.4693,43.0,1,0.1667,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,festival,planning,Prepare the volunteer check-in rollout,BM25,4000,2691,1428,0.4693,42.89,1,0.3333,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,festival,planning,Prepare the volunteer check-in rollout,Hybrid compact,4000,2691,1428,0.4693,45.49,1,0.3333,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,festival,planning,Prepare the volunteer check-in rollout,Hybrid auditable,4000,2691,1756,0.3475,79.24,1,0.3333,,[],[],complete
+1.0,0.75,1.0,1.0,1.0,1.0,,museum,planning,Finalize scheduling for the audio guide pilot,Full conversation,,4059,4059,0.0,0.03,,,,[],[],complete
+0.5,0.75,1.0,0.5,0.0,1.0,,museum,planning,Finalize scheduling for the audio guide pilot,Conventional summary,500,4059,498,0.8773,4.32,1,,,[],"[{'source': 'm33', 'kind': 'resolved', 'stage': 'baseline omission'}, {'source': 'm40', 'kind': 'error', 'stage': 'baseline omission'}, {'source': 'm50', 'kind': 'decision', 'stage': 'baseline omission'}]",complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,museum,planning,Finalize scheduling for the audio guide pilot,Vector,500,4059,369,0.9091,407.94,1,0.1667,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,museum,planning,Finalize scheduling for the audio guide pilot,BM25,500,4059,365,0.9101,35.15,1,0.1667,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,museum,planning,Finalize scheduling for the audio guide pilot,Hybrid compact,500,4059,368,0.9093,41.28,1,0.1667,,[],[],complete
+0.5,1.0,1.0,0.5,1.0,0.0,0.0,museum,planning,Finalize scheduling for the audio guide pilot,Hybrid auditable,500,4059,256,0.9369,19.27,1,0.1667,,[],"[{'source': 'm15', 'kind': 'decision', 'stage': 'compression or deduplication'}, {'source': 'm33', 'kind': 'resolved', 'stage': 'compression or deduplication'}, {'source': 'm40', 'kind': 'error', 'stage': 'compression or deduplication'}]",complete
+1.0,0.8571,1.0,1.0,1.0,1.0,,museum,planning,Finalize scheduling for the audio guide pilot,Conventional summary,1000,4059,987,0.7568,5.91,1,,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,museum,planning,Finalize scheduling for the audio guide pilot,Vector,1000,4059,755,0.814,35.67,1,0.1667,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,museum,planning,Finalize scheduling for the audio guide pilot,BM25,1000,4059,758,0.8133,35.8,1,0.1667,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,museum,planning,Finalize scheduling for the audio guide pilot,Hybrid compact,1000,4059,757,0.8135,38.82,1,0.1667,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,museum,planning,Finalize scheduling for the audio guide pilot,Hybrid auditable,1000,4059,502,0.8763,39.14,1,0.1667,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,1.0,,museum,planning,Finalize scheduling for the audio guide pilot,Conventional summary,2000,4059,1067,0.7371,5.85,1,,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,museum,planning,Finalize scheduling for the audio guide pilot,Vector,2000,4059,1519,0.6258,68.03,1,0.1667,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,museum,planning,Finalize scheduling for the audio guide pilot,BM25,2000,4059,1512,0.6275,69.42,1,0.1667,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,museum,planning,Finalize scheduling for the audio guide pilot,Hybrid compact,2000,4059,1517,0.6263,71.76,1,0.1667,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,museum,planning,Finalize scheduling for the audio guide pilot,Hybrid auditable,2000,4059,915,0.7746,76.73,1,0.1667,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,1.0,,museum,planning,Finalize scheduling for the audio guide pilot,Conventional summary,4000,4059,1067,0.7371,5.7,1,,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,museum,planning,Finalize scheduling for the audio guide pilot,Vector,4000,4059,2047,0.4957,91.45,1,0.1667,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,museum,planning,Finalize scheduling for the audio guide pilot,BM25,4000,4059,2047,0.4957,86.17,1,0.1667,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,museum,planning,Finalize scheduling for the audio guide pilot,Hybrid compact,4000,4059,2047,0.4957,98.44,1,0.1667,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,museum,planning,Finalize scheduling for the audio guide pilot,Hybrid auditable,4000,4059,1754,0.5679,104.13,1,0.1667,,[],[],complete
+1.0,0.75,1.0,1.0,1.0,1.0,,clinic,planning,Write a privacy-aware plan for the appointment reminder pilot,Full conversation,,7304,7304,0.0,0.05,,,,[],[],complete
+0.3333,0.6667,1.0,0.5,0.0,1.0,,clinic,planning,Write a privacy-aware plan for the appointment reminder pilot,Conventional summary,500,7304,493,0.9325,7.31,1,,,[],"[{'source': 'm37', 'kind': 'requirement', 'stage': 'baseline omission'}, {'source': 'm51', 'kind': 'resolved', 'stage': 'baseline omission'}, {'source': 'm64', 'kind': 'error', 'stage': 'baseline omission'}, {'source': 'm80', 'kind': 'decision', 'stage': 'baseline omission'}]",complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,clinic,planning,Write a privacy-aware plan for the appointment reminder pilot,Vector,500,7304,372,0.9491,624.2,1,0.3333,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,clinic,planning,Write a privacy-aware plan for the appointment reminder pilot,BM25,500,7304,372,0.9491,72.13,1,0.1667,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,clinic,planning,Write a privacy-aware plan for the appointment reminder pilot,Hybrid compact,500,7304,372,0.9491,77.72,1,0.1667,,[],[],complete
+0.5,1.0,1.0,0.5,1.0,0.0,0.0,clinic,planning,Write a privacy-aware plan for the appointment reminder pilot,Hybrid auditable,500,7304,260,0.9644,34.68,1,0.1667,,[],"[{'source': 'm21', 'kind': 'decision', 'stage': 'compression or deduplication'}, {'source': 'm51', 'kind': 'resolved', 'stage': 'compression or deduplication'}, {'source': 'm64', 'kind': 'error', 'stage': 'compression or deduplication'}]",complete
+0.6667,0.8,1.0,0.5,1.0,1.0,,clinic,planning,Write a privacy-aware plan for the appointment reminder pilot,Conventional summary,1000,7304,995,0.8638,11.84,1,,,[],"[{'source': 'm64', 'kind': 'error', 'stage': 'baseline omission'}, {'source': 'm80', 'kind': 'decision', 'stage': 'baseline omission'}]",complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,clinic,planning,Write a privacy-aware plan for the appointment reminder pilot,Vector,1000,7304,752,0.897,65.63,1,0.3333,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,clinic,planning,Write a privacy-aware plan for the appointment reminder pilot,BM25,1000,7304,739,0.8988,63.93,1,0.1667,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,clinic,planning,Write a privacy-aware plan for the appointment reminder pilot,Hybrid compact,1000,7304,739,0.8988,72.44,1,0.1667,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,clinic,planning,Write a privacy-aware plan for the appointment reminder pilot,Hybrid auditable,1000,7304,490,0.9329,71.95,1,0.1667,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,1.0,,clinic,planning,Write a privacy-aware plan for the appointment reminder pilot,Conventional summary,2000,7304,1795,0.7542,15.22,1,,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,clinic,planning,Write a privacy-aware plan for the appointment reminder pilot,Vector,2000,7304,1514,0.7927,97.01,1,0.3333,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,clinic,planning,Write a privacy-aware plan for the appointment reminder pilot,BM25,2000,7304,1514,0.7927,98.85,1,0.1667,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,clinic,planning,Write a privacy-aware plan for the appointment reminder pilot,Hybrid compact,2000,7304,1510,0.7933,103.58,1,0.1667,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,clinic,planning,Write a privacy-aware plan for the appointment reminder pilot,Hybrid auditable,2000,7304,901,0.8766,120.88,1,0.1667,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,1.0,,clinic,planning,Write a privacy-aware plan for the appointment reminder pilot,Conventional summary,4000,7304,1795,0.7542,16.52,1,,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,clinic,planning,Write a privacy-aware plan for the appointment reminder pilot,Vector,4000,7304,3041,0.5837,196.27,1,0.3333,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,clinic,planning,Write a privacy-aware plan for the appointment reminder pilot,BM25,4000,7304,3022,0.5863,215.31,1,0.1667,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,clinic,planning,Write a privacy-aware plan for the appointment reminder pilot,Hybrid compact,4000,7304,3023,0.5861,203.95,1,0.1667,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,clinic,planning,Write a privacy-aware plan for the appointment reminder pilot,Hybrid auditable,4000,7304,1736,0.7623,209.87,1,0.1667,,[],[],complete
+1.0,0.75,1.0,1.0,1.0,1.0,,warehouse,planning,Plan rollout of inventory verification tablets,Full conversation,,15205,15205,0.0,0.06,,,,[],[],complete
+0.1667,0.5,1.0,0.0,0.0,1.0,,warehouse,planning,Plan rollout of inventory verification tablets,Conventional summary,500,15205,494,0.9675,16.26,1,,,[],"[{'source': 'm39', 'kind': 'decision', 'stage': 'baseline omission'}, {'source': 'm67', 'kind': 'requirement', 'stage': 'baseline omission'}, {'source': 'm96', 'kind': 'resolved', 'stage': 'baseline omission'}, {'source': 'm127', 'kind': 'error', 'stage': 'baseline omission'}, {'source': 'm155', 'kind': 'decision', 'stage': 'baseline omission'}]",complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,warehouse,planning,Plan rollout of inventory verification tablets,Vector,500,15205,378,0.9751,1330.31,1,0.1667,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,warehouse,planning,Plan rollout of inventory verification tablets,BM25,500,15205,370,0.9757,195.97,1,0.1667,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,warehouse,planning,Plan rollout of inventory verification tablets,Hybrid compact,500,15205,377,0.9752,435.26,1,0.1667,,[],[],complete
+0.5,1.0,1.0,0.5,1.0,0.0,0.0,warehouse,planning,Plan rollout of inventory verification tablets,Hybrid auditable,500,15205,251,0.9835,71.5,1,0.1667,,[],"[{'source': 'm39', 'kind': 'decision', 'stage': 'compression or deduplication'}, {'source': 'm96', 'kind': 'resolved', 'stage': 'compression or deduplication'}, {'source': 'm127', 'kind': 'error', 'stage': 'compression or deduplication'}]",complete
+0.3333,0.6667,1.0,0.5,1.0,1.0,,warehouse,planning,Plan rollout of inventory verification tablets,Conventional summary,1000,15205,1000,0.9342,31.76,1,,,[],"[{'source': 'm67', 'kind': 'requirement', 'stage': 'baseline omission'}, {'source': 'm96', 'kind': 'resolved', 'stage': 'baseline omission'}, {'source': 'm127', 'kind': 'error', 'stage': 'baseline omission'}, {'source': 'm155', 'kind': 'decision', 'stage': 'baseline omission'}]",complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,warehouse,planning,Plan rollout of inventory verification tablets,Vector,1000,15205,754,0.9504,113.37,1,0.1667,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,warehouse,planning,Plan rollout of inventory verification tablets,BM25,1000,15205,754,0.9504,118.06,1,0.1667,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,warehouse,planning,Plan rollout of inventory verification tablets,Hybrid compact,1000,15205,755,0.9503,216.31,1,0.1667,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,warehouse,planning,Plan rollout of inventory verification tablets,Hybrid auditable,1000,15205,502,0.967,137.15,1,0.1667,,[],[],complete
+0.6667,0.8,1.0,0.5,1.0,1.0,,warehouse,planning,Plan rollout of inventory verification tablets,Conventional summary,2000,15205,2000,0.8685,55.03,1,,,[],"[{'source': 'm127', 'kind': 'error', 'stage': 'baseline omission'}, {'source': 'm155', 'kind': 'decision', 'stage': 'baseline omission'}]",complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,warehouse,planning,Plan rollout of inventory verification tablets,Vector,2000,15205,1515,0.9004,164.79,1,0.1667,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,warehouse,planning,Plan rollout of inventory verification tablets,BM25,2000,15205,1525,0.8997,158.22,1,0.1667,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,warehouse,planning,Plan rollout of inventory verification tablets,Hybrid compact,2000,15205,1515,0.9004,148.04,1,0.1667,,[],[],complete
+1.0,1.0,1.0,1.0,1.0,0.0,0.0,warehouse,planning,Plan rollout of inventory verification tablets,Hybrid auditable,2000,15205,903,0.9406,222.53,1,0.1667,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,1.0,,warehouse,planning,Plan rollout of inventory verification tablets,Conventional summary,4000,15205,3605,0.7629,71.47,1,,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,warehouse,planning,Plan rollout of inventory verification tablets,Vector,4000,15205,3049,0.7995,327.24,1,0.1667,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,warehouse,planning,Plan rollout of inventory verification tablets,BM25,4000,15205,3042,0.7999,356.43,1,0.1667,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,warehouse,planning,Plan rollout of inventory verification tablets,Hybrid compact,4000,15205,3041,0.8,331.53,1,0.1667,,[],[],complete
+1.0,0.8571,1.0,1.0,1.0,0.0,0.0,warehouse,planning,Plan rollout of inventory verification tablets,Hybrid auditable,4000,15205,1739,0.8856,286.54,1,0.1667,,[],[],complete

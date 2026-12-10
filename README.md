@@ -154,7 +154,7 @@ RELAY_TEST_GROQ=1 .venv/bin/python -m pytest -q tests/test_context_regression.py
 
 The Benchmark Lab displays measured results for the 20-case held-out suite at 500, 1,000, 2,000, and 4,000 tokens. Load the recorded offline report or the partial live Groq pilot, or run and resume the suite from the Lab. Reports include case-level misses, provider consumption and unverified runs. The offline results show an advantage for compact hybrid at 500 tokens against an extractive baseline. The one-case live comparison favored the conventional LLM summary.
 
-See the [methodology, results and failure analysis](docs/LONG_CONTEXT_EVALUATION.md) for reproducible commands. For an authenticated single-user deployment, see [public deployment setup](docs/PUBLIC_DEPLOYMENT.md).
+See the [methodology, results and failure analysis](docs/LONG_CONTEXT_EVALUATION.md) for reproducible commands. The final quality pass compares the frozen and optimized versions without changing the held-out annotations. At 500 tokens the optimized compact hybrid retained all annotated facts on the offline suite and preserved every annotated critical constraint across budgets. The live benchmark remains limited by quota. [Quality pass and paired measurements](docs/CONTEXT_QUALITY.md) For an authenticated single-user deployment, see [public deployment setup](docs/PUBLIC_DEPLOYMENT.md).
 
 ## Tests and benchmarks
 

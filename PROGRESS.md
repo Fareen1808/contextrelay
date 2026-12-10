@@ -57,3 +57,11 @@ The source ZIP lives in the repository's parent directory as `contextrelay-sourc
 - The benchmark exposed a prohibition classification bug and repeated temporal-resolution work. Fixed both and remeasured the offline grid. See [results and failure analysis](docs/LONG_CONTEXT_EVALUATION.md).
 - Added an authenticated TLS proxy configuration for an operator-managed public host. No internet-facing deployment was made.
 - Verified all 55 backend tests, including opt-in Groq and neural tests, both frontend unit tests and all three Chrome smoke tests. Also checked the Benchmark Lab's measured report, budget chart, and CSV download, and validated the Compose configuration.
+
+## Final context quality freeze
+
+- Traced retained and omitted facts on the development fixtures. Fixed pre-packing loss of verified resolutions and budget displacement of current decisions and unresolved technical state.
+- Added overlapping long-turn and encoder windows, deeper grounded retrieval, exact technical deduplication, and a shorter compact format. Preserved auditable exports, source evidence, and mandatory-budget warnings.
+- Re-ran all 420 offline rows against the unchanged, previously inspected held-out corpus. Compact hybrid recall rose from 53.33% to 100% at 500 tokens while average export size fell from 394.4 to 371.85 tokens. Critical constraint retention and budget compliance remained at 100% at every tested budget. Raw chunk Recall@12 decreased.
+- Added opt-in grounded synthesis by record ID. A live development probe preserved recall, added 1,251 reported provider tokens, and used two more receiving tokens than deterministic packing. Deployment defaults remain deterministic.
+- The live quality pilot reused existing caches and completed all six methods on billing and SQL interview preparation. Groq returned HTTP 429 on research QA. The report has 12 measured rows, one failed row, and 107 unverified rows. Provider fallbacks are excluded from measured live rows. [Final measurements and analysis](docs/CONTEXT_QUALITY.md)
