@@ -11,6 +11,7 @@ import { ImportPage } from "./import-page";
 import { GeneratePage, InspectorPage } from "./generate-page";
 import { SettingsPage } from "./settings-page";
 import { BenchmarkPage } from "./benchmark-page";
+import { Brand } from "./brand";
 
 const navigation = [
   { path: "workspace", title: "Overview", icon: LayoutGrid },
@@ -69,7 +70,7 @@ export function Workspace({ section, conversation, packageId }: { section: Secti
   const page = navigation.find((item) => item.path === section)!;
   return <div className="workspace">
     <aside className="sidebar">
-      <Link href="/" className="brand"><span className="brand-icon"><Layers3 size={19}/></span>ContextRelay</Link>
+      <Brand/>
       <span className="nav-label">WORKSPACE</span>
       <nav aria-label="Workspace">{navigation.map(({ path, title, icon: Icon }) =>
         <Link key={path} href={"/" + path} className={section === path ? "current" : ""} aria-current={section === path ? "page" : undefined}><Icon size={17}/><span>{title}</span></Link>)}</nav>
