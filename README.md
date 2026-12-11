@@ -1,6 +1,7 @@
 # ContextRelay
 
 **Switch your AI, not your context.**
+https://contextrelay-kappa.vercel.app/
 
 ContextRelay is a task-aware context transfer tool for AI conversations. Instead of pasting an entire conversation into a new assistant, it generates a structured, token-budgeted context package containing the relevant requirements, technical decisions, unresolved issues, and supporting evidence.
 
