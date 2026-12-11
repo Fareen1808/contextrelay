@@ -4,7 +4,7 @@ export class ApiError extends Error {
   }
 }
 
-let openingSession: Promise<void> | undefined;
+let openingSession: Promise<boolean> | undefined;
 
 async function request(path: string, init?: RequestInit): Promise<Response> {
   const headers = new Headers(init?.headers);
@@ -15,11 +15,20 @@ async function request(path: string, init?: RequestInit): Promise<Response> {
   if (response.status !== 401 || response.headers.get("X-Relay-Session") !== "required") return response;
   openingSession ??= fetch("/api/v1/session", { method: "POST", headers: { "X-Relay-Request": "1" }, cache: "no-store" })
     .then(async (session) => {
-      if (!session.ok) throw new ApiError((await session.json().catch(() => null))?.detail ?? "Could not start a demo session.", null);
+      const result = await session.json().catch(() => null);
+      if (!session.ok) throw new ApiError(result?.detail ?? "Could not start a demo session.", null);
+      return result?.reset === true;
     })
     .finally(() => { openingSession = undefined; });
-  await openingSession;
-  return send();
+  const reset = await openingSession;
+  if (reset && init?.method && init.method !== "GET") {
+    throw new ApiError("The temporary session expired or the backend restarted. Reload the workspace before retrying.", null);
+  }
+  const retried = await send();
+  if (reset && retried.status === 404) {
+    throw new ApiError("The temporary session expired or the backend restarted. Reload the workspace to start again.", null);
+  }
+  return retried;
 }
 
 export async function api<T>(path: string, init?: RequestInit): Promise<T> {

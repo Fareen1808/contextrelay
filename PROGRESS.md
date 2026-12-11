@@ -73,3 +73,10 @@ The source ZIP lives in the repository's parent directory as `contextrelay-sourc
 - Added persistent demo request limits and Groq reservations, same-origin mutation checks, and measured-report access without public benchmark execution.
 - Added a two-host Caddy and Compose setup with a separate authenticated private workspace, backend-only credentials, and optional Chromium. See [deployment commands and smoke tests](docs/PUBLIC_DEPLOYMENT.md).
 - Verified 66 backend tests including live Groq and neural retrieval, frontend regressions and a standalone local HTTPS demo/private smoke test. Docker Compose and Caddy configuration validation passed. The hosted deployment is pending.
+
+
+## Free portfolio deployment
+
+- Added a Render Free backend image and Vercel Hobby same-origin proxy, separate from the full Compose deployment.
+- Verified Linux amd64 Docker peaks of 159.0 MiB for BM25 and 255.8 MiB for quantized MiniLM ONNX with FAISS against a 512 MiB cap and no swap. The hosted profile defaults to BM25 and supports hybrid as an opt-in.
+- Verified live Groq extraction in the hosted profile with a synthetic fixture. The [free deployment guide](docs/FREE_HOSTING.md) covers dashboard setup, temporary storage, runtime limits, and smoke tests.

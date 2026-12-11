@@ -5,11 +5,11 @@ import { Save } from "lucide-react";
 import type { BackendSettings, Preferences, Weights } from "@/lib/types";
 import { Notice } from "./ui";
 
-export function RetrievalControls({ value, change, rerank, maxTopK = 100 }: { value: Preferences; change: (value: Preferences) => void; rerank?: string | null; maxTopK?: number }) {
+export function RetrievalControls({ value, change, rerank, maxTopK = 100, neural = true }: { value: Preferences; change: (value: Preferences) => void; rerank?: string | null; maxTopK?: number; neural?: boolean }) {
   return <>
     <label>Retrieval strategy<select value={value.strategy} onChange={(event) => change({ ...value, strategy: event.target.value as Preferences["strategy"] })}>
-      <option value="bm25">BM25 · keyword search</option><option value="vector">Vector · neural similarity</option>
-      <option value="hybrid">Hybrid · vector + BM25</option><option value="rerank" disabled={!rerank}>Hybrid + cross-encoder</option></select></label>
+      <option value="bm25">BM25 · keyword search</option><option value="vector" disabled={!neural}>Vector · neural similarity</option>
+      <option value="hybrid" disabled={!neural}>Hybrid · vector + BM25</option><option value="rerank" disabled={!rerank}>Hybrid + cross-encoder</option></select></label>
     <label>Chunking<select value={value.chunking} onChange={(event) => change({ ...value, chunking: event.target.value as Preferences["chunking"] })}>
       <option value="turn">Conversation turns</option><option value="fixed">Fixed tokens</option><option value="sliding">Sliding window</option></select></label>
     <div className="form-grid">
@@ -38,11 +38,11 @@ export function SettingsPage({ preferences, settings, onSave }: { preferences: P
     <form className="form" onSubmit={(event) => { event.preventDefault(); onSave(value); }}>
       <div className="dashboard-grid">
         <section className="panel padded form"><h2>Models and privacy</h2><ProviderControls value={value} change={setValue} settings={settings}/>
-          <label>Embedding model<input value={settings?.embedding_model ?? "Unavailable"} readOnly/></label>
+          <label>Embedding model<input value={settings?.embedding_model ?? "BM25 only"} readOnly/></label>
           <small className="muted">Set RELAY_EMBEDDING_MODEL on the backend, then restart it to change models.</small>
           <label className="checkbox"><input type="checkbox" checked={value.redact} onChange={(event) => setValue({ ...value, redact: event.target.checked })}/> Redact sensitive information by default</label>
           <Notice>{settings?.demo ? "Groq receives transcript chunks only after you approve a live run. If Groq is unavailable or a quota is reached, the demo uses local extraction. Browser-based link importing is " + (settings.browser_import ? "enabled." : "disabled.") : "Gemini and Groq receive transcript chunks for extraction after you approve each run. Provider credentials stay on the backend."}</Notice></section>
-        <section className="panel padded form"><h2>Retrieval and appearance</h2><RetrievalControls value={value} change={setValue} rerank={settings?.rerank_model} maxTopK={settings?.demo ? 24 : 100}/>
+        <section className="panel padded form"><h2>Retrieval and appearance</h2><RetrievalControls value={value} change={setValue} rerank={settings?.rerank_model} maxTopK={settings?.demo ? 24 : 100} neural={settings?.neural_retrieval}/>
           <label>Default token budget<input type="number" min={64} max={settings?.demo ? 8000 : 64000} value={value.budget} onChange={(event) => setValue({ ...value, budget: Number(event.target.value) })}/></label>
           <label>Theme<select value={value.theme} onChange={(event) => setValue({ ...value, theme: event.target.value as Preferences["theme"] })}><option value="light">Light</option><option value="dark">Dark</option></select></label>
         </section>

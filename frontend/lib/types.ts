@@ -30,7 +30,7 @@ export type ExecutionDiagnostics = {
   requested_provider: Provider; executed_provider: Provider; executed_model: string | null;
   fallback_occurred: boolean; fallback_reason: string | null; llm_latency_ms: number;
   token_usage: Partial<Record<"input_tokens" | "output_tokens" | "total_tokens", number>> | null;
-  retrieval_strategy: Strategy; embedding_backend: string | null; cache_hit: boolean; request_count?: number;
+  retrieval_strategy: Strategy; requested_retrieval_strategy?: Strategy; retrieval_fallback_reason?: string; embedding_backend: string | null; cache_hit: boolean; request_count?: number;
   synthesis?: {
     applied: boolean; reason: string | null; latency_ms: number; request_count: number;
     token_usage: { total_tokens?: number } | null;
@@ -47,8 +47,8 @@ export type Preferences = {
   overlap: number; top_k: number; budget: number; redact: boolean; theme: "light" | "dark"; weights: Weights;
 };
 export type BackendSettings = {
-  demo?: boolean; browser_import?: boolean;
-  embedding_model: string; rerank_model: string | null; tokenizer: string;
+  demo?: boolean; browser_import?: boolean; ephemeral_host?: boolean; neural_retrieval?: boolean;
+  embedding_model: string | null; rerank_model: string | null; tokenizer: string;
   providers: Record<Exclude<Provider, "offline">, { key_configured: boolean; model: string }>;
 };
 export type EvaluationIssue = { case_id: string; method: string; budget: number | null; reason: string; stage?: string };

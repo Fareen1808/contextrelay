@@ -84,6 +84,7 @@ export function GeneratePage({ initialConversation, conversations, preferences, 
 
   return <>
     <div className="page-heading"><div><h1>Generate context</h1><p>Choose the next task and trace the resulting context to its original messages.</p></div></div>
+    {settings?.ephemeral_host && <Notice>The free backend can take about a minute to wake. Conversations and packages disappear when it restarts. {settings.neural_retrieval ? "Hybrid retrieval can fall back to BM25." : "This demo uses BM25 keyword retrieval."} Download any results you want to keep.</Notice>}
     {settings?.demo && <Notice>This temporary demo starts with synthetic conversations. Avoid importing sensitive data. Live Groq extraction sends transcript chunks after you approve it and may fall back to local extraction.</Notice>}
     {error && <Notice error>{error}</Notice>}
     {!conversations.length ? <section className="panel"><Blank title="Import a conversation to get started"><Link href="/import" className="button primary">Import conversation</Link></Blank></section> :
@@ -98,7 +99,7 @@ export function GeneratePage({ initialConversation, conversations, preferences, 
             }}>{[1000, 2000, 4000, 8000].map((budget) => <option key={budget} value={budget}>{budget.toLocaleString()} tokens</option>)}<option value="custom">Custom budget</option></select></label>
             {customBudget && <label>Custom token budget<input type="number" min={64} max={settings?.demo ? 8000 : 64000} {...register("budget", { valueAsNumber: true })}/>{errors.budget && <small className="danger">{errors.budget.message}</small>}</label>}
             <details className="form-details"><summary>Advanced configuration</summary><div className="form">
-              <RetrievalControls value={config} change={setConfig} rerank={settings?.rerank_model} maxTopK={settings?.demo ? 24 : 100}/><ProviderControls value={config} change={setConfig} settings={settings}/>
+              <RetrievalControls value={config} change={setConfig} rerank={settings?.rerank_model} maxTopK={settings?.demo ? 24 : 100} neural={settings?.neural_retrieval}/><ProviderControls value={config} change={setConfig} settings={settings}/>
               <label className="checkbox"><input type="checkbox" checked={config.redact} onChange={(event) => setConfig({ ...config, redact: event.target.checked })}/> Redact detected sensitive text</label>
               <label className="checkbox"><input type="checkbox" checked={detailedProvenance} onChange={(event) => setDetailedProvenance(event.target.checked)}/> Include source quotes and decision history in export</label>
               {canSynthesize && <label className="checkbox"><input type="checkbox" checked={synthesis} onChange={(event) => setSynthesis(event.target.checked)}/> Reorder optional records with one additional LLM pass</label>}
@@ -151,7 +152,7 @@ function RunDiagnostics({ diagnostics }: { diagnostics: NonNullable<ContextPacka
         <dt>Fallback</dt><dd>{diagnostics.fallback_occurred ? "Yes" : "No"}</dd>
         <dt>LLM latency</dt><dd>{diagnostics.llm_latency_ms} ms</dd>
         <dt>LLM tokens (input / output / total)</dt><dd>{usage ? [usage.input_tokens, usage.output_tokens, usage.total_tokens].map(value).join(" / ") : "Unavailable"}</dd>
-        <dt>Retrieval strategy</dt><dd>{diagnostics.retrieval_strategy.toUpperCase()}</dd>
+        <dt>Retrieval strategy</dt><dd>{diagnostics.retrieval_strategy.toUpperCase()}{diagnostics.retrieval_fallback_reason && " · " + diagnostics.retrieval_fallback_reason}</dd>
         <dt>Embedding backend</dt><dd>{diagnostics.embedding_backend ?? "None"}</dd>
         <dt>Extraction cache</dt><dd>{diagnostics.cache_hit ? "Hit" : "Miss"}</dd>
         {diagnostics.synthesis && <>
