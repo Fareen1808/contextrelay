@@ -73,7 +73,7 @@ export function Workspace({ section, conversation, packageId }: { section: Secti
       <span className="nav-label">WORKSPACE</span>
       <nav aria-label="Workspace">{navigation.map(({ path, title, icon: Icon }) =>
         <Link key={path} href={"/" + path} className={section === path ? "current" : ""} aria-current={section === path ? "page" : undefined}><Icon size={17}/><span>{title}</span></Link>)}</nav>
-      <div className="sidebar-footer"><span className="dot"/> Local workspace</div>
+      <div className="sidebar-footer"><span className="dot"/> {settings?.demo ? "Public demo" : settings ? "Local workspace" : "Workspace"}</div>
     </aside>
     <div className="work-area">
       <header className="topbar"><span><page.icon size={16}/>{page.title}</span><button className="icon-button" aria-label="Toggle color theme" onClick={() => save({ ...preferences, theme: preferences.theme === "light" ? "dark" : "light" })}>{preferences.theme === "light" ? <Moon size={18}/> : <Sun size={18}/>}</button></header>

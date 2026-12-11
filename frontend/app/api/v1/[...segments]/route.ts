@@ -79,9 +79,6 @@ async function proxy(request: Request, route: { params: Promise<{ segments: stri
     }
     headers.set("Origin", frontend);
     headers.set("X-Relay-Request", "1");
-    if (request.body && request.headers.get("content-type")?.split(";")[0] !== "application/json") {
-      return failure(415, "Use a JSON request body.");
-    }
     try {
       body = await readBounded(request.body, REQUEST_LIMIT);
     } catch (error) {
@@ -89,8 +86,12 @@ async function proxy(request: Request, route: { params: Promise<{ segments: stri
         ? failure(413, "The hosted request body is too large.")
         : failure(400, "The request body could not be read.");
     }
-    if (body.length) headers.set("Content-Type", "application/json");
-    else body = undefined;
+    if (body.length) {
+      if (request.headers.get("content-type")?.split(";")[0].trim().toLowerCase() !== "application/json") {
+        return failure(415, "Use a JSON request body.");
+      }
+      headers.set("Content-Type", "application/json");
+    } else body = undefined;
   }
 
   const target = backend + "/api/v1/" + segments.join("/") + url.search;
