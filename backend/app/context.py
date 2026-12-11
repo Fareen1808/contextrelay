@@ -6,7 +6,7 @@ from typing import Literal
 
 from pydantic import BaseModel, Field, model_validator
 
-from .extract import AFFIRM, CHANGE, CORRECTION, DECLINE, IDENTIFIERS, PROHIBITION, REJECTION, VERSION, Record, build_records, provider_settings, redact
+from .extract import AFFIRM, CHANGE, CORRECTION, DECLINE, IDENTIFIERS, PROHIBITION, REJECTION, VERSION, QuotaStop, Record, build_records, provider_settings, redact
 from .ingest import Message
 from .retrieval import chunks, retrieve, terms
 from .tokens import count
@@ -302,7 +302,8 @@ def prepare(messages, options, diagnostics=None):
         try:
             records = build_records(messages, provider, model, diagnostics)
         except RuntimeError as error:
-            if provider == "offline" or not str(error).startswith(f"{provider} extraction failed after two attempts:"):
+            if provider == "offline" or not (isinstance(error, QuotaStop) or
+                    str(error).startswith(f"{provider} extraction failed after two attempts:")):
                 raise
             diagnostics["fallback_reason"] = str(error)
             provider = "offline"

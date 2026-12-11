@@ -163,21 +163,25 @@ def retry_delay(error, attempt):
 
 
 def provider_post(url, headers, body, diagnostics):
+    deadline = (diagnostics or {}).get("_deadline")
     for attempt in range(3):
+        timeout = min(12, deadline - perf_counter()) if deadline else 45
+        if timeout <= 0:
+            raise QuotaStop("Public demo provider time limit reached.")
         if diagnostics is not None:
             gate = diagnostics.get("_reserve_request")
             if gate:
                 gate(body)
             diagnostics["request_count"] = diagnostics.get("request_count", 0) + 1
         try:
-            response = httpx.post(url, headers=headers, json=body, timeout=45)
+            response = httpx.post(url, headers=headers, json=body, timeout=timeout)
             response.raise_for_status()
             return response.json()
         except httpx.HTTPStatusError as error:
             if error.response.status_code not in {429, 502, 503, 504} or attempt == 2:
                 raise
             delay = retry_delay(error, attempt)
-            if delay > 15:
+            if delay > 15 or (deadline and perf_counter() + delay >= deadline):
                 raise
             sleep(delay)
 

@@ -2,7 +2,6 @@
 
 import ipaddress
 import json
-import os
 import re
 import socket
 from functools import lru_cache
@@ -14,6 +13,7 @@ import httpx
 
 from bs4 import BeautifulSoup
 
+from .demo import browser_enabled
 from .ingest import parse_conversation
 from .share_browser import browser_page
 from .share_transcript import Transcript, parse_octane
@@ -318,7 +318,7 @@ def fetch_share(key):
         except ShareError as error:
             if error.status != 422 or "<html" not in page.lower():
                 raise
-            if os.getenv("RELAY_SHARE_BROWSER", "1") == "0":
+            if not browser_enabled():
                 raise ShareError(422, "The HTTP response contained no readable transcript and browser import is disabled.") from None
             if re.search(r"""(?:id=["']challenge-form["']|cf-turnstile|g-recaptcha)""", page, re.I):
                 raise ShareError(404, "The share requires a browser verification or sign-in.") from None

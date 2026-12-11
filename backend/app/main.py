@@ -1,22 +1,28 @@
+import asyncio
 import json
 import os
 import shutil
-from contextlib import asynccontextmanager
+from contextlib import asynccontextmanager, suppress
 from datetime import datetime, timezone
 from hashlib import sha256
 from pathlib import Path
 from threading import RLock
 from time import perf_counter
 from typing import Literal
+from urllib.parse import urlsplit
 from uuid import uuid4
 
 import httpx
 from dotenv import load_dotenv
 
 ROOT = Path(__file__).resolve().parents[2]
-load_dotenv(ROOT / ".env")
+if not os.getenv("RELAY_MODE"):
+    load_dotenv(ROOT / ".env")
 
 from fastapi import Depends, FastAPI, HTTPException, Response
+from fastapi.exception_handlers import request_validation_exception_handler
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field, ValidationError
 from sqlalchemy import or_, select
@@ -24,6 +30,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from .context import Options, export_counts, generate, prepare, render, resolve
+from .demo import REPORTS, Demo, DeploymentBoundary, browser_enabled, enabled, sweep_periodically
 from .extract import Record, provider_settings, redact, verify
 from .ingest import Message, parse
 from .shared_import import ShareError, fetch_share, share_id
@@ -36,15 +43,60 @@ EMBEDDING = os.getenv("RELAY_EMBEDDING_MODEL", "sentence-transformers/all-MiniLM
 RERANKER = os.getenv("RELAY_RERANK_MODEL", "")
 
 
+def seed_demo(engine):
+    fixtures = [
+        ("Atlas release dashboard", (ROOT / "datasets/samples/conversation.md").read_text()),
+        ("Trailhead reservation API", """User: Build a reservation API for a fictional park.
+Assistant: PostgreSQL can enforce one reservation per time slot.
+User: Use PostgreSQL. Keep all reservation times in UTC and never collect payment details.
+User: Creating reservations is implemented. Duplicate requests currently return HTTP 500.
+Assistant: Investigate the unique constraint and map duplicate reservations to HTTP 409."""),
+    ]
+    with Session(engine) as db:
+        for title, text in fixtures:
+            messages, branches, documents = parse(text, "text", 0, None)
+            data = conversation_data(messages, title, False, True, branches, documents)
+            db.add(Conversation(id=data["id"], data=data))
+        db.commit()
+
+
 @asynccontextmanager
-async def startup(_):
-    Base.metadata.create_all(engine)
-    yield
+async def startup(app):
+    if deployed:
+        origin = urlsplit(os.getenv("RELAY_WEB_ORIGIN", ""))
+        if origin.scheme != "https" or not origin.hostname or origin.username or origin.path or origin.query or origin.fragment:
+            raise RuntimeError("Set RELAY_WEB_ORIGIN to the exact HTTPS workspace origin.")
+    if enabled():
+        app.state.demo = Demo(DATA / "sessions")
+        app.state.demo.sweep()
+        sweeper = asyncio.create_task(sweep_periodically(app.state.demo))
+        try:
+            yield
+        finally:
+            sweeper.cancel()
+            with suppress(asyncio.CancelledError):
+                await sweeper
+    else:
+        Base.metadata.create_all(engine)
+        yield
 
 
-app = FastAPI(title="ContextRelay", version="1.0.0", lifespan=startup)
-app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:3000", "http://127.0.0.1:3000"],
-                   allow_methods=["GET", "POST", "PATCH", "DELETE"], allow_headers=["Content-Type"])
+deployed = os.getenv("RELAY_MODE") in {"demo", "private"}
+app = FastAPI(title="ContextRelay", version="1.0.0", lifespan=startup, redirect_slashes=not deployed,
+              docs_url=None if deployed else "/docs", redoc_url=None if deployed else "/redoc",
+              openapi_url=None if deployed else "/openapi.json")
+if not deployed:
+    app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:3000", "http://127.0.0.1:3000"],
+                       allow_methods=["GET", "POST", "PATCH", "DELETE"], allow_headers=["Content-Type", "X-Relay-Request"])
+app.add_middleware(DeploymentBoundary, seed=seed_demo)
+
+
+@app.exception_handler(RequestValidationError)
+async def invalid_request(request, error):
+    if enabled() or deployed:
+        details = [{"loc": item["loc"], "msg": item["msg"]} for item in error.errors()]
+        return JSONResponse({"detail": details}, status_code=422)
+    return await request_validation_exception_handler(request, error)
 
 
 class ImportRequest(BaseModel):
@@ -112,8 +164,10 @@ def health():
 @app.get(API + "/settings")
 def settings():
     return {
-        "embedding_model": EMBEDDING, "rerank_model": RERANKER or None,
-        "providers": {name: {"key_configured": bool(key), "model": model}
+        "demo": enabled(), "browser_import": browser_enabled(),
+        "embedding_model": EMBEDDING, "rerank_model": RERANKER if not enabled() and RERANKER else None,
+        "providers": {name: {"key_configured": bool(key) and (not enabled() or name == "groq"),
+                             "model": model if not enabled() or name == "groq" else ""}
                       for name in ("gemini", "groq") for key, model in [provider_settings(name)]},
         "tokenizer": "cl100k_base (estimate for other tokenizers)",
         "defaults": {"budget": 2000, **Options().model_dump()},
@@ -127,15 +181,23 @@ def sample():
 
 @app.post(API + "/conversations/import")
 def import_conversation(request: ImportRequest, db: Session = Depends(session)):
+    if enabled() and len(request.text) > 60_000:
+        raise HTTPException(413, "Demo conversations are limited to 60,000 characters.")
     try:
         messages, branches, documents = parse(request.text, request.kind, request.document, request.branch)
     except (ValueError, TypeError, RecursionError) as error:
         raise HTTPException(422, "Invalid conversation structure" if isinstance(error, ValidationError) else str(error)) from None
+    check_demo_messages(messages)
     data = conversation_data(messages, request.title, request.preview, request.redact, branches, documents)
     if not request.preview:
         db.add(Conversation(id=data["id"], data=data))
         db.commit()
     return data
+
+
+def check_demo_messages(messages):
+    if enabled() and (len(messages) > 150 or sum(len(message.content) for message in messages) > 60_000):
+        raise HTTPException(413, "Demo conversations are limited to 150 messages and 60,000 characters.")
 
 
 def redact_metadata(value):
@@ -180,6 +242,7 @@ def import_link(request: LinkImportRequest, db: Session = Depends(session)):
         detail = {"message": str(error), "diagnostics": error.diagnostics} if hasattr(error, "diagnostics") else str(error)
         raise HTTPException(error.status, detail) from None
 
+    check_demo_messages(messages)
     transcript = [(message.role, message.content) for message in messages]
     fingerprint = sha256(json.dumps(transcript, ensure_ascii=False).encode()).hexdigest()
     digest = sha256(json.dumps([key, title, [message.model_dump() for message in messages], request.redact],
@@ -218,7 +281,7 @@ def delete_conversation(key: str, db: Session = Depends(session)):
     with LOCK:
         db.delete(found(db, Conversation, key))
         db.commit()
-        directory = DATA / "indexes" / key
+        directory = db.info["directory"] / "indexes" / key
         if directory.exists():
             shutil.rmtree(directory)
     return Response(status_code=204)
@@ -245,7 +308,14 @@ def get_records(row, options, db):
         entry = cache[cache_key]
         diagnostics.update(executed_provider=options.provider, executed_model=entry["model"])
         return messages, [Record.model_validate(value) for value in entry["records"]], diagnostics
-    messages, records = prepare(messages, options, diagnostics)
+    demo = db.info.get("demo")
+    if demo is not None and options.provider == "groq":
+        diagnostics.update(_reserve_request=demo.reserve_provider, _output_limit=1024, _deadline=perf_counter() + 50)
+    try:
+        messages, records = prepare(messages, options, diagnostics)
+    finally:
+        for field in ("_reserve_request", "_output_limit", "_deadline"):
+            diagnostics.pop(field, None)
     if not diagnostics["fallback_occurred"]:
         cache = {**cache, cache_key: {"model": diagnostics["executed_model"],
                                       "records": [record.model_dump() for record in records]}}
@@ -255,11 +325,17 @@ def get_records(row, options, db):
 
 
 def run_pipeline(row, task, budget, options, db):
+    if enabled():
+        if options.synthesis or options.provider == "gemini" or options.strategy == "rerank":
+            raise HTTPException(403, "This setting is available in the private workspace.")
+        if budget > 8000 or options.top_k > 24:
+            raise HTTPException(422, "The demo supports up to 8,000 output tokens and retrieval depth 24.")
+        options = options.model_copy(update={"model": ""})
     if options.strategy == "rerank" and not RERANKER:
         raise HTTPException(422, "Set RELAY_RERANK_MODEL before using reranking")
     try:
         messages, records, diagnostics = get_records(row, options, db)
-        result = generate(task, messages, records, budget, options, DATA / "indexes" / row.id, EMBEDDING, RERANKER, diagnostics)
+        result = generate(task, messages, records, budget, options, db.info["directory"] / "indexes" / row.id, EMBEDDING, RERANKER, diagnostics)
         return (*result, diagnostics)
     except (ImportError, OSError):
         raise HTTPException(503, "Neural model unavailable. Install requirements-neural.txt and cache the configured model, or select BM25.") from None
@@ -287,6 +363,8 @@ def records(key: str, db: Session = Depends(session)):
 @app.post(API + "/context/generate", status_code=201)
 def create_context(request: GenerateRequest, db: Session = Depends(session)):
     started = perf_counter()
+    if enabled():
+        request.options = request.options.model_copy(update={"model": ""})
     task = redact(request.task.strip()) if request.options.redact else request.task.strip()
     if len(task) < 3:
         raise HTTPException(422, "Enter a next task with at least three characters")
@@ -398,6 +476,8 @@ class EvaluationRequest(BaseModel):
 
 @app.post(API + "/evaluation/run", status_code=201)
 def evaluate(request: EvaluationRequest, db: Session = Depends(session)):
+    if enabled():
+        raise HTTPException(403, "Benchmark execution requires the private workspace.")
     from .evaluation import run_evaluation
     from .long_evaluation import BUDGETS, run_long
 
@@ -427,10 +507,12 @@ def get_evaluation(key: str, db: Session = Depends(session)):
 
 
 def evaluation_data(db, key):
-    if key in {"long-offline", "long-groq", "long-quality-offline", "long-quality-groq"}:
+    if key in REPORTS:
         report = ROOT / "datasets/reports" / (key + ".json")
         if report.exists():
             return {"id": key, **json.loads(report.read_text())}
+    if enabled():
+        raise HTTPException(404, "Report not found")
     return found(db, Evaluation, key).data
 
 
