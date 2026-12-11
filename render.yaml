@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: contextrelay-demo
+    runtime: docker
+    plan: free
+    region: virginia
+    dockerfilePath: ./backend/Dockerfile.render
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      - key: RELAY_WEB_ORIGIN
+        sync: false
+      - key: RELAY_PROXY_KEY
+        sync: false
+      - key: RELAY_DEMO_MAX_SESSIONS
+        value: "40"
+      - key: RELAY_DEMO_PROVIDER_REQUESTS
+        value: "30"
+      - key: RELAY_DEMO_PROVIDER_TOKENS
+        value: "100000"

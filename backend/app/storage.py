@@ -5,6 +5,8 @@ from fastapi import Request
 from sqlalchemy import JSON, ForeignKey, String, create_engine, event
 from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column
 
+from .hosted import hosted
+
 DATA = Path(os.getenv("RELAY_DATA_DIR", "data")).resolve()
 DATA.mkdir(mode=0o700, parents=True, exist_ok=True)
 
@@ -54,7 +56,7 @@ class Evaluation(Base):
 
 def session(request: Request):
     directory = getattr(request.state, "directory", None)
-    if directory is None and os.getenv("RELAY_MODE") == "demo":
+    if directory is None and (hosted() or os.getenv("RELAY_MODE") == "demo"):
         # The only handlers allowed without a session serve static measured reports.
         yield None
         return

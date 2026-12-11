@@ -16,6 +16,7 @@ from starlette.requests import Request
 from starlette.responses import JSONResponse
 
 from .extract import QuotaStop
+from .hosted import MAX_BODY_BYTES, authenticated_proxy, hosted
 from .storage import Base, DATA, database
 
 COOKIE = "__Host-contextrelay"
@@ -25,11 +26,11 @@ REPORTS = {"long-offline", "long-groq", "long-quality-offline", "long-quality-gr
 
 
 def enabled():
-    return os.getenv("RELAY_MODE") == "demo"
+    return hosted() or os.getenv("RELAY_MODE") == "demo"
 
 
 def browser_enabled():
-    return os.getenv("RELAY_SHARE_BROWSER", "0" if enabled() else "1").lower() in {"1", "true"}
+    return not hosted() and os.getenv("RELAY_SHARE_BROWSER", "0" if enabled() else "1").lower() in {"1", "true"}
 
 
 def setting(name, default):
@@ -148,7 +149,7 @@ async def sweep_periodically(demo):
 
 
 def client_key(scope, headers):
-    value = headers.get("x-relay-client-ip") if os.getenv("RELAY_TRUST_EDGE") == "1" else None
+    value = headers.get("x-relay-client-ip") if hosted() or os.getenv("RELAY_TRUST_EDGE") == "1" else None
     try:
         address = ipaddress.ip_address(value or (scope.get("client") or ("0.0.0.0",))[0])
         if address.version == 6:
@@ -177,6 +178,9 @@ class DeploymentBoundary:
         async def reject(status, detail, **extra):
             await JSONResponse({"detail": detail}, status, headers={**response_headers, **extra})(scope, receive, send)
 
+        if hosted() and not authenticated_proxy(headers):
+            await reject(403, "Use the public ContextRelay workspace.")
+            return
         if production and method in WRITE:
             origin = os.getenv("RELAY_WEB_ORIGIN")
             if (not origin or headers.getlist("origin") != [origin]
@@ -190,7 +194,7 @@ class DeploymentBoundary:
             await send(message)
 
         async def read_body():
-            limit = 524_288 if public else 10_485_760
+            limit = MAX_BODY_BYTES if hosted() else 524_288 if public else 10_485_760
             payload = bytearray()
             async with asyncio.timeout(10):
                 while True:
@@ -230,8 +234,8 @@ class DeploymentBoundary:
             await dispatch()
             return
         demo = scope["app"].state.demo
-        token = Request(scope).cookies.get(COOKIE)
-        directory = demo.acquire(token)
+        token_before = Request(scope).cookies.get(COOKIE)
+        directory = demo.acquire(token_before)
         ip = client_key(scope, headers)
         try:
             if path == API + "/session" and method == "POST":
@@ -240,7 +244,7 @@ class DeploymentBoundary:
                 elif not demo.allow("session", ip) or not (token := await asyncio.to_thread(demo.create, self.seed)):
                     await reject(429, "Demo session capacity reached. Try again later.")
                 else:
-                    response = JSONResponse({"mode": "demo"}, headers=response_headers)
+                    response = JSONResponse({"mode": "demo", "reset": bool(token_before)}, headers=response_headers)
                     response.set_cookie(COOKIE, token, max_age=demo.ttl, secure=True, httponly=True, samesite="strict")
                     await response(scope, receive, send)
                 return

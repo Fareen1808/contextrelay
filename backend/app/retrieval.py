@@ -132,11 +132,22 @@ def embedding_vectors(model, texts):
 
 
 def vector_search(texts, query, model_name, directory: Path, namespace, top_k):
-    # Initialize PyTorch first to avoid a native OpenMP collision on macOS.
-    model = embedding_model(model_name)
+    onnx = model_name == "onnx-minilm-l6-v2"
+    if onnx:
+        from .onnx_embeddings import model as onnx_model
+
+        model = onnx_model()
+        encode = model.encode
+    else:
+        # Initialize PyTorch first to avoid a native OpenMP collision on macOS.
+        model = embedding_model(model_name)
+
+        def encode(items):
+            return embedding_vectors(model, items)
+
     import faiss
 
-    if sys.platform == "darwin":
+    if onnx or sys.platform == "darwin":
         faiss.omp_set_num_threads(1)
     directory.mkdir(parents=True, exist_ok=True)
     identity = hashlib.sha256(json.dumps(["windowed-v1", model_name, model.max_seq_length, texts]).encode()).hexdigest()
@@ -144,10 +155,7 @@ def vector_search(texts, query, model_name, directory: Path, namespace, top_k):
     if filename.exists():
         index = faiss.read_index(str(filename))
     else:
-        from langchain_core.documents import Document
-
-        documents = [Document(page_content=text) for text in texts]
-        vectors = embedding_vectors(model, [document.page_content for document in documents])
+        vectors = encode(texts)
         index = faiss.IndexFlatIP(vectors.shape[1])
         index.add(vectors)
         with NamedTemporaryFile(dir=directory, delete=False) as temporary:
@@ -157,7 +165,7 @@ def vector_search(texts, query, model_name, directory: Path, namespace, top_k):
             staged.replace(filename)
         finally:
             staged.unlink(missing_ok=True)
-    vector = embedding_vectors(model, [query])
+    vector = encode([query])
     scores, ids = index.search(vector, min(top_k, len(texts)))
     return {int(i): float(score) for i, score in zip(ids[0], scores[0]) if i >= 0}, index
 

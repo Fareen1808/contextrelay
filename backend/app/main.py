@@ -16,7 +16,7 @@ import httpx
 from dotenv import load_dotenv
 
 ROOT = Path(__file__).resolve().parents[2]
-if not os.getenv("RELAY_MODE"):
+if not os.getenv("RELAY_MODE") and not os.getenv("RELAY_PROFILE"):
     load_dotenv(ROOT / ".env")
 
 from fastapi import Depends, FastAPI, HTTPException, Response
@@ -32,6 +32,7 @@ from sqlalchemy.orm import Session
 from .context import Options, export_counts, generate, prepare, render, resolve
 from .demo import REPORTS, Demo, DeploymentBoundary, browser_enabled, enabled, sweep_periodically
 from .extract import Record, provider_settings, redact, verify
+from .hosted import MAX_TRANSCRIPT_BYTES, hosted, onnx_enabled, proxy_configured
 from .ingest import Message, parse
 from .shared_import import ShareError, fetch_share, share_id
 from .storage import DATA, Base, Conversation, Evaluation, Package, SharedImport, engine, session
@@ -62,6 +63,8 @@ Assistant: Investigate the unique constraint and map duplicate reservations to H
 
 @asynccontextmanager
 async def startup(app):
+    if hosted() and not proxy_configured():
+        raise RuntimeError("Set the hosted proxy shared key before starting Render.")
     if deployed:
         origin = urlsplit(os.getenv("RELAY_WEB_ORIGIN", ""))
         if origin.scheme != "https" or not origin.hostname or origin.username or origin.path or origin.query or origin.fragment:
@@ -81,7 +84,7 @@ async def startup(app):
         yield
 
 
-deployed = os.getenv("RELAY_MODE") in {"demo", "private"}
+deployed = enabled() or os.getenv("RELAY_MODE") == "private"
 app = FastAPI(title="ContextRelay", version="1.0.0", lifespan=startup, redirect_slashes=not deployed,
               docs_url=None if deployed else "/docs", redoc_url=None if deployed else "/redoc",
               openapi_url=None if deployed else "/openapi.json")
@@ -163,9 +166,12 @@ def health():
 
 @app.get(API + "/settings")
 def settings():
+    neural = onnx_enabled()
+    embedding = EMBEDDING if not hosted() else "MiniLM-L6-v2 (quantized ONNX)" if neural else None
     return {
-        "demo": enabled(), "browser_import": browser_enabled(),
-        "embedding_model": EMBEDDING, "rerank_model": RERANKER if not enabled() and RERANKER else None,
+        "demo": enabled(), "browser_import": browser_enabled(), "ephemeral_host": hosted(),
+        "neural_retrieval": not hosted() or neural,
+        "embedding_model": embedding, "rerank_model": RERANKER if not enabled() and RERANKER else None,
         "providers": {name: {"key_configured": bool(key) and (not enabled() or name == "groq"),
                              "model": model if not enabled() or name == "groq" else ""}
                       for name in ("gemini", "groq") for key, model in [provider_settings(name)]},
@@ -181,6 +187,8 @@ def sample():
 
 @app.post(API + "/conversations/import")
 def import_conversation(request: ImportRequest, db: Session = Depends(session)):
+    if hosted() and len(request.text.encode()) > MAX_TRANSCRIPT_BYTES:
+        raise HTTPException(413, "The hosted demo accepts up to 24,000 UTF-8 bytes per conversation.")
     if enabled() and len(request.text) > 60_000:
         raise HTTPException(413, "Demo conversations are limited to 60,000 characters.")
     try:
@@ -196,6 +204,8 @@ def import_conversation(request: ImportRequest, db: Session = Depends(session)):
 
 
 def check_demo_messages(messages):
+    if hosted() and sum(len(message.content.encode()) for message in messages) > MAX_TRANSCRIPT_BYTES:
+        raise HTTPException(413, "The hosted demo accepts up to 24,000 UTF-8 bytes per conversation.")
     if enabled() and (len(messages) > 150 or sum(len(message.content) for message in messages) > 60_000):
         raise HTTPException(413, "Demo conversations are limited to 150 messages and 60,000 characters.")
 
@@ -310,7 +320,8 @@ def get_records(row, options, db):
         return messages, [Record.model_validate(value) for value in entry["records"]], diagnostics
     demo = db.info.get("demo")
     if demo is not None and options.provider == "groq":
-        diagnostics.update(_reserve_request=demo.reserve_provider, _output_limit=1024, _deadline=perf_counter() + 50)
+        deadline = perf_counter() + (25 if hosted() else 50)
+        diagnostics.update(_reserve_request=demo.reserve_provider, _output_limit=1024, _deadline=deadline)
     try:
         messages, records = prepare(messages, options, diagnostics)
     finally:
@@ -331,11 +342,32 @@ def run_pipeline(row, task, budget, options, db):
         if budget > 8000 or options.top_k > 24:
             raise HTTPException(422, "The demo supports up to 8,000 output tokens and retrieval depth 24.")
         options = options.model_copy(update={"model": ""})
+    if hosted() and options.chunking == "sliding" and options.overlap > options.chunk_size // 2:
+        raise HTTPException(422, "The hosted demo limits sliding overlap to half the chunk size.")
     if options.strategy == "rerank" and not RERANKER:
         raise HTTPException(422, "Set RELAY_RERANK_MODEL before using reranking")
     try:
         messages, records, diagnostics = get_records(row, options, db)
-        result = generate(task, messages, records, budget, options, db.info["directory"] / "indexes" / row.id, EMBEDDING, RERANKER, diagnostics)
+        requested = options.strategy
+        directory = db.info["directory"] / "indexes" / row.id
+        embedding = "onnx-minilm-l6-v2" if onnx_enabled() else EMBEDDING
+        if hosted() and not onnx_enabled() and requested != "bm25":
+            options = options.model_copy(update={"strategy": "bm25"})
+            diagnostics.update(retrieval_fallback_reason="Neural retrieval is disabled on this host.")
+        try:
+            result = generate(task, messages, records, budget, options, directory, embedding, RERANKER, diagnostics)
+        except (ImportError, OSError, RuntimeError):
+            if not hosted() or options.strategy == "bm25":
+                raise
+            # An unavailable native runtime or model must not disable the demo.
+            options = options.model_copy(update={"strategy": "bm25"})
+            diagnostics.update(retrieval_fallback_reason="The hosted neural runtime was unavailable.")
+            result = generate(task, messages, records, budget, options, directory, embedding, RERANKER, diagnostics)
+        diagnostics.update(requested_retrieval_strategy=requested, retrieval_strategy=options.strategy)
+        if options.strategy == "bm25":
+            diagnostics["embedding_backend"] = None
+        elif onnx_enabled():
+            diagnostics["embedding_backend"] = "ONNX Runtime/FAISS (quantized MiniLM-L6-v2)"
         return (*result, diagnostics)
     except (ImportError, OSError):
         raise HTTPException(503, "Neural model unavailable. Install requirements-neural.txt and cache the configured model, or select BM25.") from None
@@ -350,7 +382,7 @@ def index_conversation(key: str, options: Options, db: Session = Depends(session
     with LOCK:
         row = found(db, Conversation, key)
         _, records, _, matches, _, diagnostics = run_pipeline(row, "project context", 2000, options.model_copy(update={"synthesis": False}), db)
-    return {"records": records, "retrieved_chunks": len(matches), "strategy": options.strategy, "diagnostics": diagnostics}
+    return {"records": records, "retrieved_chunks": len(matches), "strategy": diagnostics["retrieval_strategy"], "diagnostics": diagnostics}
 
 
 @app.get(API + "/conversations/{key}/records")
@@ -378,7 +410,7 @@ def create_context(request: GenerateRequest, db: Session = Depends(session)):
                  "records": [record.model_dump() for record in records], "excluded": [], "selected": [record.id for record in selected],
                  "selected_records": [record.model_dump() for record in selected], "matches": matches, "scores": scores, "diagnostics": diagnostics,
                  "metrics": {"original_tokens": original, "latency_ms": round((perf_counter() - started) * 1000, 2),
-                             "strategy": request.options.strategy, "provider": diagnostics["executed_provider"]}}
+                             "strategy": diagnostics["retrieval_strategy"], "provider": diagnostics["executed_provider"]}}
         refresh(value)
         db.add(Package(id=key, conversation_id=row.id, data=value))
         db.commit()

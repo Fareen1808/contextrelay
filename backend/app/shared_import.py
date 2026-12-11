@@ -14,6 +14,7 @@ import httpx
 from bs4 import BeautifulSoup
 
 from .demo import browser_enabled
+from .hosted import hosted
 from .ingest import parse_conversation
 from .share_browser import browser_page
 from .share_transcript import Transcript, parse_octane
@@ -94,12 +95,13 @@ async def read_page(response):
         raise ShareError(422, "ChatGPT returned an unsupported page format.")
     if response.headers.get("content-encoding", "identity").lower() != "identity":
         raise ShareError(422, "ChatGPT returned an unsupported response encoding.")
+    limit = 2_000_000 if hosted() else MAX_BYTES
     length = response.headers.get("content-length", "")
-    if length.isdecimal() and (len(length) > 10 or int(length) > MAX_BYTES):
+    if length.isdecimal() and (len(length) > 10 or int(length) > limit):
         raise ShareError(413, "The shared conversation page is too large.")
     data = bytearray()
     async for chunk in response.aiter_raw():
-        if len(data) + len(chunk) > MAX_BYTES:
+        if len(data) + len(chunk) > limit:
             raise ShareError(413, "The shared conversation page is too large.")
         data.extend(chunk)
     return data.decode("utf-8", errors="replace")

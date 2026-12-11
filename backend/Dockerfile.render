@@ -1,0 +1,26 @@
+FROM python:3.12-slim-bookworm
+WORKDIR /app/backend
+
+ARG INSTALL_ONNX=false
+ARG TARGETARCH
+ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 \
+    OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 \
+    TOKENIZERS_PARALLELISM=false RELAY_PROFILE=render RELAY_DATA_DIR=/app/data \
+    RELAY_TOKENIZER_FILE=/opt/relay-tokenizer/cl100k_base.tiktoken
+COPY backend/requirements.txt backend/requirements-render-onnx.txt ./
+RUN pip install --no-cache-dir -r requirements.txt \
+    && if [ "$INSTALL_ONNX" = "true" ]; then \
+        apt-get update && apt-get install -y --no-install-recommends libgomp1 \
+        && rm -rf /var/lib/apt/lists/* \
+        && pip install --no-cache-dir -r requirements-render-onnx.txt; \
+    fi
+COPY deploy/render/assets.py /tmp/relay-assets.py
+RUN python /tmp/relay-assets.py "$INSTALL_ONNX" "$TARGETARCH" && rm /tmp/relay-assets.py
+COPY backend/app ./app
+COPY datasets/samples /app/datasets/samples
+COPY datasets/reports/long-offline.json datasets/reports/long-groq.json datasets/reports/long-quality-offline.json datasets/reports/long-quality-groq.json /app/datasets/reports/
+RUN groupadd --gid 10001 relay && useradd --uid 10001 --gid relay --no-create-home relay \
+    && install -d -o relay -g relay -m 0700 /app/data
+USER relay
+EXPOSE 10000
+CMD ["sh", "-c", "exec uvicorn app.main:app --host 0.0.0.0 --port \"${PORT:-10000}\" --workers 1 --no-access-log --no-proxy-headers --limit-concurrency 12"]
