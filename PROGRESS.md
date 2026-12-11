@@ -65,3 +65,11 @@ The source ZIP lives in the repository's parent directory as `contextrelay-sourc
 - Re-ran all 420 offline rows against the unchanged, previously inspected held-out corpus. Compact hybrid recall rose from 53.33% to 100% at 500 tokens while average export size fell from 394.4 to 371.85 tokens. Critical constraint retention and budget compliance remained at 100% at every tested budget. Raw chunk Recall@12 decreased.
 - Added opt-in grounded synthesis by record ID. A live development probe preserved recall, added 1,251 reported provider tokens, and used two more receiving tokens than deterministic packing. Deployment defaults remain deterministic.
 - The live quality pilot reused existing caches and completed all six methods on billing and SQL interview preparation. Groq returned HTTP 429 on research QA. The report has 12 measured rows, one failed row, and 107 unverified rows. Provider fallbacks are excluded from measured live rows. [Final measurements and analysis](docs/CONTEXT_QUALITY.md)
+
+
+## Production preparation
+
+- Added isolated, expiring demo sessions with synthetic conversations and separate SQLite databases, extraction caches, and vector indexes.
+- Added persistent demo request limits and Groq reservations, same-origin mutation checks, and measured-report access without public benchmark execution.
+- Added a two-host Caddy and Compose setup with a separate authenticated private workspace, backend-only credentials, and optional Chromium. See [deployment commands and smoke tests](docs/PUBLIC_DEPLOYMENT.md).
+- Verified 66 backend tests including live Groq and neural retrieval, frontend regressions and a standalone local HTTPS demo/private smoke test. Docker Compose and Caddy configuration validation passed. The hosted deployment is pending.

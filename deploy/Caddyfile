@@ -1,17 +1,66 @@
-{$RELAY_PUBLIC_HOST} {
-	basic_auth {
-		{$RELAY_PUBLIC_USER} {$RELAY_PUBLIC_PASSWORD_HASH}
+{
+	servers {
+		timeouts {
+			read_header 5s
+			read_body 15s
+			idle 60s
+		}
 	}
+}
+
+(relay_headers) {
 	header {
 		Referrer-Policy "no-referrer"
 		X-Content-Type-Options "nosniff"
 		X-Frame-Options "DENY"
-		Cache-Control "private, no-store"
+		Strict-Transport-Security "max-age=31536000"
+		Content-Security-Policy "frame-ancestors 'none'; object-src 'none'; base-uri 'self'"
+	}
+}
+
+{$RELAY_DEMO_HOST} {
+	import relay_headers
+	request_body {
+		max_size 512KB
+	}
+	handle /api/v1/* {
+		reverse_proxy demo-api:8000 {
+			header_up X-Relay-Client-IP {remote_host}
+			header_up -Authorization
+			transport http {
+				response_header_timeout 90s
+			}
+		}
+	}
+	handle {
+		reverse_proxy web:3000 {
+			header_up -Cookie
+			header_up -Authorization
+		}
+	}
+}
+
+{$RELAY_PRIVATE_HOST} {
+	import relay_headers
+	header Cache-Control "private, no-store"
+	basic_auth {
+		{$RELAY_PRIVATE_USER} {$RELAY_PRIVATE_PASSWORD_HASH}
 	}
 	request_body {
 		max_size 10MB
 	}
-	reverse_proxy 127.0.0.1:3000 {
-		header_up -Authorization
+	handle /api/v1/* {
+		reverse_proxy private-api:8000 {
+			header_up -Authorization
+			transport http {
+				response_header_timeout 900s
+			}
+		}
+	}
+	handle {
+		reverse_proxy web:3000 {
+			header_up -Cookie
+			header_up -Authorization
+		}
 	}
 }

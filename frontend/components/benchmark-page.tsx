@@ -31,10 +31,12 @@ export function BenchmarkPage({ settings }: { settings?: BackendSettings }) {
   const [error, setError] = useState("");
   const [caseId, setCaseId] = useState("");
   const [reportVersion, setReportVersion] = useState<"quality" | "baseline">("quality");
+  const demo = settings?.demo;
   const configured = provider === "offline" ||
     !!(settings?.providers[provider]?.key_configured && settings.providers[provider].model);
 
   async function run(measured = false) {
+    if (demo && !measured) return;
     setBusy(true); setError("");
     try {
       const value = measured
@@ -61,23 +63,24 @@ export function BenchmarkPage({ settings }: { settings?: BackendSettings }) {
     {error && <Notice error>{error}</Notice>}
     <form className="panel padded form" onSubmit={(event) => { event.preventDefault(); void run(); }}>
       <div className="filter-grid">
-        <label>Dataset<select value={split} onChange={(event) => setSplit(event.target.value)}><option value="long-evaluation">Long held-out evaluation</option><option value="long-development">Long development fixtures</option></select></label>
+        {!demo && <label>Dataset<select value={split} onChange={(event) => setSplit(event.target.value)}><option value="long-evaluation">Long held-out evaluation</option><option value="long-development">Long development fixtures</option></select></label>}
         <label>Evaluation mode<select value={provider} onChange={(event) => { setProvider(event.target.value as Provider); setConsent(false); }}><option value="offline">Offline extractive</option>
-          <option value="gemini">Live Gemini</option><option value="groq">Live Groq</option></select></label>
+          {!demo && <option value="gemini">Live Gemini</option>}<option value="groq">Live Groq</option></select></label>
         {split === "long-evaluation" && provider !== "gemini" && <label>Measured report<select aria-label="Measured report" value={reportVersion}
           onChange={(event) => setReportVersion(event.target.value as typeof reportVersion)}>
           <option value="quality">Quality optimization</option><option value="baseline">Previous benchmark</option>
         </select></label>}
       </div>
-      {!configured && <small className="muted">Configure this provider to run a new live evaluation.</small>}
-      {provider !== "offline" && configured && <label className="checkbox"><input type="checkbox" checked={consent} onChange={(event) => setConsent(event.target.checked)}/> Send synthetic benchmark data to {provider}</label>}
-      <div className="actions"><button className="button primary" disabled={busy || !configured || (provider !== "offline" && !consent)}><FlaskConical size={16}/> Run or resume evaluation</button>
+      {demo && <Notice>Public visitors can view and download measured results. Benchmark execution is available in the private workspace.</Notice>}
+      {!demo && !configured && <small className="muted">Configure this provider to run a new live evaluation.</small>}
+      {!demo && provider !== "offline" && configured && <label className="checkbox"><input type="checkbox" checked={consent} onChange={(event) => setConsent(event.target.checked)}/> Send synthetic benchmark data to {provider}</label>}
+      <div className="actions">{!demo && <button className="button primary" disabled={busy || !configured || (provider !== "offline" && !consent)}><FlaskConical size={16}/> Run or resume evaluation</button>}
         {split === "long-evaluation" && provider !== "gemini" && <button type="button" className="button secondary" disabled={busy} onClick={() => void run(true)}>Load measured report</button>}
         {result && ["json", "csv"].map((format) => <button type="button" className="button secondary" key={format} onClick={() => {
           void download("/evaluation/" + result.id + "/export?format=" + format, "contextrelay-evaluation." + format).catch((reason) => setError(errorText(reason)));
         }}><ArrowDownToLine size={15}/>{format.toUpperCase()}</button>)}</div>
     </form>
-    {busy && <Loading label="Running benchmark cases"/>}
+    {busy && <Loading label={demo ? "Loading measured report" : "Loading benchmark results"}/>}
     {result ? <>
       <div className="section-heading"><h2>{result.mode} results</h2><p>{result.cases} cases · {result.completed ?? result.rows.length} completed of {result.planned ?? result.rows.length} evaluations. Downstream QA requires a live receiving model.</p></div>
       {result.consumption && <p className="muted">This execution used {result.consumption.requests} provider requests, {result.consumption.estimated_input_tokens.toLocaleString()} estimated input tokens and {result.consumption.reported_tokens?.total_tokens?.toLocaleString() ?? "unavailable"} provider-reported total tokens.</p>}

@@ -6,7 +6,7 @@ const config: NextConfig = {
   experimental: { proxyTimeout: 900_000 },
   poweredByHeader: false,
   async rewrites() {
-    return [{ source: "/api/v1/:path*", destination: origin + "/api/v1/:path*" }];
+    return origin ? [{ source: "/api/v1/:path*", destination: origin + "/api/v1/:path*" }] : [];
   },
 };
 export default config;

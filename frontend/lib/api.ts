@@ -4,12 +4,26 @@ export class ApiError extends Error {
   }
 }
 
+let openingSession: Promise<void> | undefined;
+
+async function request(path: string, init?: RequestInit): Promise<Response> {
+  const headers = new Headers(init?.headers);
+  if (init?.body) headers.set("Content-Type", "application/json");
+  if (init?.method && init.method !== "GET") headers.set("X-Relay-Request", "1");
+  const send = () => fetch("/api/v1" + path, { ...init, headers, cache: "no-store" });
+  const response = await send();
+  if (response.status !== 401 || response.headers.get("X-Relay-Session") !== "required") return response;
+  openingSession ??= fetch("/api/v1/session", { method: "POST", headers: { "X-Relay-Request": "1" }, cache: "no-store" })
+    .then(async (session) => {
+      if (!session.ok) throw new ApiError((await session.json().catch(() => null))?.detail ?? "Could not start a demo session.", null);
+    })
+    .finally(() => { openingSession = undefined; });
+  await openingSession;
+  return send();
+}
+
 export async function api<T>(path: string, init?: RequestInit): Promise<T> {
-  const response = await fetch("/api/v1" + path, {
-    ...init,
-    headers: init?.body ? { "Content-Type": "application/json", ...init.headers } : init?.headers,
-    cache: "no-store",
-  });
+  const response = await request(path, init);
   if (!response.ok) {
     const body = await response.json().catch(() => null);
     const detail = body?.detail;
@@ -24,7 +38,7 @@ export async function api<T>(path: string, init?: RequestInit): Promise<T> {
 export const body = (value: unknown, method = "POST"): RequestInit => ({ method, body: JSON.stringify(value) });
 
 export async function download(path: string, name: string) {
-  const response = await fetch("/api/v1" + path);
+  const response = await request(path);
   if (!response.ok) throw new Error((await response.json().catch(() => null))?.detail ?? "Download failed");
   const url = URL.createObjectURL(await response.blob());
   const anchor = Object.assign(document.createElement("a"), { href: url, download: name });

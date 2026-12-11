@@ -32,7 +32,7 @@ export function GeneratePage({ initialConversation, conversations, preferences, 
   const [config, setConfig] = useState(preferences);
   const [detailedProvenance, setDetailedProvenance] = useState(false);
   const [synthesis, setSynthesis] = useState(false);
-  const canSynthesize = config.provider !== "offline" && !detailedProvenance;
+  const canSynthesize = !settings?.demo && config.provider !== "offline" && !detailedProvenance;
   const [customBudget, setCustomBudget] = useState(![1000, 2000, 4000, 8000].includes(preferences.budget));
   const [messages, setMessages] = useState<Message[]>([]);
   const [result, setResult] = useState<ContextPackage>();
@@ -84,6 +84,7 @@ export function GeneratePage({ initialConversation, conversations, preferences, 
 
   return <>
     <div className="page-heading"><div><h1>Generate context</h1><p>Choose the next task and trace the resulting context to its original messages.</p></div></div>
+    {settings?.demo && <Notice>This temporary demo starts with synthetic conversations. Avoid importing sensitive data. Live Groq extraction sends transcript chunks after you approve it and may fall back to local extraction.</Notice>}
     {error && <Notice error>{error}</Notice>}
     {!conversations.length ? <section className="panel"><Blank title="Import a conversation to get started"><Link href="/import" className="button primary">Import conversation</Link></Blank></section> :
       <div className="generation-grid">
@@ -95,9 +96,9 @@ export function GeneratePage({ initialConversation, conversations, preferences, 
               setCustomBudget(event.target.value === "custom");
               if (event.target.value !== "custom") setValue("budget", Number(event.target.value));
             }}>{[1000, 2000, 4000, 8000].map((budget) => <option key={budget} value={budget}>{budget.toLocaleString()} tokens</option>)}<option value="custom">Custom budget</option></select></label>
-            {customBudget && <label>Custom token budget<input type="number" min={64} max={64000} {...register("budget", { valueAsNumber: true })}/>{errors.budget && <small className="danger">{errors.budget.message}</small>}</label>}
+            {customBudget && <label>Custom token budget<input type="number" min={64} max={settings?.demo ? 8000 : 64000} {...register("budget", { valueAsNumber: true })}/>{errors.budget && <small className="danger">{errors.budget.message}</small>}</label>}
             <details className="form-details"><summary>Advanced configuration</summary><div className="form">
-              <RetrievalControls value={config} change={setConfig} rerank={settings?.rerank_model}/><ProviderControls value={config} change={setConfig} settings={settings}/>
+              <RetrievalControls value={config} change={setConfig} rerank={settings?.rerank_model} maxTopK={settings?.demo ? 24 : 100}/><ProviderControls value={config} change={setConfig} settings={settings}/>
               <label className="checkbox"><input type="checkbox" checked={config.redact} onChange={(event) => setConfig({ ...config, redact: event.target.checked })}/> Redact detected sensitive text</label>
               <label className="checkbox"><input type="checkbox" checked={detailedProvenance} onChange={(event) => setDetailedProvenance(event.target.checked)}/> Include source quotes and decision history in export</label>
               {canSynthesize && <label className="checkbox"><input type="checkbox" checked={synthesis} onChange={(event) => setSynthesis(event.target.checked)}/> Reorder optional records with one additional LLM pass</label>}

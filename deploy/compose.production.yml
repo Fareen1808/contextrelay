@@ -1,0 +1,117 @@
+name: contextrelay-production
+
+x-api: &api
+  restart: unless-stopped
+  init: true
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  pids_limit: 256
+  cpus: 2
+  mem_limit: 3g
+  healthcheck:
+    test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2)"]
+    interval: 15s
+    timeout: 3s
+    start_period: 30s
+    retries: 5
+
+x-runtime: &runtime
+  RELAY_EMBEDDING_MODEL: ${RELAY_EMBEDDING_MODEL:-sentence-transformers/all-MiniLM-L6-v2}
+  OMP_NUM_THREADS: "2"
+  MKL_NUM_THREADS: "2"
+  TOKENIZERS_PARALLELISM: "false"
+
+services:
+  demo-api:
+    <<: *api
+    build:
+      context: ..
+      dockerfile: backend/Dockerfile
+      args:
+        RELAY_RUNTIME_USER: relay
+        INSTALL_NEURAL: ${INSTALL_NEURAL:-true}
+        INSTALL_SHARE_BROWSER: ${RELAY_DEMO_SHARE_BROWSER:-false}
+    environment:
+      <<: *runtime
+      RELAY_MODE: demo
+      RELAY_TRUST_EDGE: "1"
+      RELAY_WEB_ORIGIN: https://${RELAY_DEMO_HOST:?set demo hostname}
+      RELAY_GROQ_KEY: ${RELAY_DEMO_GROQ_KEY:-}
+      RELAY_GROQ_MODEL: ${RELAY_DEMO_GROQ_MODEL:-}
+      RELAY_SHARE_BROWSER: ${RELAY_DEMO_SHARE_BROWSER:-false}
+      RELAY_DEMO_TTL_SECONDS: ${RELAY_DEMO_TTL_SECONDS:-3600}
+      RELAY_DEMO_MAX_SESSIONS: ${RELAY_DEMO_MAX_SESSIONS:-200}
+      RELAY_DEMO_GENERATION_PER_SESSION: ${RELAY_DEMO_GENERATION_PER_SESSION:-8}
+      RELAY_DEMO_GENERATION_PER_IP: ${RELAY_DEMO_GENERATION_PER_IP:-20}
+      RELAY_DEMO_GENERATION_GLOBAL: ${RELAY_DEMO_GENERATION_GLOBAL:-120}
+      RELAY_DEMO_PROVIDER_REQUESTS: ${RELAY_DEMO_PROVIDER_REQUESTS:-60}
+      RELAY_DEMO_PROVIDER_TOKENS: ${RELAY_DEMO_PROVIDER_TOKENS:-120000}
+    networks: [demo]
+    volumes:
+      - demo-data:/app/data
+  private-api:
+    <<: *api
+    build:
+      context: ..
+      dockerfile: backend/Dockerfile
+      args:
+        RELAY_RUNTIME_USER: relay
+        INSTALL_NEURAL: ${INSTALL_NEURAL:-true}
+        INSTALL_SHARE_BROWSER: ${RELAY_PRIVATE_SHARE_BROWSER:-false}
+    environment:
+      <<: *runtime
+      RELAY_MODE: private
+      RELAY_WEB_ORIGIN: https://${RELAY_PRIVATE_HOST:?set private hostname}
+      RELAY_GROQ_KEY: ${RELAY_GROQ_KEY:-}
+      RELAY_GROQ_MODEL: ${RELAY_GROQ_MODEL:-}
+      RELAY_GEMINI_KEY: ${RELAY_GEMINI_KEY:-}
+      RELAY_GEMINI_MODEL: ${RELAY_GEMINI_MODEL:-}
+      RELAY_RERANK_MODEL: ${RELAY_RERANK_MODEL:-}
+      RELAY_SHARE_BROWSER: ${RELAY_PRIVATE_SHARE_BROWSER:-false}
+    networks: [private]
+    volumes:
+      - private-data:/app/data
+  web:
+    build:
+      context: ../frontend
+      args:
+        RELAY_API_ORIGIN: ""
+    restart: unless-stopped
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 512m
+    networks: [web]
+  caddy:
+    image: caddy:2.10-alpine
+    restart: unless-stopped
+    depends_on:
+      demo-api:
+        condition: service_healthy
+      private-api:
+        condition: service_healthy
+      web:
+        condition: service_started
+    environment:
+      RELAY_DEMO_HOST: ${RELAY_DEMO_HOST:?set demo hostname}
+      RELAY_PRIVATE_HOST: ${RELAY_PRIVATE_HOST:?set private hostname}
+      RELAY_PRIVATE_USER: ${RELAY_PRIVATE_USER:?set private operator username}
+      RELAY_PRIVATE_PASSWORD_HASH: ${RELAY_PRIVATE_PASSWORD_HASH:?set private operator password hash}
+    ports:
+      - "80:80"
+      - "443:443"
+    networks: [web, demo, private]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+
+networks:
+  web:
+  demo:
+  private:
+
+volumes:
+  demo-data:
+  private-data:
+  caddy-data:
+  caddy-config:

@@ -47,6 +47,7 @@ export type Preferences = {
   overlap: number; top_k: number; budget: number; redact: boolean; theme: "light" | "dark"; weights: Weights;
 };
 export type BackendSettings = {
+  demo?: boolean; browser_import?: boolean;
   embedding_model: string; rerank_model: string | null; tokenizer: string;
   providers: Record<Exclude<Provider, "offline">, { key_configured: boolean; model: string }>;
 };
